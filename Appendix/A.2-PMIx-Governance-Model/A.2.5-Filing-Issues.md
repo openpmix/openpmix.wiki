@@ -1,10 +1,10 @@
-To file an issue in the ORCM project, please use the [issues section](https://github.com/open-mpi/orcm/issues) on the [GitHub ORCM project page](https://github.com/open-mpi/orcm) (which can be found as a tab on the right-hand side).
+To file an issue in the pmix project, please use the [issues section](https://github.com/pmix/master/issues) on the [GitHub pmix project page](https://github.com/pmix/master) (which can be found as a tab on the right-hand side).
 
 For each issue, please apply the approriate labels for proper filing and processing.  The labels that may be used are as follows:
 
 * **bug**: issue that is considered a bug (i.e. exception conditions that the program is not handling correctly or in general when the program is not behaving as expected or documented).
 * **documentation**: issues that are related to the documentation.
-* **architectural**: issues that are known to be limitations of the ORCM implementation, support library implementation, operating system design or hardware capabilities.
+* **architectural**: issues that are known to be limitations of the pmix implementation, support library implementation, operating system design or hardware capabilities.
 * **fixed**: used to mark a bug as fixed (but still waiting for validation and approval).  Once the fix has been verified, the bug will be closed.
 * **RFC**: used to propose new features or enhancements in the project.
 * **duplicate**: applied to issues that turn out to be a duplicate of a previously filed issue.

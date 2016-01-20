@@ -1,5 +1,6 @@
 * [Home](Home)
 * [1 PMIx](1-PMIx)
 * [2 Developer Guide](2-Developer-Guide)
+* [3 PMIx 1.1 Documentation](3-PMIx-1.1)
 * [Appendix](Appendix)
-* [Build Depenedencies](Build-Depenedencies)
+* [Build Dependencies](Build-Dependencies)

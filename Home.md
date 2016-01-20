@@ -50,7 +50,3 @@ When generated, the latest PMIx client releases will be available as tarballs on
 ### Questions and bugs
 
 Questions, comments, and bugs should be sent to the [PMIx mailing list](https://groups.google.com/forum/#!forum/pmix), and/or submitted to the PMIx issue tracking system. 
-* [1 PMIx](1-PMIx)
-* [2 Developer Guide](2-Developer-Guide)
-* [Appendix](Appendix)
-* [Build Depenedencies](Build-Depenedencies)
