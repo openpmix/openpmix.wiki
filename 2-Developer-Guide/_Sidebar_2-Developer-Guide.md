@@ -7,4 +7,5 @@
     * [2.5 PMIx Native API](2.5-PMIx-Native-API)
     * [2.6 PMI 1 API](2.6-PMI-1-API)
     * [2.7 PMI 2 API](2.7-PMI-2-API)
-    * [2.8 Pmix Server Data Requirements](2.8-Pmix-Server-Data-Requirements)
+    * [2.8 PMIx Server Data Requirements](2.8-Pmix-Server-Data-Requirements)
+    * [2.9 PMIx Event Notification](2.9-PMIx-Event-Notification)
