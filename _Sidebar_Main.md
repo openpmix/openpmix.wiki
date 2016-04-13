@@ -2,5 +2,6 @@
 * [1 PMIx](1-PMIx)
 * [2 Developer Guide](2-Developer-Guide)
 * [3 PMIx 1.1 Documentation](3-PMIx-1.1)
+* [4 Meetings](4-Meetings)
 * [Appendix](Appendix)
 * [Build Dependencies](Build-Dependencies)
