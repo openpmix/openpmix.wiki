@@ -1,5 +1,6 @@
 * [Home](Home)
 * [2 Developer Guide](2-Developer-Guide)
+* [3 PMIx 1.1 Man Pages](3-PMIx-1.1)
 * [4 Meetings](4-Meetings)
 * [5 Publications](5-Publications)
 * [Appendix](Appendix)

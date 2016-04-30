@@ -1,1 +1,1 @@
-[Home](Home) -> [2 Developer Guide](2-Developer-Guide)
+[Home](Home) -> [3 PMIx 1.1 Man Pages](3-PMIx-1.1)
