@@ -28,7 +28,7 @@ class WikiConfig:
     DIR_RE = SECTION_RE + "?" + TITLE_RE + "$"
 
     '''
-    Optionally starts with a section number, followed by a title, followed by 
+    Optionally starts with a section number, followed by a title, followed by
     the ".md" file extension.
     '''
     PAGE_RE = SECTION_RE + "?" + TITLE_RE + "\.md$"
@@ -37,7 +37,7 @@ class WikiConfig:
         "^\..*", # Hidden files
         "^_.*" # Sidebars and footers
     ]
-    
+
     SIDEBAR_PREFIX = "_Sidebar"
     FOOTER_PREFIX = "_Footer"
     DEFAULT_PAGE = "Home"
@@ -46,7 +46,7 @@ class WikiItem:
     def __init__(self, entry, parent):
         self.entry = entry
         self._parent = parent
-        
+
         if parent is None:
             self._path = "."
             self._level = 0
@@ -62,12 +62,12 @@ class WikiItem:
                 match = re.match(WikiConfig.DIR_RE, entry)
             else:
                 match = re.match(WikiConfig.PAGE_RE, entry)
-            
+
             if match is not None:
                 section = (match.group(1) if match.group(1) is not None else "")
                 self.link = section + match.group(3)
                 self.title = self.link.replace("-", " ")
-                
+
                 if self.link == parent.link:
                     raise Exception("TOC wiki item")
             else:
@@ -77,7 +77,7 @@ class WikiItem:
 
     def get_path(self):
         return self._path
-    
+
     def get_level(self):
         return self._level
 
@@ -114,7 +114,7 @@ class WikiItem:
     def generate_footer(self):
         if not self._is_dir:
             return
-        
+
         footer = self._generate_footer(self)
         f = open(self._get_footer_path(), "w")
         f.write(footer)
@@ -127,13 +127,13 @@ class WikiItem:
         item_list = []
         item_list.append("* [" + WikiConfig.DEFAULT_PAGE + "](" +
                          WikiConfig.DEFAULT_PAGE + ")")
-        
+
         if self.is_root():
             self._generate_tree(item_list, 0, 0)
         else:
             item_list.append("* [" + self.title + "](" + self.link + ")")
             self._generate_tree(item_list, 1)
-        
+
         f = open(self._get_sidebar_path(), "w")
         self._write_toc_to_file(item_list, f)
         f.close()
@@ -156,7 +156,7 @@ class WikiItem:
         else:
             return os.path.join(self._path, WikiConfig.FOOTER_PREFIX + "_" +
                                 self.entry + ".md")
-    
+
     def _get_sidebar_path(self):
         if self.is_root():
             return WikiConfig.SIDEBAR_PREFIX + "_Main.md"
@@ -174,7 +174,7 @@ class WikiItem:
         toc = []
         self._generate_tree(toc, 0)
         return toc
-    
+
     def _generate_footer(self, item):
         if item.get_parent() is None:
             return "[" + item.title + "](" + item.link + ")"
@@ -182,13 +182,13 @@ class WikiItem:
             return self._generate_footer(item.get_parent()) + " -> [" + \
                    item.title + "](" + item.link + ")"
 
-    def _generate_tree(self, item_list, level, max_level=sys.maxint):
+    def _generate_tree(self, item_list, level, max_level=sys.maxsize):
         for item in self.children:
             item_list.append((" " * (level * 4)) + "* [" +
                              item.title + "](" + item.link + ")")
             if item.is_dir() and level < max_level:
                 item._generate_tree(item_list, level + 1)
-    
+
     def _write_toc_to_file(self, toc, output_file):
         for item in toc:
             output_file.write(item + "\n");
@@ -203,14 +203,14 @@ def process_dir(parent_wiki_item, ignore_list, verbose):
     for entry in sorted(os.listdir(parent_wiki_item.get_path())):
         if ignore(entry, ignore_list):
             if verbose:
-                print "NOTE: ignoring \"" + entry + "\""
+                print ("NOTE: ignoring \"" + entry + "\"")
             continue
-        
+
         try:
             child_wiki_item = WikiItem(entry, parent_wiki_item)
         except Exception as ex:
             if verbose:
-                print "NOTE: skipping \"" + entry + "\":", str(ex)
+                print ("NOTE: skipping \"" + entry + "\":", str(ex))
             continue
 
         if child_wiki_item.is_dir():
@@ -221,32 +221,32 @@ def process_dir(parent_wiki_item, ignore_list, verbose):
 
 def generate_navigation_items(wiki_tree, ignore_list, verbose, toc):
     if not wiki_tree.is_dir():
-        return 
-    
+        return
+
     # Generate sidebars only for the first two levels of directories
     if wiki_tree.get_level() < 2:
         if verbose:
-            print "Generating sidebar in: " + wiki_tree.get_path()
+            print ("Generating sidebar in: " + wiki_tree.get_path())
         wiki_tree.generate_sidebar()
     # Don't generate footer for root level
     if not wiki_tree.is_root():
         if verbose:
-            print "Generating footer in: " + wiki_tree.get_path()
+            print ("Generating footer in: " + wiki_tree.get_path())
         wiki_tree.generate_footer()
     # If TOC already exists, don't overwrite it, as the user may be
     # maintaining it (unless the user forces it with "--toc")
     if not wiki_tree.toc_exists() or toc:
         if not ignore(wiki_tree.get_toc_name(), ignore_list):
             if verbose:
-                print "Generating TOC in: " + wiki_tree.get_path()
+                print ("Generating TOC in: " + wiki_tree.get_path())
             wiki_tree.generate_toc()
         elif verbose:
-            print "NOTE: TOC not generated for \"" + wiki_tree.get_path() + \
-                  "\": file in ignore list"
+            print ("NOTE: TOC not generated for \"" + wiki_tree.get_path() + \
+                  "\": file in ignore list")
     elif verbose:
-        print "NOTE: TOC not generated for \"" + wiki_tree.get_path() + "\":", \
-              "file already exists"
-    
+        print ("NOTE: TOC not generated for \"" + wiki_tree.get_path() + "\":", \
+              "file already exists")
+
     for item in wiki_tree.children:
         if item.is_dir():
             generate_navigation_items(item, ignore_list, verbose, toc)
@@ -263,7 +263,7 @@ def get_ignore_list_from_file(file_name):
         f.close()
         return ignore_list
     except Exception as ex:
-        print "Unable to obtain ignore list from file:", str(ex)
+        print ("Unable to obtain ignore list from file:", str(ex))
         sys.exit(1)
 
 def usage():
@@ -276,23 +276,23 @@ based on pages and directory structure.
 Options:
   -h, --help                Print this help text.
   -i, --ignore=<file>       Provide a list of items (files and directories) to
-                            ignore during processing.  The ignore list consists 
+                            ignore during processing.  The ignore list consists
                             of Python regular expressions (one per line).
   -t, --toc                 Force generation of TOC files even if they already
                             exist.
   -v, --verbose             Enable verbose output.
 """
-    print help_text
+    print (help_text)
 
 if __name__ == "__main__":
     try:
         opts, args = getopt.getopt(sys.argv[1:], "hi:tv",
                                    ["help", "ignore=", "toc", "verbose"])
     except getopt.GetoptError as err:
-        print str(err)
+        print (str(err))
         usage()
         sys.exit(1)
-    
+
     ignore_list = WikiConfig.DEFAULT_IGNORE_LIST
     verbose = False
     toc = False
@@ -311,4 +311,4 @@ if __name__ == "__main__":
     process_dir(wiki_tree, ignore_list, verbose)
     generate_navigation_items(wiki_tree, ignore_list, verbose, toc)
 
-    print "Done!"
+    print ("Done!")
