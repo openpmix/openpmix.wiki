@@ -4,7 +4,7 @@
         * [Apr-12-2016](Apr122016)
         * [Apr-19-2016](Apr192016)
         * [Apr-26-2016](Apr262016)
-        * [May-03-2016](May32016)
+        * [May-03-2016](May032016)
         * [May-10-2016](May102016)
     * [4.2 Event notification](4.2-notification)
         * [Apr-07-2016](Apr072016)
