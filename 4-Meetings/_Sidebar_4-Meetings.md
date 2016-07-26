@@ -13,7 +13,7 @@
         * [June-14-2016](June142016)
         * [June-21-2016](June212016)
         * [June-28-2016](June282016)
-        * [July-12-2016](July122016)
+        * [July-12-2016](July112016)
         * [July-19-2016](July192016)
         * [July-26-2016](July262016)
     * [4.2 Event notification](4.2-notification)
