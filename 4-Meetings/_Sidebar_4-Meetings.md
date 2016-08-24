@@ -18,6 +18,7 @@
         * [July-26-2016](July262016)
         * [Aug-02-2016](Aug022016)
         * [Aug-09-2016](Aug092016)
+        * [Aug-23-2016](Aug232016)
     * [4.2 Event notification](4.2-notification)
         * [Apr-07-2016](Apr072016)
         * [Apr-21-2016](Apr212016)
