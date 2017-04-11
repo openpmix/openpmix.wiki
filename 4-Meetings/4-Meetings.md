@@ -11,4 +11,4 @@ The following meetings are currently in operation:
     * [Webex](https://cisco.webex.com/ciscosales/j.php?MTID=m35a06edd65859625e170bd589a1eeea9)
 
 * [4.3 PMIx for OpenMP/MPI/RM coordination](4.3-openmp) Investigating the use of PMIx to coordinate OpenMP/MPI/RM support for hybrid applications. Kickoff meeting is Wed Feb 22nd, 1-2pm US Pacific. Organizer: Ralph Castain
-    * [Webex](https://cisco.webex.com/ciscosales/j.php?MTID=m92793b1f5b2d61768b2b2e51575a0a52)
+    * [Webex](https://cisco.webex.com/ciscosales/j.php?MTID=m4c92101176bf745ea45c077f4dd058e3)
