@@ -3,4 +3,5 @@
 * [3 PMIx 1.1 Man Pages](3-PMIx-11)
 * [4 Meetings](4-Meetings)
 * [5 Publications](5-Publications)
+* [6 Examples](6-Examples)
 * [Appendix](Appendix)
