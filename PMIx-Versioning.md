@@ -1,4 +1,6 @@
-This page describes the rules we use to determine when to adjust the version of PMIx. This comes from an email exchange that can be found [here](https://groups.google.com/d/msg/pmix/BWS9_fqTRME/338GNtbPAQAJ).
+This page describes the rules we use to determine when to adjust the version of PMIx. Various email exchanges on this topic can be found at the links below:
+ * [2017-02-28](https://groups.google.com/d/msg/pmix/BWS9_fqTRME/338GNtbPAQAJ)
+ * [2017-08-08](https://groups.google.com/d/msg/pmix/XFxpAiMnUGw/bEK3bPEKCQAJ)
 
 ### PMIx backwards compatibility
 
