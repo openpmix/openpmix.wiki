@@ -71,7 +71,36 @@ _TODO: Josh_
 
 ### How to test with `pmix_perf`
 
-_TODO: Artem_
+`pmix_perf` is located in [\<pmix-root\>/contrib/perf_tools/](https://github.com/pmix/pmix/tree/72ac9969c84e6a502f1887adae54e50aaf9b1280/contrib/perf_tools)
+
+#### Building 
+* Fix the PMIX_BASE in the [Makefile](https://github.com/pmix/pmix/blob/73f0b159cf238a315b77fb3ecc1f4ca2d812488c/contrib/perf_tools/Makefile#L1)
+* run `make`
+
+#### Running
+* `pmix_perf` has the following options available:
+```
+$ ./pmix_intra_perf -h
+Usage:
+  ./pmix_intra_perf [options]              start the benchmark
+
+  -s, --key-size=<size>     size of the key's submitted
+  -c, --key-count=<size>    number of keys submitted to local and remote parts
+  -d, --direct-modex        use direct modex if available
+  --debug                   force all processes to print out the timings themself
+```
+
+  * `-s` option determins key size, for evaluation purposes I sugest to use key value of 50B (so it sill be consistent for all measurements). Please update here if there are any specific sizes are preferred.
+  * `-c` option determines the number of keys per-rank. For the sake of being close to reality number of keys should be relatively small. 
+For example currently with Open MPI and pml/UCX only one key is being submitted (see [modex internals study](https://github.com/pmix/pmix/issues/681)). I'd speculate that if BTLs are used number of keys may be around 5 so we can measure with both key number: 1 and 5.
+  * `-d` option turns on `direct modex`, by default it is `full modex` mode.
+
+#### MPI command line I suggest to use 
+```
+np=<number of procs>
+mpirun -np $np --bind-to core `pwd`/pmix_intra_perf <pmix-perf-options>
+```
+Note, that bind t core/hwthread (depending on the configuration) allows to get significantly better results at least in my experiments (see 
 
 ### How to test with the `scaling.pl` script
 
