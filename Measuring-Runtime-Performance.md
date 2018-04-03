@@ -7,7 +7,7 @@ Some dimensions of analysis:
 
 ## Current versions tested
 
-* PMIx Version: 2.1.0 release (or 2.1.x branch HEAD)
+* PMIx Version: 2.1.1 release (or 2.1.x branch HEAD)
 * Open MPI Version: v3.1.x branch (DVM launch)
 * [PMIx Reference Server](https://github.com/pmix/pmix-reference-server): master, includes PMIx v3.0alpha
 
