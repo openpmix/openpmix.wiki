@@ -6,3 +6,4 @@
 * [6 Examples](6-Examples)
 * [7 Working Groups](7-Working-Groups)
 * [Appendix](Appendix)
+* [CI Bot Commands](ci-bots)
