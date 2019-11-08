@@ -1,14 +1,16 @@
-###Meetings
+# Meetings
 
-There are several standing meetings underway, each involving different working groups from across the community. The meeting contact information is not provided on the mailing list to avoid inappropriate participation from hackers who routinely scan such archives. Meeting minutes can be found in the respective wiki locations.
+The OpenPMIx development community meets (nearly) every Thursday to discuss open issues and developments in the community. This includes the OpenPMIx library, the PMIX Reference Runtime Environment (PRRTE), and the PMIx Standard, as needed.
 
-The following meetings are currently in operation:
+A reminder email is sent to the mailing list every week before the meeting. If the meeting is canceled for some reason then an announcement will also be made on the mailing list.
 
-* [4.1 Tuesday developer's telecon](4.1-developers) Focused on coordinating and planning development of the overall PMIx library, and regularly attended by developers who contribute to the project. Occurs every Tuesday at 7am US Pacific. Organizer: Ralph Castain
-    * [Webex](https://cisco.webex.com/ciscosales/j.php?MTID=mbf524fe1ab68d427d402258bc384f17a)
+ * **Date/Time:** Thursday's 3 pm US Eastern / 12 noon US Pacific
+ * **Webex Information:** [https://recaptcha.open-mpi.org/pmix-recaptcha/](https://recaptcha.open-mpi.org/pmix-recaptcha/)
 
-* [4.2 Thursday developer's telecon](4.2-notification) Originally focused on event notification, this meeting has expanded to provide a general discussion forum for those unable to attend to the Tuesday meeting, and in response to increased activity. Occurs every Thurs at noon US Pacific. Organizer: David Solt
-    * [Webex](https://cisco.webex.com/ciscosales/j.php?MTID=m35a06edd65859625e170bd589a1eeea9)
+## Minutes
 
-* [4.3 PMIx for OpenMP/MPI/RM coordination](4.3-openmp) Investigating the use of PMIx to coordinate OpenMP/MPI/RM support for hybrid applications. Kickoff meeting is Wed Feb 22nd, 1-2pm US Pacific. Organizer: Ralph Castain
-    * [Webex](https://cisco.webex.com/ciscosales/j.php?MTID=m4c92101176bf745ea45c077f4dd058e3)
+We try to keep some rough minutes for each meeting in the links below. These may not be comprehensive so attendance is encouraged.
+
+ * 2019:
+   * [[2019-11-07|Meeting-2019-11-07]] Meeting
+
