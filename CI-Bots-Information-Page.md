@@ -35,9 +35,9 @@ All PRs are tested before they can be merged. Sometimes it is necessary to 're-t
    - Scale run option available
    - Defaults noted below.
 
-Adjustment triggers for scale testing. If you want to specify one of the below it must be in addition to the `bot:ibm:scale:retest` trigger. For example:
+Adjustment triggers for scale testing. Notice that they end with `:test` and not `:retest`. If you want to specify one of the below it must be in addition to the `bot:ibm:prrte:retest` trigger. For example:
 ```
-bot:ibm:scale:retest
+bot:ibm:prrte:retest
 bot:ibm:nodes:11:test
 bot:ibm:scale:42:test
 ```
