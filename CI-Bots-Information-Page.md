@@ -2,12 +2,58 @@ All PRs are tested before they can be merged. Sometimes it is necessary to 're-t
 
 * Trigger all CI: `bot:retest`
 * Trigger all Mellanox CI: `bot:mellanox:retest`
-* Trigger all IBM CI: `bot:ibm:retest`
-  - **IBM CI (GNU Compiler)**: `bot:ibm:gnu:retest`
-  - **IBM CI (XL Compiler)**: `bot:ibm:xl:retest`
-  - **IBM CI (PGI Compiler)**: `bot:ibm:pgi:retest`
-  - **IBM CI (Cross-version)**: `bot:ibm:xver:retest`
-  - **IBM CI (Cross-version: Tool)**: `bot:ibm:xvertool:retest`
-  - **IBM CI (Cross-version: make check)**: `bot:ibm:xvercheck:retest`
+* Trigger all IBM CI: `bot:ibm:retest` (see section below for fine tuning)
 
+## IBM CI Triggers
+
+#### IBM CI Compile Triggers
+
+ * **IBM CI (GNU)**: `bot:ibm:gnu:retest`
+   - Retest GNU compiler
+   - Compile only. No run.
+ * **IBM CI (XL)**: `bot:ibm:xl:retest`
+   - Retest IBM XL compiler
+   - Compile only. No run.
+ * **IBM CI (PGI)**: `bot:ibm:pgi:retest`
+   - Retest PGI compiler
+   - Compile only. No run.
+
+#### IBM CI Cross Version Triggers
+
+ * **IBM CI (Cross-version: Client)**: `bot:ibm:xver:retest`
+   - 1 node test
+ * **IBM CI (Cross-version: Tool)**: `bot:ibm:xvertool:retest`
+   - 1 node test
+ * **IBM CI (Cross-version: make check)**: `bot:ibm:xvercheck:retest`
+   - 1 node test
+
+#### IBM CI Scale Testing Triggers
+
+ * **IBM CI (PRRTE)**: `bot:ibm:prrte:retest` / `bot:ibm:scale:retest`
+   - Retest GNU compiler and PRRTE
+   - Compile and run test (functional level).
+   - Scale run option available
+   - Defaults noted below.
+
+Adjustment triggers for scale testing. If you want to specify one of the below it must be in addition to the `bot:ibm:scale:retest` trigger. For example:
+```
+bot:ibm:scale:retest
+bot:ibm:nodes:11:test
+bot:ibm:scale:42:test
+```
+
+ * **Functional Testing**: `bot:ibm:nodes:#:test`
+   - Number of "nodes" to use for functional testing.
+   - Default: `10` nodes
+   - Minmum: `1` node
+   - Maximum: `37` nodes
+ * **Scale Testing (Default)**: `bot:ibm:scale:test`
+   - Enable scale functional testing with default number of "nodes"
+   - Default: `64` nodes
+ * **Scale Testing (Adjustable)**: `bot:ibm:scale:#:test`
+   - Enable scale functional testing with the specified number of "nodes"
+   - Default: `0` (disabled)
+   - Minmum: `0` nodes (disabled)
+     - Special Value of `0` to disable scale testing
+   - Maximum: `160` nodes
 
