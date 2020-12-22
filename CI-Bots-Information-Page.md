@@ -17,6 +17,11 @@ All PRs are tested before they can be merged. Sometimes it is necessary to 're-t
  * **IBM CI (PGI)**: `bot:ibm:pgi:retest`
    - Retest PGI compiler
    - Compile only. No run.
+ * **IBM CI (Open MPI GNU CI)**: `bot:ibm:ompi:retest`
+   - Retest GNU compiler and OpenPMIx - this runs the Open MPI GNU CI with this PR
+   - Compile and run test (functional level).
+     - Default: 10 nodes (adjustable via `bot:ibm:nodes:#:test`)
+   - Scale run - Disabled.
 
 #### IBM CI Cross Version Triggers
 
