@@ -22,6 +22,9 @@ All PRs are tested before they can be merged. Sometimes it is necessary to 're-t
    - Compile and run test (functional level).
      - Default: 10 nodes (adjustable via `bot:ibm:nodes:#:test`)
    - Scale run - Disabled.
+ * **IBM CI (Special Builds)**: `bot:ibm:builds:retest`
+   - Test a variety of supported, but not frequently exercised builds.
+   - This runs on a single node using the builds from [here](https://github.com/openpmix/pmix-tests/tree/master/ci-builds)
 
 #### IBM CI Cross Version Triggers
 
