@@ -28,6 +28,8 @@ All PRs are tested before they can be merged. Sometimes it is necessary to 're-t
 
 #### IBM CI Cross Version Triggers
 
+The cross-version tests are run using a docker container. The source for that container is maintained [here](https://github.com/jjhursey/pmix-xver-tester) and the container is hosted on [Docker Hub](https://hub.docker.com/r/jjhursey/pmix-xver-tester). Instructions are provided to help you reproduce any errors.
+
  * **IBM CI (Cross-version: Client)**: `bot:ibm:xver:retest`
    - 1 node test
  * **IBM CI (Cross-version: Tool)**: `bot:ibm:xvertool:retest`
