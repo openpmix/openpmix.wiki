@@ -3,6 +3,7 @@ All PRs are tested before they can be merged. Sometimes it is necessary to 're-t
 * Trigger all CI: `bot:retest`
 * Trigger all Mellanox CI: `bot:mellanox:retest`
 * Trigger all IBM CI: `bot:ibm:retest` (see section below for fine tuning)
+* Trigger LANL CI: `bot:lanl:retest`
 
 ## IBM CI Triggers
 
