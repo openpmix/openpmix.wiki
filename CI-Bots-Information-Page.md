@@ -1,5 +1,6 @@
 All PRs are tested before they can be merged. Sometimes it is necessary to 're-trigger' CI testing on a PR due to, for example, a network issue. To re-trigger a specific CI test or group of CI tests add a comment to your PR with one of the following strings (prefixed with `bot:`). The CI bots watch the comments and look for these strings to trigger testing. Some testing might be delayed due to the load on the CI servers.
 
+* Trigger a GitHub Action: [See This Page] (https://docs.github.com/en/actions/managing-workflow-runs/re-running-workflows-and-jobs)
 * Trigger all CI: `bot:retest`
 * Trigger all Mellanox CI: `bot:mellanox:retest`
 * Trigger all IBM CI: `bot:ibm:retest` (see section below for fine tuning)
