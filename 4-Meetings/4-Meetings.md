@@ -11,6 +11,9 @@ A reminder email is sent to the mailing list every week before the meeting. If t
 
 We try to keep some rough minutes for each meeting in the links below. These may not be comprehensive so attendance is encouraged.
 
+* 2022
+  * [[2022-01-20|Meeting-2022-01-20]] Meeting
+
 * 2021
   * [[2021-11-11|Meeting-2021-11-11]] Meeting
   * [[2021-09-30|Meeting-2021-09-30]] Meeting
