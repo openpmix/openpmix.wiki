@@ -2,7 +2,7 @@
 
 This is intended to provide guidance on integrating PMIx into a host environment
 
-* [Stage 0: Collecting Inventory](2.1-Introduction)
+* [Stage 0: Collecting Inventory](Stage 0: Collecting Inventory)
 * [2.2 Theory of Operation](2.2-Theory-of-Operation)
 * [2.3 Constants](2.3-Constants)
 * [2.4 Structures & Callback Functions](2.4-Structures-&-Callback-Functions)
