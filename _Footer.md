@@ -1,1 +1,0 @@
-[Next stage: Setting up the application](https://github.com/openpmix/openpmix/wiki/Stage-1:-Setting-up-the-application)
