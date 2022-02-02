@@ -12,4 +12,7 @@ While not technically part of the launch procedure, the inventory of resources (
 
 Regardless of the method employed, the objective is to "seed" the launcher's PMIx server library with the information it requires to provide each process with a complete picture of the resources available to every process in the job, thus allowing applications to optimize their work distribution, the selection of communication channels, etc.
 
+
+***
+
 [Next stage: Setting up the application](https://github.com/openpmix/openpmix/wiki/Stage-1:-Setting-up-the-application)
