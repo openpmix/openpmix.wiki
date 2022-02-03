@@ -4,5 +4,6 @@ There are a number of important values that are to be passed during the nspace r
 
 In addition to registering the job, the host must register each local application process via the `PMIx_server_register_client` API. This allows the PMIx server to create proc-specific internal tracking logic and prepare for accepting a connection request from the client once spawned.
 
+At some point after registration, the RM daemon is ready to spawn its local processes. Prior to spawning each child process, the daemon should call the `PMIx_server_setup_fork` API. This provides the PMIx server library with an opportunity to prepare the environment for this specific process based on the information provided to it during registration and application setup. This includes the passing of any network security keys and endpoint assignments that were made, any programming model/library environmental parameters, and environmental parameters specifying the method and protocol to be used when connecting back to the host daemon.
 
-[Prior stage: Setting up the application](https://github.com/openpmix/openpmix/wiki/Stage-1:-Setting-up-the-application)........................................................[Next stage: Spawning the local processes](https://github.com/openpmix/openpmix/wiki/Stage-3:-Spawning-the-local-processes)
+[Prior stage: Setting up the application](https://github.com/openpmix/openpmix/wiki/Stage-1:-Setting-up-the-application)
