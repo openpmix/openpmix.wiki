@@ -1,3 +1,6 @@
-dd
+Prior to spawning any local processes, each RM daemon registers the application and local processes with its internal PMIx server, providing it with all relevant information pertaining to the application and local environment. Host environments are required to provide a wide range of session-, job-, application-, node-, and process-realm information when registering the job itself via the `PMIx_server_register_nspace` API, and may choose to provide a similarly wide range of optional information. A complete list of the required and optional information is provided in the [PMIx Standard](https://pmix.github.io/uploads/2020/12/pmix-standard-v4.0.pdf) - see Section 16.2.3.
+
+In addition to registering the job, the host must register each local application process via the `PMIx_server_register_client` API. This allows the PMIx server to create proc-specific internal tracking logic and prepare for accepting a connection request from the client once spawned.
+
 
 [Prior stage: Setting up the application](https://github.com/openpmix/openpmix/wiki/Stage-1:-Setting-up-the-application)........................................................[Next stage: Spawning the local processes](https://github.com/openpmix/openpmix/wiki/Stage-3:-Spawning-the-local-processes)
