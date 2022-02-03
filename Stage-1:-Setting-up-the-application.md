@@ -27,6 +27,6 @@ NOTE: the `PMIx_server_setup_local_support` function, and the vendor plugins und
 
 ***
 
-[Prior stage: Collecting inventory](https://github.com/openpmix/openpmix/wiki/Stage-0:-Collecting-Inventory)........................................................[Next stage: Registration](https://github.com/openpmix/openpmix/wiki/Stage-2:-Registration)
+[Prior stage: Collecting inventory](https://github.com/openpmix/openpmix/wiki/Stage-0:-Collecting-Inventory)........................................................[Next stage: Spawning the local processes](https://github.com/openpmix/openpmix/wiki/Stage-2:-Spawning-the-local-processes)
 
 
