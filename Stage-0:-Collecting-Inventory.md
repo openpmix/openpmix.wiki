@@ -15,4 +15,4 @@ Regardless of the method employed, the objective is to "seed" the launcher's PMI
 
 ***
 
-[Next stage: Setting up the application](https://github.com/openpmix/openpmix/wiki/Stage-1:-Setting-up-the-application)
+...............................................................................................................[Next stage: Setting up the application](https://github.com/openpmix/openpmix/wiki/Stage-1:-Setting-up-the-application)
