@@ -23,6 +23,8 @@ The following list of information _required_ for full compliance is taken from v
 
 * PMIX_PROC_MAP: Regular expression describing processes from this job on each node
 
+* PMIX_CREDENTIAL: Blob containing security key for communications across fabrics requiring secure messaging.
+
 
 ### Application-realm Information
 
