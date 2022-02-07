@@ -63,3 +63,8 @@ The following list of _optional_ information is taken from v4.2 of the PMIx Stan
 * PMIX_CPUSET_BITMAP: Bitmap applied to the process upon launch.
 
 * PMIX_DEVICE_DISTANCES: An array of pmix_device_distance_t containing the minimum and maximum distances of the given process location to all devices of the specified type on the local node.
+
+
+***
+
+[Required information](https://github.com/openpmix/openpmix/wiki/Registration:-Fully-compliant-(required))....................................................................[Bare minimum]
