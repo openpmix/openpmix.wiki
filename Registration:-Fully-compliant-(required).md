@@ -70,6 +70,8 @@ In addition, the server must provide the following information for its own node:
 
 * PMIX_LOCAL_PROCS: Array of pmix_proc_t of all processes executing on the local node
 
+* PMIX_TOPOLOGY_SIGNATURE: Topology signature string.
+
 
 ### Proc-realm Information
 
