@@ -29,8 +29,6 @@ The following list of _optional_ information is taken from v4.2 of the PMIx Stan
 
 * PMIX_TDIR_RMCLEAN: Resource Manager will cleanup assigned temporary directory trees.
 
-* PMIX_CRYPTO_KEY: Blob containing crypto key for communications
-
 
 ### Application-realm Information
 
@@ -40,9 +38,9 @@ The following list of _optional_ information is taken from v4.2 of the PMIx Stan
 
 * PMIX_APP_MAP_REGEX: Regular expression describing the result of the process mapping. This attribute may be provided as an individual pmix_info_t entry if only one application is included in the namespace.
 
-* PMIX_PROGRAMMING_MODEL: Programming model being utilized by the application (e.g., “MPI” or “OpenMP”). Note that this information may be _required_ for proper execution by various programming model implementations.
+* PMIX_PROGRAMMING_MODEL: Programming model being utilized by the application (e.g., “MPI” or “OpenMP”).
 
-* PMIX_MODEL_LIBRARY_NAME: Programming model implementation ID (e.g., “OpenMPI” or “MPICH”).
+* PMIX_MODEL_LIBRARY_NAME: Programming model implementation ID (e.g., “ompi” or “mpich”). Note that this information may be _required_ for proper execution by various programming model implementations.
 
 * PMIX_MODEL_LIBRARY_VERSION: Programming model version string (e.g., “2.1.1”).
 
@@ -67,4 +65,4 @@ The following list of _optional_ information is taken from v4.2 of the PMIx Stan
 
 ***
 
-[Required information](https://github.com/openpmix/openpmix/wiki/Registration:-Fully-compliant-(required))....................................................................[Bare minimum]
+[Required information](https://github.com/openpmix/openpmix/wiki/Registration:-Fully-compliant-(required))....................................................................[Bare minimum](https://github.com/openpmix/openpmix/wiki/Registration:-Bare-Minimum)
