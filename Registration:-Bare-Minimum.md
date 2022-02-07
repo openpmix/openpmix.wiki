@@ -9,6 +9,10 @@ The information listed below cannot be accurate across all programming model imp
 
 ### Job-realm information
 
+* PMIX_NSPACE: Namespace of the job - may be a numerical value expressed as a string, but is often an alphanumeric string carrying information solely of use to the system. Required to be unique within the scope of the host environment. Identifies the namespace of the job being registered.
+
+* PMIX_JOBID: Job identifier assigned by the scheduler to the specified job - may be identical to the namespace, but is often a numerical value expressed as a string (e.g., "12345.3").
+
 * PMIX_JOB_SIZE: Total number of processes in the specified job across all contained applications. Note that this value can be different from PMIX_MAX_PROCS. For example, users may choose to subdivide an allocation (running several jobs in parallel within it), and dynamic programming models may support adding and removing processes from a running job on-the-fly. In the latter case, PMIx events may be used to notify processes within the job that the job size has changed.
 
 * PMIX_JOB_NUM_APPS: Number of applications in the job. This is a required attribute if more than one application is included in the job - it may otherwise be omitted.
@@ -20,6 +24,8 @@ The information listed below cannot be accurate across all programming model imp
 
 ### Node-realm information
 
+Node-realm information may be passed as individual pmix_info_t entries if only one node will host processes from the job being registered, or as part of a pmix_data_array_t using the PMIX_NODE_INFO_ARRAY attribute when multiple nodes are involved in the job. The list of data referenced in this way shall include:
+
 * PMIX_LOCAL_SIZE: Number of processes in the specified job on the node.
 
 * PMIX_TMPDIR: Full path to the top-level temporary directory assigned to the session
@@ -29,6 +35,14 @@ The information listed below cannot be accurate across all programming model imp
 * PMIX_LOCAL_PEERS: Comma-delimited list of ranks that are executing on the node within the specified namespace
 
 * PMIX_NODE_OVERSUBSCRIBED: True if the number of processes from this job on the node exceeds the number of slots allocated to it
+
+* PMIX_NODEID: Node identifier expressed as the node’s index (beginning at zero) in an array of nodes within the active session. The value must be unique and directly correlate to the PMIX_HOSTNAME of the node
+
+* PMIX_HOSTNAME: Name of the host, as returned by the gethostname utility or its equivalent. As this information is not related to the namespace, it can be passed using the PMIx_server_register_resources API.
+
+* PMIX_HOSTNAME_ALIASES: Comma-delimited list of names by which the target node is known. As this information is not related to the namespace, it is best passed using the PMIx_server_register_resources API.
+
+* PMIX_TOPOLOGY_SIGNATURE: Topology signature string for the local node
 
 ### Application-realm information
 
