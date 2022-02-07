@@ -95,7 +95,7 @@ Process-realm information shall include the following data for each process in t
 
 In addition, the following information must be provided for processes that are local to this server:
 
-* PMIX_LOCALITY_STRING: String describing the process’ bound location. The string is prefixed by the implementation that created it (e.g., "hwloc") followed by a colon. The remainder of the string represents the corresponding locality as expressed by the underlying implementation.
+* PMIX_LOCALITY_STRING: String describing the process’ bound location. The string is prefixed by the implementation that created it (e.g., "hwloc") followed by a colon. The remainder of the string represents the corresponding locality as expressed by the underlying implementation. The PMIx_server_generate_locality_string API can be used to create the string in the correct format.
 
 * PMIX_PROCDIR: Full path to the subdirectory under PMIX_NSDIR assigned to the specified process.
 
