@@ -56,7 +56,7 @@ The following list of _optional_ information is taken from v4.2 of the PMIx Stan
 
 * PMIX_HOSTNAME: Name of the host, as returned by the gethostname utility or its equivalent.
 
-* PMIX_CPUSET: A string representation of the PU binding bitmap applied to the process upon launch. The string shall begin with the name of the library that generated it (e.g., "hwloc") followed by a colon and the bitmap string itself.
+* PMIX_CPUSET: A string representation of the PU binding bitmap applied to the process upon launch. The string shall begin with the name of the library that generated it (e.g., "hwloc") followed by a colon and the bitmap string itself, as returned by the PMIx_server_generate_cpuset_string API.
 
 * PMIX_CPUSET_BITMAP: Bitmap applied to the process upon launch.
 
