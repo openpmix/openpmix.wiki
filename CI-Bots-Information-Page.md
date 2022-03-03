@@ -6,6 +6,15 @@ All PRs are tested before they can be merged. Sometimes it is necessary to 're-t
 * Trigger all IBM CI: `bot:ibm:retest` (see section below for fine tuning)
 * Trigger LANL CI: `bot:lanl:retest`
 
+## GitHub Action CI Tests
+
+#### Cross Version Triggers
+
+The cross-version tests are run using a docker container. The source for that container is maintained [here](https://github.com/openpmix/pmix-tests/tree/master/crossversion/support) and the container is hosted on [Docker Hub](https://hub.docker.com/r/jjhursey/pmix-xver-tester). Instructions are provided to help you reproduce any errors.
+
+ * To trigger a GitHub Action: [See This Page](https://docs.github.com/en/actions/managing-workflow-runs/re-running-workflows-and-jobs)
+
+
 ## IBM CI Triggers
 
 #### IBM CI Compile Triggers
@@ -27,17 +36,6 @@ All PRs are tested before they can be merged. Sometimes it is necessary to 're-t
  * **IBM CI (Special Builds)**: `bot:ibm:builds:retest`
    - Test a variety of supported, but not frequently exercised builds.
    - This runs on a single node using the builds from [here](https://github.com/openpmix/pmix-tests/tree/master/ci-builds)
-
-#### IBM CI Cross Version Triggers
-
-The cross-version tests are run using a docker container. The source for that container is maintained [here](https://github.com/jjhursey/pmix-xver-tester) and the container is hosted on [Docker Hub](https://hub.docker.com/r/jjhursey/pmix-xver-tester). Instructions are provided to help you reproduce any errors.
-
- * **IBM CI (Cross-version: Client)**: `bot:ibm:xver:retest`
-   - 1 node test
- * **IBM CI (Cross-version: Tool)**: `bot:ibm:xvertool:retest`
-   - 1 node test
- * **IBM CI (Cross-version: make check)**: `bot:ibm:xvercheck:retest`
-   - 1 node test
 
 #### IBM CI Scale Testing Triggers
 
@@ -69,3 +67,17 @@ bot:ibm:scale:42:test
      - Special Value of `0` to disable scale testing
    - Maximum: `160` nodes
 
+
+<!---
+NOTE: This was replaced by the GitHub Actions version of these tests
+#### IBM CI Cross Version Triggers
+
+The cross-version tests are run using a docker container. The source for that container is maintained [here](https://github.com/jjhursey/pmix-xver-tester) and the container is hosted on [Docker Hub](https://hub.docker.com/r/jjhursey/pmix-xver-tester). Instructions are provided to help you reproduce any errors.
+
+ * **IBM CI (Cross-version: Client)**: `bot:ibm:xver:retest`
+   - 1 node test
+ * **IBM CI (Cross-version: Tool)**: `bot:ibm:xvertool:retest`
+   - 1 node test
+ * **IBM CI (Cross-version: make check)**: `bot:ibm:xvercheck:retest`
+   - 1 node test
+-->

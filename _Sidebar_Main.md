@@ -1,6 +1,6 @@
 * [Home](Home)
 * [2 Developer Guide](2-Developer-Guide)
-* [3 PMIx 1.1 Man Pages](3-PMIx-11)
+* [3 PMIx Launch Sequence](https://github.com/openpmix/openpmix/wiki/PMIx-Launch-Sequence)
 * [4 Meetings](4-Meetings)
 * [5 Publications](5-Publications)
 * [6 Examples](6-Examples)
