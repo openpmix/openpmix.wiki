@@ -17,55 +17,21 @@ The cross-version tests are run using a docker container. The source for that co
 
 ## IBM CI Triggers
 
-#### IBM CI Compile Triggers
-
- * **IBM CI (GNU)**: `bot:ibm:gnu:retest`
-   - Retest GNU compiler
-   - Compile only. No run.
- * **IBM CI (XL)**: `bot:ibm:xl:retest`
-   - Retest IBM XL compiler
-   - Compile only. No run.
- * **IBM CI (PGI)**: `bot:ibm:pgi:retest`
-   - Retest PGI compiler
-   - Compile only. No run.
- * **IBM CI (Open MPI GNU CI)**: `bot:ibm:ompi:retest`
-   - Retest GNU compiler and OpenPMIx - this runs the Open MPI GNU CI with this PR
-   - Compile and run test (functional level).
-     - Default: 10 nodes (adjustable via `bot:ibm:nodes:#:test`)
-   - Scale run - Disabled.
- * **IBM CI (Special Builds)**: `bot:ibm:builds:retest`
-   - Test a variety of supported, but not frequently exercised builds.
-   - This runs on a single node using the builds from [here](https://github.com/openpmix/pmix-tests/tree/master/ci-builds)
-
-#### IBM CI Scale Testing Triggers
-
- * **IBM CI (PRRTE)**: `bot:ibm:prrte:retest` / `bot:ibm:scale:retest`
-   - Retest GNU compiler and PRRTE
-   - Compile and run test (functional level).
-   - Scale run option available
-   - Defaults noted below.
-
-Adjustment triggers for scale testing. Notice that they end with `:test` and not `:retest`. If you want to specify one of the below it must be in addition to the `bot:ibm:prrte:retest` trigger. For example:
-```
-bot:ibm:prrte:retest
-bot:ibm:nodes:11:test
-bot:ibm:scale:42:test
-```
-
- * **Functional Testing**: `bot:ibm:nodes:#:test`
-   - Number of "nodes" to use for functional testing.
-   - Default: `10` nodes
+ * `bot:ibm:retest` : Basic testing
+   - Triggers a parallel build with the following configurations:
+     - GNU Compiler on 5 nodes (adjustable via `bot:ibm:nodes:#:test`)
+     - XL Compiler on 3 nodes
+     - PGI Compiler on 3 nodes
+ * `bot:ibm:nodes:#:test` : Increase the number of nodes used for GNU Compiler test
+   - Must also specify `bot:ibm:retest`
+   - Default: `5` nodes
    - Minmum: `1` node
-   - Maximum: `37` nodes
- * **Scale Testing (Default)**: `bot:ibm:scale:test`
-   - Enable scale functional testing with default number of "nodes"
-   - Default: `64` nodes
- * **Scale Testing (Adjustable)**: `bot:ibm:scale:#:test`
-   - Enable scale functional testing with the specified number of "nodes"
-   - Default: `0` (disabled)
-   - Minmum: `0` nodes (disabled)
-     - Special Value of `0` to disable scale testing
-   - Maximum: `160` nodes
+   - Maximum: `128` nodes
+ * `bot:ibm:ppn:#:test` : Define the number of processes-per-node to use during testing
+   - Must also specify `bot:ibm:retest`
+   - Default: `4`
+   - Minmum: `1`
+   - Maximum: `20`
 
 
 <!---
