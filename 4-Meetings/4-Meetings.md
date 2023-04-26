@@ -4,9 +4,10 @@ The OpenPMIx development community meets (nearly) every Thursday to discuss open
 
 A reminder email is sent to the mailing list every week before the meeting. If the meeting is canceled for some reason then an announcement will also be made on the mailing list.
 
- * **Date/Time:** [First Thursday of month](https://calendar.google.com/calendar/embed?src=6b830fb12f47ef476ebbdc56a79bfefe4fa0e67a9f4b88480ce4f0e3f14dbca3%40group.calendar.google.com&ctz=America%2FNew_York) at 3 pm US Eastern / 12 noon US Pacific
+ * **Date/Time:** First Thursday of month at 3 pm US Eastern / 12 noon US Pacific
  * **Webex Information:** [https://recaptcha.open-mpi.org/pmix-recaptcha/](https://recaptcha.open-mpi.org/pmix-recaptcha/)
- * **OpenPMIx-devel iCal:** [Subscription link](https://calendar.google.com/calendar/ical/6b830fb12f47ef476ebbdc56a79bfefe4fa0e67a9f4b88480ce4f0e3f14dbca3%40group.calendar.google.com/public/basic.ics)
+ * **OpenPMIx-devel Calendar:** [[iCal Subscription link](https://calendar.google.com/calendar/ical/6b830fb12f47ef476ebbdc56a79bfefe4fa0e67a9f4b88480ce4f0e3f14dbca3%40group.calendar.google.com/public/basic.ics)] 
+[[Public Calendar](https://calendar.google.com/calendar/embed?src=6b830fb12f47ef476ebbdc56a79bfefe4fa0e67a9f4b88480ce4f0e3f14dbca3%40group.calendar.google.com&ctz=America%2FNew_York)]
 
 ## Minutes
 
