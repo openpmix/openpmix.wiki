@@ -16,7 +16,7 @@ Probably the first thing you should do is join the conversation. The PMIx commun
 <ul>
 	<li>our <a href="https://pmix-workspace.slack.com" rel="noopener noreferrer" target="_blank">Slack channel</a> for developers. You'll almost always find at least one community member there, and we regularly use the <em>general</em> channel for discussions on either of the libraries. You'll also be able to track pull requests and commits to all three PMIx community areas on the <em>feed</em> channel.</li>
 	<li>issues posted on the <a href="https://github.com/pmix/pmix-standard/issues" rel="noopener noreferrer" target="_blank">Standard</a>, <a href="https://github.com/pmix/pmix/issues" rel="noopener noreferrer" target="_blank">PRIL</a>, or <a href="https://github.com/pmix/prrte/issues" rel="noopener noreferrer" target="_blank">PRRTE</a> GitHub repository corresponding to the target of your question or comment.</li>
-	<li>community members meet every Thursday at noon US Pacific for a <a href="https://recaptcha.open-mpi.org/pmix-recaptcha/" rel="noopener noreferrer" target="_blank">telecon</a> to discuss the Standard and the code libraries.</li>
+	<li>community members meet on first Thursday of month at 11am US Eastern for a <a href="https://openpmix.org/captcha/" rel="noopener noreferrer" target="_blank">telecon</a> to discuss the implementation and the Standard.</li>
 	<li>the <a href="https://groups.google.com/forum/#!forum/pmix" rel="noopener noreferrer" target="_blank">mailing list</a>. The list isn't as heavily used as the other methods, but we do post announcements there and many of us monitor it for questions and comments</li>
 </ul>
 

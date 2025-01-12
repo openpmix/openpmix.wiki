@@ -25,7 +25,7 @@ More information on obtaining and building the PMIx Reference RTE is available <
 
 <strong>Developer's Telecon</strong>
 
-The PMIx developers meet weekly on Thursdays at noon US Pacific to discuss the standard, implementation issues, and release roadmap. The meeting is open to all interested parties. Meeting information is available <a href="https://www.open-mpi.org/pmix-recaptcha/" rel="noopener" target="_blank">here</a>.
+The PMIx developers meet on first Thursday of month at 11am US Eastern to discuss the standard, implementation issues, and release roadmap. The meeting is open to all interested parties. Meeting information is available <a href="https://openpmix.org/captcha/" rel="noopener" target="_blank">here</a>.
 
 <strong>Working Group Meetings</strong>
 <ul>
