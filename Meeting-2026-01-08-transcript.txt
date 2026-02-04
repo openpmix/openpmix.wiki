@@ -1,0 +1,1886 @@
+WEBVTT
+
+1
+00:00:51.160 --> 00:00:52.390
+Ralph: Hey, Thomas.
+
+2
+00:01:00.910 --> 00:01:04.140
+Ralph: Thomas, you around? You're on mute, if you are.
+
+3
+00:01:09.670 --> 00:01:10.550
+Thomas Naughton (ORNL): Hey, Ralph.
+
+4
+00:01:11.050 --> 00:01:11.710
+Ralph: Mmm.
+
+5
+00:01:12.290 --> 00:01:18.130
+Ralph: I don't know what'll happen. When I first went through the CAPTCHA,
+
+6
+00:01:18.520 --> 00:01:21.180
+Ralph: I got a thing saying the meeting had been ended.
+
+7
+00:01:23.540 --> 00:01:30.880
+Ralph: So, we'll see if other people encounter that or not. I went through a second time, and it went through, so I don't know what that was about.
+
+8
+00:01:30.880 --> 00:01:34.079
+Thomas Naughton (ORNL): I wonder if it's because I hadn't joined yet?
+
+9
+00:01:34.350 --> 00:01:36.360
+Ralph: Oh, that's possible, I don't know.
+
+10
+00:01:38.030 --> 00:01:41.609
+Thomas Naughton (ORNL): Because I thought I had set those settings up. That was one of the things I asked.
+
+11
+00:01:41.950 --> 00:01:53.970
+Thomas Naughton (ORNL): Another guy here has the license, and he always generates these for me, and so one of them was, you know, make sure I don't have to be there, but also, like, this year it's gonna auto-transcribe so we can get notes easy and all that crap.
+
+12
+00:01:54.560 --> 00:01:55.130
+Thomas Naughton (ORNL): Stuff.
+
+13
+00:01:55.130 --> 00:01:57.019
+Ralph: Okay. Yeah. Sure.
+
+14
+00:01:57.020 --> 00:01:58.680
+Thomas Naughton (ORNL): Okay, good to know.
+
+15
+00:01:59.020 --> 00:02:03.379
+Thomas Naughton (ORNL): If you got a second afterwards, maybe we can test after this meeting and just see.
+
+16
+00:02:03.590 --> 00:02:04.270
+Ralph: Sure.
+
+17
+00:02:04.430 --> 00:02:05.220
+Ralph: Sure.
+
+18
+00:02:06.150 --> 00:02:06.980
+Felip Moll: Hello?
+
+19
+00:02:07.870 --> 00:02:08.360
+Thomas Naughton (ORNL): Hello!
+
+20
+00:02:08.360 --> 00:02:10.039
+Ralph: Hey, Philip, how you doing?
+
+21
+00:02:10.500 --> 00:02:18.330
+Ralph: I'm fine, just getting back to work after these holidays.
+
+22
+00:02:19.210 --> 00:02:21.629
+Felip Moll: I knew everything good.
+
+23
+00:02:23.270 --> 00:02:28.889
+Ralph: Still… still fighting with this knee, but other than that, things are fine.
+
+24
+00:02:29.950 --> 00:02:31.089
+Felip Moll: Okay, it's…
+
+25
+00:02:50.280 --> 00:03:02.050
+Thomas Naughton (ORNL): Yeah, I managed to take vacation during the holiday, had a lot of things planned for both work and home projects, and then promptly got sick. And so all I did… all I did was manage to use my vacation time to get well.
+
+26
+00:03:02.050 --> 00:03:03.410
+Felip Moll: Could we call her.
+
+27
+00:03:03.410 --> 00:03:08.339
+Thomas Naughton (ORNL): Yeah, it's like, this… this is no vacation, you know? I got gypped!
+
+28
+00:03:08.750 --> 00:03:11.740
+Ralph: Yeah, really.
+
+29
+00:03:13.690 --> 00:03:17.400
+Felip Moll: Vacations are not good for getting killed.
+
+30
+00:03:17.400 --> 00:03:20.110
+Thomas Naughton (ORNL): Yeah, that's like, that's… that's no fair, you know?
+
+31
+00:03:20.110 --> 00:03:23.580
+Ralph: That's right.
+
+32
+00:03:24.820 --> 00:03:25.969
+Ralph: Oh, wow.
+
+33
+00:03:28.430 --> 00:03:29.250
+Felip Moll: Throw me out.
+
+34
+00:03:31.590 --> 00:03:33.700
+Sonja Happ (ParTec): Hey, hello! Happy New Year!
+
+35
+00:03:34.640 --> 00:03:35.160
+Thomas Naughton (ORNL): Hello.
+
+36
+00:03:35.160 --> 00:03:37.030
+Felip Moll: Hello, Happy New Year!
+
+37
+00:03:39.760 --> 00:03:41.760
+Ralph: Good to see you again, Sonya.
+
+38
+00:03:43.190 --> 00:03:45.600
+Ralph: Well, hear you, but still.
+
+39
+00:03:49.100 --> 00:03:54.070
+Sonja Happ (ParTec): I was in the old room, by the way. I was using the old,
+
+40
+00:03:54.230 --> 00:03:57.610
+Sonja Happ (ParTec): Zoom link, so let's move later a little bit.
+
+41
+00:03:58.450 --> 00:04:02.699
+Ralph: Oh, cool. Okay, cool. I have to update my calendar entry.
+
+42
+00:04:06.900 --> 00:04:10.990
+Ralph: Well, thank you for the, testing report. That was good to hear.
+
+43
+00:04:11.310 --> 00:04:12.549
+Sonja Happ (ParTec): Yeah, you're welcome.
+
+44
+00:04:17.730 --> 00:04:21.000
+Ralph: Guess we'll give people a couple minutes, just in case other people show up.
+
+45
+00:04:23.880 --> 00:04:33.730
+Thomas Naughton (ORNL): And just because it's happening automatically, these meetings now are setting up to do the recording, not because we care about the visual, but because it'll transcribe also?
+
+46
+00:04:33.890 --> 00:04:40.600
+Thomas Naughton (ORNL): And so when these activate, we'll just get transcriptions, but just letting everybody know that it's being recorded, just…
+
+47
+00:04:41.700 --> 00:04:42.790
+Thomas Naughton (ORNL): Full clarity.
+
+48
+00:04:43.670 --> 00:04:46.329
+Felip Moll: Well, I just… hold on.
+
+49
+00:04:47.620 --> 00:04:49.150
+Felip Moll: There are two of you now.
+
+50
+00:04:52.660 --> 00:04:55.250
+Ralph: Yeah, I think you now show up on here twice, Philippe.
+
+51
+00:04:58.240 --> 00:05:01.430
+Ralph: Well, you're twice as important as the rest of us, that's what it is.
+
+52
+00:05:03.330 --> 00:05:05.740
+Felip Moll: No, the application just crashed.
+
+53
+00:05:06.380 --> 00:05:07.230
+Ralph: Oh, it did?
+
+54
+00:05:07.490 --> 00:05:08.190
+Felip Moll: Yeah.
+
+55
+00:05:08.440 --> 00:05:09.170
+Felip Moll: Wow.
+
+56
+00:05:09.790 --> 00:05:10.530
+Ralph: Huh.
+
+57
+00:05:14.550 --> 00:05:18.209
+Ralph: Well, there you are, now you're back to one.
+
+58
+00:05:18.210 --> 00:05:26.230
+Felip Moll: Yeah, but now it's minimized, and I cannot make it bigger. I just… See, a small square.
+
+59
+00:05:27.760 --> 00:05:28.380
+Ralph: Yeah.
+
+60
+00:05:28.500 --> 00:05:29.589
+Ralph: Who knows?
+
+61
+00:05:31.210 --> 00:05:35.259
+Ralph: Well, why don't we… why don't we go ahead and we'll, we'll start.
+
+62
+00:05:35.550 --> 00:05:46.780
+Ralph: I may have to step out for a minute here at some point, because I've got a workman that's coming, and I just need to acknowledge his existence, and then tell him, go do what you need to do.
+
+63
+00:05:46.990 --> 00:05:49.820
+Ralph: So…
+
+64
+00:05:50.450 --> 00:06:05.889
+Ralph: So, let me see, I said we'd start off with this brief recap of these two roadmap meetings, except that looking at who's here, Sonia, you were there for one, not for the other, but everybody else was there for both, so…
+
+65
+00:06:06.100 --> 00:06:13.510
+Ralph: I don't know if Norbert got a chance to update you on the second meeting, or do you want me to do a quick update?
+
+66
+00:06:13.760 --> 00:06:26.430
+Sonja Happ (ParTec): No, I am back just from vacation since Monday, and we didn't have a chance to catch up. But I followed the discussion that is going on in this issue about versioning.
+
+67
+00:06:26.850 --> 00:06:31.539
+Sonja Happ (ParTec): Is there anything beyond… That one should know.
+
+68
+00:06:31.770 --> 00:06:36.179
+Ralph: Not really. I think that,
+
+69
+00:06:37.740 --> 00:06:45.960
+Ralph: you know, my sense of it was that, you know, the meetings were good, we had a lot of, you know, exchange, and I think people maybe
+
+70
+00:06:46.210 --> 00:06:50.009
+Ralph: Hopefully, walked away with a better understanding of the situation.
+
+71
+00:06:50.570 --> 00:06:55.770
+Ralph: And what we're… what we're trying to do… to resolve
+
+72
+00:06:56.460 --> 00:07:02.820
+Ralph: we… I don't think we actually resolved anything, nor did I expect we would, really, because…
+
+73
+00:07:03.140 --> 00:07:07.679
+Ralph: You know, it all falls down to the same thing we've had
+
+74
+00:07:08.360 --> 00:07:11.789
+Ralph: correctly, for the last 22 years. That is…
+
+75
+00:07:12.230 --> 00:07:17.250
+Ralph: We need… we need organizations to step up to the plate and provide.
+
+76
+00:07:17.380 --> 00:07:21.350
+Ralph: You know, people power, and… and it's never happened.
+
+77
+00:07:21.590 --> 00:07:28.750
+Ralph: Came close a couple of times with organizations that wanted to try, and then just basically it fell apart. But,
+
+78
+00:07:29.270 --> 00:07:34.240
+Ralph: It's just never happened, so… I think…
+
+79
+00:07:34.900 --> 00:07:38.970
+Ralph: That's where it sits right now, is, you know.
+
+80
+00:07:39.640 --> 00:07:44.640
+Ralph: Can we get organizations to, you know, provide some help?
+
+81
+00:07:45.350 --> 00:07:46.340
+Ralph: or not.
+
+82
+00:07:46.530 --> 00:07:51.809
+Ralph: And, and we'll just have to wait and see, you know, how that develops.
+
+83
+00:07:54.550 --> 00:07:59.760
+Ralph: So that's kind of where it all sits. And I think, you know, the versioning discussion on the issue
+
+84
+00:08:00.330 --> 00:08:08.519
+Ralph: as I was trying to politely, hopefully politely, get across in my last posting on that is, you know, it's all…
+
+85
+00:08:08.630 --> 00:08:12.419
+Ralph: Interesting, and the input is appreciated.
+
+86
+00:08:13.510 --> 00:08:16.850
+Ralph: But minus help, committed help.
+
+87
+00:08:17.460 --> 00:08:25.710
+Ralph: Ultimately, it falls down to what am I able and willing to do? And so…
+
+88
+00:08:26.210 --> 00:08:31.860
+Ralph: you know, what I'm gonna do, because I've got… two releases…
+
+89
+00:08:32.559 --> 00:08:38.549
+Ralph: that are staring me in the face, that I have got to get out, in order not to hold up people who need them.
+
+90
+00:08:39.210 --> 00:08:47.070
+Ralph: And so… You know, minus getting, you know, some people stepping in here in the next.
+
+91
+00:08:47.860 --> 00:08:51.099
+Ralph: few weeks, which I don't think is going to happen.
+
+92
+00:08:51.400 --> 00:08:57.459
+Ralph: Or I don't expect it, I should say. Be pleasant surprise, but…
+
+93
+00:08:57.910 --> 00:09:01.819
+Ralph: What I'm gonna do is, I'm gonna get out the…
+
+94
+00:09:02.330 --> 00:09:07.760
+Ralph: 5010 from Pimix, and the 3013 from Perte.
+
+95
+00:09:08.260 --> 00:09:12.520
+Ralph: And then, I explored a little with what
+
+96
+00:09:12.620 --> 00:09:20.049
+Ralph: how hard it would be to do some, you know, different approaches on the other series, the 6 series from Pimix and the
+
+97
+00:09:21.370 --> 00:09:23.350
+Ralph: 4 series for perte.
+
+98
+00:09:23.570 --> 00:09:28.160
+Ralph: Versus, you know, like a 7 and 5 kind of thing, and all these other possibilities.
+
+99
+00:09:28.900 --> 00:09:33.599
+Ralph: And what I finally settled on was that I would, release a…
+
+100
+00:09:33.860 --> 00:09:39.119
+Ralph: Pimix, since there's already a 6.0 out, I'll release a 6.1.
+
+101
+00:09:39.680 --> 00:09:47.480
+Ralph: Which is consistent with what I had put in the release notes for 6.0, which is that, you know, we would… we would keep incrementing
+
+102
+00:09:47.930 --> 00:09:51.650
+Ralph: That middle, triplet number.
+
+103
+00:09:51.920 --> 00:09:58.470
+Ralph: As we advanced along, and that there'd be, you know, changes along in there.
+
+104
+00:09:59.040 --> 00:10:06.639
+Ralph: So we would do that, and then in the Perte 4.0 series, had a similar kind of note in its release.
+
+105
+00:10:06.960 --> 00:10:12.209
+Ralph: And so I'm gonna do a 4.1 there. And basically, those are both going to be just…
+
+106
+00:10:12.430 --> 00:10:16.440
+Ralph: A re-forking from master, as opposed to…
+
+107
+00:10:16.610 --> 00:10:19.299
+Ralph: Trying to cherry-pick my way through.
+
+108
+00:10:19.590 --> 00:10:23.120
+Ralph: To create them, so…
+
+109
+00:10:24.060 --> 00:10:29.900
+Ralph: So that's what I'm gonna do in the absence of anything, anybody else, you know, stepping in.
+
+110
+00:10:30.670 --> 00:10:36.559
+Ralph: And that'll also go out towards the end of January, just because…
+
+111
+00:10:37.370 --> 00:10:40.370
+Ralph: There are people waiting on it, and so I gotta get them out.
+
+112
+00:10:41.430 --> 00:10:49.059
+Ralph: The only thing holding up the releases at this point I've gotten feedback
+
+113
+00:10:49.260 --> 00:10:53.670
+Ralph: from two, organizations, the debugger guys.
+
+114
+00:10:53.810 --> 00:11:01.120
+Ralph: And, and Sonia saying that, you know, from their testing, the 5.0 and, and 3.0 from Perte.
+
+115
+00:11:01.360 --> 00:11:02.979
+Ralph: Are both looking good.
+
+116
+00:11:03.380 --> 00:11:10.080
+Ralph: I have one… report negative, that's Amazon.
+
+117
+00:11:10.630 --> 00:11:18.689
+Ralph: And what they're doing that's different is they are hitting Pimix with massively threaded applications.
+
+118
+00:11:19.390 --> 00:11:21.979
+Ralph: And they're exposing a few places.
+
+119
+00:11:22.190 --> 00:11:25.170
+Ralph: Where we don't thread shift,
+
+120
+00:11:25.980 --> 00:11:30.780
+Ralph: the, the APIs before we start touching things, so…
+
+121
+00:11:31.630 --> 00:11:35.560
+Ralph: I'm having to go through and finish cleaning all that up.
+
+122
+00:11:36.650 --> 00:11:43.200
+Ralph: And so, that's gonna probably take me… A little time.
+
+123
+00:11:43.200 --> 00:11:44.000
+Thomas Naughton (ORNL): Hey, Ralph.
+
+124
+00:11:44.140 --> 00:11:57.409
+Thomas Naughton (ORNL): Yeah. On that thread shifting point, so I've been completely, it's dormant for the last couple weeks. Sure. The, the thread shifting thing, is that a regression, or is that irrespective of the
+
+125
+00:11:57.560 --> 00:11:59.190
+Thomas Naughton (ORNL): The series you're on.
+
+126
+00:11:59.790 --> 00:12:05.929
+Ralph: The latter. It's not a regression. It's never been done correctly, if you will.
+
+127
+00:12:05.930 --> 00:12:07.749
+Thomas Naughton (ORNL): Okay, so it doesn't really matter. Okay, okay.
+
+128
+00:12:07.750 --> 00:12:09.200
+Ralph: Yeah, yeah.
+
+129
+00:12:09.780 --> 00:12:18.130
+Ralph: I mean, you could argue, well, you could go ahead and release it, because it's no worse than what it was, it's not a regression, but at the same time, it's like, yeah, but…
+
+130
+00:12:18.130 --> 00:12:26.260
+Thomas Naughton (ORNL): Yeah, no, I just didn't know if it was because those thread-shifting things were coming through, if, like, this was exposing a flaw there, or if it was just, like… okay, yeah, anyway, yeah.
+
+131
+00:12:26.260 --> 00:12:26.830
+Ralph: Yeah.
+
+132
+00:12:26.830 --> 00:12:27.390
+Thomas Naughton (ORNL): Makes sense.
+
+133
+00:12:27.390 --> 00:12:35.810
+Ralph: Well, you know, what… what we've seen before, and again, this is an OpenMPI thing, but,
+
+134
+00:12:36.630 --> 00:12:41.139
+Ralph: Once a release series starts, it takes about 2…
+
+135
+00:12:41.570 --> 00:12:45.530
+Ralph: Sometimes as much as 3 years before people start to use it.
+
+136
+00:12:46.470 --> 00:12:58.490
+Ralph: It's just… it's just the way the community is, and so OMPI 5.0 is where Pimix really got ingrained in the OMPI series, releases.
+
+137
+00:12:58.620 --> 00:13:00.959
+Ralph: And OMP 5.0's been out for about
+
+138
+00:13:01.140 --> 00:13:03.970
+Ralph: Two… two and a half years now.
+
+139
+00:13:04.110 --> 00:13:06.730
+Ralph: And it's just starting to be used.
+
+140
+00:13:07.410 --> 00:13:08.420
+Ralph: So…
+
+141
+00:13:08.650 --> 00:13:20.370
+Ralph: As a result, you know, what we're seeing now is that organizations are starting to get serious about testing it. So, Amazon never tested it at all, the whole 5.0 series.
+
+142
+00:13:20.700 --> 00:13:22.530
+Ralph: Until last month.
+
+143
+00:13:23.150 --> 00:13:28.939
+Ralph: Over the holidays, and then they started testing it. And so…
+
+144
+00:13:29.070 --> 00:13:38.859
+Ralph: And there have been a couple other organizations that have hit me in the last month or so, that it's clear that they are just starting to test, with it. And so…
+
+145
+00:13:39.250 --> 00:13:48.819
+Ralph: You know, obviously, the normal operation, if you will, the regular kind of operation, has been in use for quite a while, and we're pretty comfortable with that, but…
+
+146
+00:13:48.980 --> 00:13:53.310
+Ralph: It's these… I'll call them edge case,
+
+147
+00:13:53.690 --> 00:13:59.530
+Ralph: Examples that people are playing with, where they're, you know, they're trying all the whistles and bells, all the buttons.
+
+148
+00:13:59.680 --> 00:14:01.189
+Ralph: Get… get touched.
+
+149
+00:14:01.380 --> 00:14:13.539
+Ralph: And then these extreme stress cases where a guy spawns off 100 threads in his program and starts having them randomly do things and exposes that, hey, there's a race condition somewhere.
+
+150
+00:14:14.000 --> 00:14:24.560
+Ralph: That you'd never see in real life, but you do in that kind of a stress. Well, maybe there is somebody with 100 threads per application process, but…
+
+151
+00:14:25.370 --> 00:14:28.149
+Ralph: Anyway. So, yeah.
+
+152
+00:14:28.150 --> 00:14:40.620
+Thomas Naughton (ORNL): Are these coming through… sorry, I'm just, again, coming back into things. Are these coming through, just direct Ralph emails, or are they going through the list, or are they going through tickets, or how are these, being surfaced, out of curiosity?
+
+153
+00:14:41.140 --> 00:14:43.569
+Ralph: It's a mix.
+
+154
+00:14:43.710 --> 00:14:58.439
+Ralph: So, the Amazon stuff is coming in, or was coming in, through the OMPI issues. Okay. I think I've got him redirected. Where is he coming in now? He's now coming into the Pimix issues.
+
+155
+00:14:58.720 --> 00:15:15.710
+Ralph: I know Ian Lee, I've worked with him before, from Amazon, so I just had to re-steer him. But he's there. The debugger guys prefer to come on a direct email. I ask them not to, but they do.
+
+156
+00:15:15.940 --> 00:15:23.399
+Ralph: So it's… I get it from one of those three channels, and it just varies by who's reporting.
+
+157
+00:15:25.310 --> 00:15:38.219
+Thomas Naughton (ORNL): Okay, and the reason I was asking was one of the things last year we talked about was having, like, a series of, like, you know, checkmarks that, you know, this has been tested, so this is the beginning of people starting to report back in that.
+
+158
+00:15:38.220 --> 00:15:41.399
+Ralph: Right. Before you can do a release, and so maybe…
+
+159
+00:15:41.610 --> 00:15:44.179
+Thomas Naughton (ORNL): Thinking through what, you know, should that be…
+
+160
+00:15:44.650 --> 00:15:57.730
+Thomas Naughton (ORNL): you know, an issue that, you know, X number of tests, you know, we've got these, you know, these things need to pass to guarantee… I'm just trying to put some structure around what that would look like to avoid it being…
+
+161
+00:15:58.110 --> 00:16:00.970
+Thomas Naughton (ORNL): You know, all on you again.
+
+162
+00:16:00.970 --> 00:16:01.450
+Ralph: Yeah.
+
+163
+00:16:01.460 --> 00:16:10.149
+Thomas Naughton (ORNL): One more step of, alright, well, let's put a process in for this, and then we'll just use this as the, the guinea pig scenario to sort of
+
+164
+00:16:10.430 --> 00:16:11.659
+Thomas Naughton (ORNL): Work that through.
+
+165
+00:16:12.210 --> 00:16:13.659
+Thomas Naughton (ORNL): Yeah, it's what you want.
+
+166
+00:16:14.180 --> 00:16:15.960
+Thomas Naughton (ORNL): What would you want it to be?
+
+167
+00:16:16.070 --> 00:16:16.810
+Thomas Naughton (ORNL): Oh.
+
+168
+00:16:16.810 --> 00:16:19.629
+Ralph: Well, I think what would be great is if we could
+
+169
+00:16:19.860 --> 00:16:26.599
+Ralph: I mean, if we had a dedicated list of testers, which I tried to put together, and could
+
+170
+00:16:26.810 --> 00:16:30.099
+Ralph: You know, just have a checklist of, these guys report okay.
+
+171
+00:16:30.550 --> 00:16:36.610
+Ralph: That, that's a start. It's also, you know, if you can…
+
+172
+00:16:36.910 --> 00:16:40.030
+Ralph: It's harder to do it by feature.
+
+173
+00:16:40.230 --> 00:16:42.730
+Ralph: You know, because…
+
+174
+00:16:43.090 --> 00:16:58.480
+Ralph: It's not clear, you know, what do you mean by that? Like, you know, I thought the iOS stuff was all doing great until Amazon beat the crud out of it and said, hey, wait a minute, there's a race condition. It's like, well, I would have checked it off, and… but… but no.
+
+175
+00:16:58.750 --> 00:17:04.290
+Ralph: So, it's… Well, obviously, what you'd love to do is to see a…
+
+176
+00:17:04.520 --> 00:17:06.359
+Ralph: You know, some kind of a…
+
+177
+00:17:08.440 --> 00:17:09.730
+Thomas Naughton (ORNL): Test we can, sort of.
+
+178
+00:17:09.730 --> 00:17:17.680
+Ralph: Yeah, if we had more of a test suite that we could, you know, just check off, okay, we passed, and we passed under these conditions.
+
+179
+00:17:17.980 --> 00:17:27.049
+Ralph: That would be the ideal thing, but we really don't. We have somewhat of one for Pimix, but it's nowhere near comprehensive enough.
+
+180
+00:17:27.210 --> 00:17:31.680
+Thomas Naughton (ORNL): Yeah, that's what I was… I was just looking at the PIMEX tests repo now.
+
+181
+00:17:32.460 --> 00:17:33.080
+Ralph: Yeah.
+
+182
+00:17:33.080 --> 00:17:37.800
+Thomas Naughton (ORNL): And maybe… maybe that begins to be a checkmark Like, you know.
+
+183
+00:17:37.800 --> 00:17:38.140
+Ralph: I mean…
+
+184
+00:17:38.140 --> 00:17:40.700
+Thomas Naughton (ORNL): These must pass versus good to pass.
+
+185
+00:17:40.990 --> 00:17:43.660
+Thomas Naughton (ORNL): And you just make it real simple, you know, it's not a…
+
+186
+00:17:43.660 --> 00:17:44.180
+Ralph: Yeah.
+
+187
+00:17:44.180 --> 00:17:49.190
+Thomas Naughton (ORNL): a wishy-washy thorough thing. You were like, alright, I got two people who passed these Done.
+
+188
+00:17:49.370 --> 00:17:50.060
+Thomas Naughton (ORNL): You know.
+
+189
+00:17:50.320 --> 00:17:52.350
+Ralph: Well, you know, like… yeah, go ahead, Sonia.
+
+190
+00:17:52.350 --> 00:17:55.350
+Sonja Happ (ParTec): I think it would also be interesting to… to know…
+
+191
+00:17:55.570 --> 00:18:02.580
+Sonja Happ (ParTec): which testers test what. In my case, for example, I didn't run a test suit, I was running the MPI test suit to check if
+
+192
+00:18:02.600 --> 00:18:21.680
+Sonja Happ (ParTec): we see anything in production that goes in the wrong thing, the wrong way, if MPI likes this new release candidate. So, if we have a list of testers, it would also be good to understand what they're actually testing when they're running tests, and what PIMX environment they're using. Are they using Perti? Are they using their own? Is it whatever it is?
+
+193
+00:18:21.680 --> 00:18:27.549
+Sonja Happ (ParTec): So that people know, okay, that's already covered in the tests, and maybe there's a gap somewhere.
+
+194
+00:18:27.550 --> 00:18:31.290
+Sonja Happ (ParTec): For some of the features that don't get tested.
+
+195
+00:18:31.460 --> 00:18:38.650
+Sonja Happ (ParTec): I think that would be useful, to have it either somewhere in the wiki, or wherever we want to document such things.
+
+196
+00:18:38.770 --> 00:18:41.329
+Sonja Happ (ParTec): Not sure what is a good place.
+
+197
+00:18:42.630 --> 00:18:45.289
+Ralph: That's a good boy… a good idea, yeah.
+
+198
+00:18:46.270 --> 00:18:53.030
+Ralph: let me think about how I can capture some of this that gets reported back to me, because
+
+199
+00:18:53.850 --> 00:19:07.960
+Ralph: You know, and you're right, I mean, like, most of the testing reports I get, or bug reports I get, are Pimix with Perte, because they're coming from the OMPI community. Like I said in those meetings we had, you know, I…
+
+200
+00:19:08.350 --> 00:19:19.719
+Ralph: I see the OMPI issues. I see Pimix issues and perte issues when they get filed. I don't see para station issues. I don't look at, track slurm issues. I don't track Cray issues.
+
+201
+00:19:20.230 --> 00:19:24.560
+Ralph: I don't… I can't see him. But…
+
+202
+00:19:24.940 --> 00:19:29.509
+Ralph: So, so those are the ones I see. So most of the stuff is gonna be…
+
+203
+00:19:29.870 --> 00:19:37.820
+Ralph: stock MPI with, Perte as the runtime, and Pimix, you know, as the… as the middleware.
+
+204
+00:19:38.470 --> 00:19:43.210
+Ralph: Then occasionally, you know, so that only tests
+
+205
+00:19:43.410 --> 00:20:02.059
+Ralph: Frankly. Well, it's gotten a little bigger with OBV5, it'll get a little bigger again with OBV6, but otherwise, the range of what gets tested is, you know, isn't that comprehensive. Nor do these… do these guys, you know, most of these people
+
+206
+00:20:02.170 --> 00:20:06.539
+Ralph: do like what Amazon's doing with this massively threaded application.
+
+207
+00:20:07.060 --> 00:20:16.679
+Ralph: So… Yeah, you know, so, so, so I'm only seeing a limited amount.
+
+208
+00:20:16.950 --> 00:20:18.400
+Ralph: And,
+
+209
+00:20:18.950 --> 00:20:27.659
+Ralph: Maybe what we can do is… is try and expose that a little more so people can look and say, hey, wait a minute, you know, we're not really stress testing this thing.
+
+210
+00:20:28.050 --> 00:20:30.340
+Ralph: As early as we could.
+
+211
+00:20:30.470 --> 00:20:33.559
+Ralph: Those PIMX tests that are in the PIMX test suite.
+
+212
+00:20:33.660 --> 00:20:36.659
+Ralph: I actually run those on the CI.
+
+213
+00:20:37.210 --> 00:20:47.509
+Ralph: But that's only with one node, and maybe two processes kind of thing, because I, you know, you can't do that much in the… in those, in the GitHub CI.
+
+214
+00:20:48.170 --> 00:20:51.840
+Ralph: So, you know, yeah, we're passing them.
+
+215
+00:20:51.950 --> 00:20:58.629
+Ralph: But… you know, I wouldn't want to put a lot of faith in that, in terms of production.
+
+216
+00:20:59.030 --> 00:21:10.720
+Thomas Naughton (ORNL): Yeah, it sort of feels like you kind of need a release suite. You know, it's like, alright, this is the, you know, kind of like the MTT world, where we would run, you know, a more exhaustive test set before a release, and see how things are going.
+
+217
+00:21:11.250 --> 00:21:15.790
+Thomas Naughton (ORNL): And report back. You know, they can run more often, but you really care
+
+218
+00:21:16.370 --> 00:21:21.819
+Thomas Naughton (ORNL): I guess you want them to run often so that you don't run into all the problems right before the lease, but
+
+219
+00:21:21.970 --> 00:21:28.620
+Thomas Naughton (ORNL): that's, you know, chicken and the egg sort of thing. But, I mean, that's distinct from what gets run on the CI, so…
+
+220
+00:21:28.900 --> 00:21:31.059
+Thomas Naughton (ORNL): I'm taking… Sorry, sorry, go ahead.
+
+221
+00:21:31.060 --> 00:21:32.849
+Ralph: You're good. Well, that's alright.
+
+222
+00:21:32.850 --> 00:21:50.020
+Thomas Naughton (ORNL): Well, I was gonna say, I'm trying to take notes here, because one of the things I had on my to-do list before the break was to kind of have a page for people who do have time to, you know, like, the guys here locally who can test in the operations side, like, they care about the MPI support.
+
+223
+00:21:50.070 --> 00:21:55.840
+Thomas Naughton (ORNL): But, you know, and as it relates to this, they would… they would care. But they're gonna need a…
+
+224
+00:21:55.910 --> 00:22:09.529
+Thomas Naughton (ORNL): you know, what do you want from me? You know, I got, you know, two guys, and they got, you know, a quarter of a day, what do you want from me? You know, and that's what I'm trying to sort of say, and then if they have a way to sort of relay that efficiently.
+
+225
+00:22:09.720 --> 00:22:16.260
+Thomas Naughton (ORNL): Either… either, you know, through an issue, or a page that they sign off on, or a mailing list, you know, whatever we want.
+
+226
+00:22:16.770 --> 00:22:23.239
+Thomas Naughton (ORNL): Then, you know, they probably could care less, as long as it's well-defined and, you know, they'll do the test.
+
+227
+00:22:23.700 --> 00:22:29.449
+Thomas Naughton (ORNL): So that's why I'm asking, and the other point that surfaced here is not just the tests.
+
+228
+00:22:29.610 --> 00:22:40.890
+Thomas Naughton (ORNL): But the environment, that's a really good point, is like, you know, are you testing under Slurm? Are you testing under, you know, other environments? Are you testing just local hosts, number of nodes? You know, capturing some of that stuff
+
+229
+00:22:41.360 --> 00:22:46.699
+Thomas Naughton (ORNL): in the test report, I think would be useful. And if it could be
+
+230
+00:22:47.010 --> 00:22:50.639
+Thomas Naughton (ORNL): less human and more processed, I think, you know, would be…
+
+231
+00:22:51.040 --> 00:22:53.740
+Thomas Naughton (ORNL): More… as… as squires, more better.
+
+232
+00:22:54.620 --> 00:23:10.469
+Felip Moll: But… but you are talking about testing other… other stuff, for example, the integration with Slurm, and this can raise up problems which are not PMIX-specific. So, why not do a NetSuite
+
+233
+00:23:10.540 --> 00:23:22.359
+Felip Moll: only for PMIX, so only for the features and the API from PMIX. It would be synthetic, artificial testing, but maybe it's more scoped, I don't know.
+
+234
+00:23:22.630 --> 00:23:28.639
+Felip Moll: Because you, you can try with OpenMPI, with NSMR, with many other systems.
+
+235
+00:23:28.950 --> 00:23:33.589
+Felip Moll: And this can be a huge amount of work.
+
+236
+00:23:34.410 --> 00:23:35.290
+Ralph: Okay.
+
+237
+00:23:35.290 --> 00:23:41.309
+Felip Moll: Also, just to give some pointers of how we do that.
+
+238
+00:23:41.450 --> 00:23:59.470
+Felip Moll: in Slurm, we have Jenkins and several nodes, we run pipelines, we… and we run the tests on the cloud, on… on hosted machines, but on the cloud. And, yeah, I think maybe that's too much for PMIX,
+
+239
+00:23:59.510 --> 00:24:05.610
+Felip Moll: But it's an idea. Automatizing this is… is very useful for us to test.
+
+240
+00:24:05.810 --> 00:24:07.250
+Felip Moll: But it's a lot of work.
+
+241
+00:24:08.350 --> 00:24:14.890
+Ralph: Well, the, it is, yeah, I hear ya. The, the PMIX test suite
+
+242
+00:24:15.300 --> 00:24:18.880
+Ralph: only exercises EMIX. It does not…
+
+243
+00:24:19.330 --> 00:24:24.750
+Ralph: You know, it doesn't use an environment other than
+
+244
+00:24:25.890 --> 00:24:36.900
+Ralph: I guess you do need to launch some of these processes, I'm just looking at them real quick. But, you know, they do need to be… like, one set has its own launcher with it that you can just run them with.
+
+245
+00:24:37.330 --> 00:24:40.249
+Ralph: Another set really requires that there be
+
+246
+00:24:40.440 --> 00:24:45.209
+Ralph: you know, somebody starting it, so like an S run of these processes.
+
+247
+00:24:45.630 --> 00:24:54.719
+Ralph: The problem that we have with the PIMEX test suite is,
+
+248
+00:24:55.700 --> 00:24:59.610
+Ralph: That you… you really need to…
+
+249
+00:24:59.820 --> 00:25:07.350
+Ralph: to run them on something. You know, you can run most of these on CI, and there's a whole section here that runs CI.
+
+250
+00:25:07.640 --> 00:25:11.290
+Ralph: And there's a bunch of other stuff in there that one can run.
+
+251
+00:25:11.600 --> 00:25:16.959
+Ralph: But does not run well on CI, because it's looking for multiple nodes.
+
+252
+00:25:17.420 --> 00:25:23.050
+Ralph: And then, you know, then you got the whole stress test thing, where you really do need a dedicated machine of some kind.
+
+253
+00:25:23.400 --> 00:25:24.560
+Ralph: To run it.
+
+254
+00:25:25.210 --> 00:25:26.310
+Ralph: the,
+
+255
+00:25:27.110 --> 00:25:37.030
+Ralph: So, the problems we've had with the test suite is that IBM, when they were a member of the project, they had set up
+
+256
+00:25:37.770 --> 00:25:49.860
+Ralph: a set of nodes, I think they had, like, either 3 or 5 nodes, and they would pull down nightly and run the entire test suite in there, and… and try and, you know, find any regressions.
+
+257
+00:25:50.250 --> 00:25:55.099
+Ralph: I think they even did it on PRs, too, but I don't remember. It might have been.
+
+258
+00:25:56.970 --> 00:26:07.190
+Ralph: But they then, you know, about 3, 4 years ago now, they… they, they got on the AI bug and quit doing anything with anything else.
+
+259
+00:26:07.960 --> 00:26:11.110
+Ralph: And so those machines went away.
+
+260
+00:26:11.760 --> 00:26:14.309
+Ralph: And we haven't had anything to replace it.
+
+261
+00:26:14.910 --> 00:26:18.289
+Ralph: you know, I've looked at doing it in the cloud, or maybe sending it, but…
+
+262
+00:26:18.490 --> 00:26:21.790
+Ralph: You know, you get a little tired of paying for that out of your pocket.
+
+263
+00:26:21.900 --> 00:26:23.219
+Ralph: After a while, and…
+
+264
+00:26:23.400 --> 00:26:27.470
+Ralph: I just… I just can't do it anymore. I mean, it's not that it's too much money, it's just…
+
+265
+00:26:27.470 --> 00:26:32.150
+Felip Moll: And what about running Dockers, for example? Docker?
+
+266
+00:26:32.530 --> 00:26:34.000
+Felip Moll: Doing what?
+
+267
+00:26:34.240 --> 00:26:40.590
+Ralph: Yeah, that's what I do when I develop, is I run containers on my machine.
+
+268
+00:26:41.170 --> 00:26:51.959
+Ralph: But… You know, again, that's a very limited exposure. It's just, you know, my Mac running Linux Docker containers.
+
+269
+00:26:52.380 --> 00:26:54.590
+Ralph: You know, it's something.
+
+270
+00:26:55.070 --> 00:26:58.249
+Ralph: But… It's… it's not very much.
+
+271
+00:26:58.690 --> 00:27:03.270
+Ralph: But, I do try to do a little bit of that.
+
+272
+00:27:03.410 --> 00:27:07.350
+Ralph: I admit I don't do as much, probably, as I should, just because
+
+273
+00:27:07.720 --> 00:27:09.920
+Ralph: There's only so many hours in the day.
+
+274
+00:27:10.800 --> 00:27:15.270
+Ralph: And, and it's just me, so…
+
+275
+00:27:15.910 --> 00:27:22.749
+Ralph: But those are all possibilities of things that people could do, if they wanted to put a little effort into it.
+
+276
+00:27:23.280 --> 00:27:24.720
+Ralph: That would be great.
+
+277
+00:27:26.620 --> 00:27:28.010
+Thomas Naughton (ORNL): And, so…
+
+278
+00:27:28.550 --> 00:27:34.809
+Thomas Naughton (ORNL): I think… so I'm trying to draw to, you know, the takeaway here I see is, sort of, if we had a…
+
+279
+00:27:35.000 --> 00:27:38.680
+Thomas Naughton (ORNL): A weekly commitment to a multi-node test.
+
+280
+00:27:38.860 --> 00:27:43.500
+Thomas Naughton (ORNL): That focused, to begin with, just on some PIMEX tests.
+
+281
+00:27:44.190 --> 00:27:48.240
+Thomas Naughton (ORNL): Getting that pipeline You know, in reporting back results.
+
+282
+00:27:48.430 --> 00:27:51.380
+Thomas Naughton (ORNL): would be useful, and so that's what I'm… I'm…
+
+283
+00:27:51.580 --> 00:27:57.800
+Thomas Naughton (ORNL): I don't know how automated we can make it, or how exposed we can make it, but even just a report of, this is what I tested.
+
+284
+00:27:57.850 --> 00:28:12.019
+Thomas Naughton (ORNL): It's on multi-node, here's what the result was, and getting that automated, that might be something… again, a lot of these guys are in the acceptance testing side of our house, so they have, you know, all sorts of things they're running, so they could possibly add this just to one of their pipelines, and
+
+285
+00:28:12.250 --> 00:28:13.329
+Thomas Naughton (ORNL): Maybe, you know.
+
+286
+00:28:13.950 --> 00:28:27.700
+Thomas Naughton (ORNL): generate the results without too much added effort. That's… that's why I was hoping that they could help, but I… I have to be very clear for what I'd like to add to the picture, and so I think that… that's… that's what we've distilled here for… for, again, for that. That's not…
+
+287
+00:28:28.080 --> 00:28:32.420
+Thomas Naughton (ORNL): That's not the… the answer for everything, but I think that would certainly not hurt.
+
+288
+00:28:32.840 --> 00:28:38.119
+Ralph: Well, I mean, one thing you have access to, Thomas, that the rest of us don't, is
+
+289
+00:28:38.630 --> 00:28:43.309
+Ralph: You could easily just set this Pimix test suite up as an MTT run.
+
+290
+00:28:43.360 --> 00:28:44.050
+Thomas Naughton (ORNL): Yeah.
+
+291
+00:28:45.020 --> 00:28:49.790
+Ralph: And just… just let MTT chew… chew on it. Yeah.
+
+292
+00:28:50.370 --> 00:28:52.669
+Ralph: So, I mean, there are ways to do this.
+
+293
+00:28:54.120 --> 00:28:57.889
+Ralph: you know, I can do what I can, but it's…
+
+294
+00:28:58.290 --> 00:29:09.869
+Ralph: it's becoming clear to me, at least, that it's probably unrealistic for me to… to commit to putting a lot of effort into creating an automated system that even runs on my Mac.
+
+295
+00:29:10.700 --> 00:29:14.760
+Ralph: I just… Don't have the energy.
+
+296
+00:29:14.930 --> 00:29:21.970
+Ralph: And I'm… I'll be honest, I'm swamped with, you know, Amazon bug reports and…
+
+297
+00:29:22.680 --> 00:29:27.830
+Ralph: you know, everything else is going on, so… Yeah.
+
+298
+00:29:27.830 --> 00:29:35.209
+Thomas Naughton (ORNL): No, fair, and these are… these are things we can farm out, like, let's just spread the love, and so, that's, that's what, you know, that's the…
+
+299
+00:29:35.570 --> 00:29:43.750
+Thomas Naughton (ORNL): you know, but making sure we're clear for what the pieces are, so I think… I think that, you know, highlights a couple things, and I… Philippe, you're… you're from SCIDMD, right?
+
+300
+00:29:43.910 --> 00:29:46.859
+Felip Moll: Well, now I'm from Namibia.
+
+301
+00:29:46.860 --> 00:29:48.890
+Thomas Naughton (ORNL): Oh, I'm sorry, that's…
+
+302
+00:29:48.890 --> 00:29:50.240
+Felip Moll: Old habits.
+
+303
+00:29:50.240 --> 00:30:06.759
+Thomas Naughton (ORNL): Those Mellanox buddies are… I have the same comment for me every time. But, you know, like, I can't imagine that, you know, you guys would, not have automated testing for your Slurm processes, so if we wanted to get Slurm reports, like, down the line.
+
+304
+00:30:07.020 --> 00:30:12.970
+Thomas Naughton (ORNL): That would be fantastic to be able to get those, but if you have a place to report them, where we all report them in one place, like.
+
+305
+00:30:13.160 --> 00:30:18.230
+Thomas Naughton (ORNL): That would be… Very useful for all the people, sort of.
+
+306
+00:30:18.340 --> 00:30:23.699
+Thomas Naughton (ORNL): you know, putting the process in there. And Sonya, your comments earlier about what you tested
+
+307
+00:30:23.950 --> 00:30:28.430
+Thomas Naughton (ORNL): You know, maybe different than what Philippe and I test.
+
+308
+00:30:29.340 --> 00:30:48.860
+Sonja Happ (ParTec): On that matter, I think it was on last meeting, or the first of those two versioning meetings we had in December, where I mentioned that there might be a facility at Julich Supercomputing Center in Germany, where… with a 50-note, approximate a 50-note system that is used for research, so if we break it, we break it.
+
+309
+00:30:49.230 --> 00:31:05.249
+Sonja Happ (ParTec): And I'm in discussion with the guys at JEC, because that's nothing I can decide on my own, of course, if it would be possible to use this for testing, at least release candidates. The background why we're not really can make a commitment to do an automated weekly testing is that
+
+310
+00:31:05.250 --> 00:31:20.490
+Sonja Happ (ParTec): PIMIX is there in two different sides of the system software stack. So, one side, we have a PIMIX that connects to the process environment, that's just one version, and then the user has its own… may have its own version in the user environment.
+
+311
+00:31:20.680 --> 00:31:32.650
+Sonja Happ (ParTec): So, it's not just… we spin off a job, and the user can do things. In order to really test the candidate, we would need to make a new installation through the system software, through the operations teams in Julich.
+
+312
+00:31:32.720 --> 00:31:39.089
+Sonja Happ (ParTec): To put the release candidate in the right places. This is hard to automate, through CI.
+
+313
+00:31:39.090 --> 00:31:45.869
+Sonja Happ (ParTec): So I'm… they people are just coming back from their holidays, and I'm trying to catch them up, also with Norbed, of course.
+
+314
+00:31:45.870 --> 00:32:05.780
+Sonja Happ (ParTec): and trying to find a solution. We do have a related project, a funded project, that relates to PIMEX for the next couple of years, and maybe we can cut off a little bit of that work that we need to do to support this community and get stable releases out.
+
+315
+00:32:06.270 --> 00:32:24.060
+Sonja Happ (ParTec): That might be an argument. So I'm discussing with them. Again, I cannot decide this just as partake, but Novat sounded interested, proposed that, and then we deferred it to beginning of 2026 to get this further, because we need the admin team on board.
+
+316
+00:32:25.630 --> 00:32:26.310
+Ralph: Well, I…
+
+317
+00:32:26.310 --> 00:32:26.820
+Felip Moll: Great.
+
+318
+00:32:26.820 --> 00:32:29.030
+Ralph: Yeah, that is, and I… I…
+
+319
+00:32:29.260 --> 00:32:33.869
+Ralph: I can't tell you enough how much I appreciate you doing that, so…
+
+320
+00:32:33.870 --> 00:32:38.900
+Sonja Happ (ParTec): you updated. I hope I have some news in the next meeting in February.
+
+321
+00:32:38.900 --> 00:32:39.440
+Ralph: Okay.
+
+322
+00:32:39.440 --> 00:32:40.670
+Sonja Happ (ParTec): How this goes.
+
+323
+00:32:40.700 --> 00:32:48.730
+Sonja Happ (ParTec): Because Hulik is currently planning an update, or we're starting to plan an update from PEMIX 5 to 6.
+
+324
+00:32:48.730 --> 00:33:02.630
+Sonja Happ (ParTec): And now that this whole versioning discussion is ongoing, I said, okay, maybe we wait how we will end up, and maybe not use 600, let's wait and see what happens. So they may be interested in doing some…
+
+325
+00:33:02.630 --> 00:33:06.260
+Sonja Happ (ParTec): testing of what will likely be 6.1.
+
+326
+00:33:06.320 --> 00:33:13.650
+Sonja Happ (ParTec): Anyway, quite soon, and then this whole setup may be useful also in that context.
+
+327
+00:33:15.370 --> 00:33:23.729
+Ralph: Yeah, I would… I would advise waiting for 6.1 because of all these bug fixes. Like I said, I played a little with trying to…
+
+328
+00:33:24.050 --> 00:33:27.920
+Ralph: Cherry-picked my way up, and…
+
+329
+00:33:28.700 --> 00:33:36.330
+Ralph: But I did it with Pimix, trying to go from, 6.0 to 601, I guess, is what I was looking at.
+
+330
+00:33:37.640 --> 00:33:47.239
+Ralph: There were over a hundred cherry picks to try and bring it up to date to get all the bug fixes in and bring it up to date, and it was hilarious.
+
+331
+00:33:47.940 --> 00:33:53.409
+Ralph: Oh, it… it was agony. But then, the worst part of it, Sonya, when I got done.
+
+332
+00:33:53.630 --> 00:34:00.149
+Ralph: GitHub sat there and ran it and flagged it green and passed all the CIs, but it would not let me commit it.
+
+333
+00:34:00.440 --> 00:34:07.360
+Ralph: Because it said… basically, it claimed, oh, it looks to us like there must be some kind of a conflict.
+
+334
+00:34:07.690 --> 00:34:19.250
+Ralph: So I tried various ways of rebasing it and everything else. There was no conflict. So I contacted GitHub and asked, what the heck? And they said, oh, it's just too many commits. You need to break this all up.
+
+335
+00:34:19.659 --> 00:34:23.379
+Ralph: I'm not doing that all again.
+
+336
+00:34:23.389 --> 00:34:25.699
+Sonja Happ (ParTec): That's when reality strikes back, yeah.
+
+337
+00:34:25.699 --> 00:34:31.009
+Ralph: Yeah, yeah, I'll just, I'll just fork master. We'll go that route.
+
+338
+00:34:31.129 --> 00:34:31.729
+Ralph: But.
+
+339
+00:34:31.730 --> 00:34:34.489
+Sonja Happ (ParTec): So, do you plan to do release candidates?
+
+340
+00:34:34.489 --> 00:34:35.360
+Ralph: Or… Yes.
+
+341
+00:34:35.639 --> 00:34:36.139
+Ralph: Yes, there was.
+
+342
+00:34:36.139 --> 00:34:38.439
+Sonja Happ (ParTec): One… okay, so then we could…
+
+343
+00:34:38.849 --> 00:34:46.519
+Sonja Happ (ParTec): maybe started using this system already then, if I can reach the people, finally, and they're back from vacation.
+
+344
+00:34:46.830 --> 00:34:52.450
+Ralph: The only reason I don't have outer a 6-1 release candidate at the moment is because
+
+345
+00:34:52.570 --> 00:34:57.030
+Ralph: I wanted to wait to hear from you, because I knew you were going to test 5.0.
+
+346
+00:34:57.340 --> 00:35:04.240
+Ralph: And all the bugs that get reported on Fiverr go into, obviously, master, and therefore are in 6.1.
+
+347
+00:35:04.600 --> 00:35:11.569
+Ralph: Hmm. But, this Amazon thing, came along, in the last few days, and that… that…
+
+348
+00:35:12.150 --> 00:35:24.499
+Ralph: I'll figure it, you know, if they're exposing those kind of race conditions, somebody's gonna hit them, so might as well bite the bullet and get them fixed before I do a 6-1 release candidate.
+
+349
+00:35:24.650 --> 00:35:29.209
+Ralph: So… It'll come soon, I hope.
+
+350
+00:35:30.340 --> 00:35:31.959
+Sonja Happ (ParTec): I keep fingers crossed.
+
+351
+00:35:32.180 --> 00:35:42.989
+Ralph: Yeah. They've hit me with 3 things, I'm working on the first one, but, hopefully there aren't any more that they find.
+
+352
+00:35:45.140 --> 00:35:51.790
+Ralph: So… All right, well, you know, I think those are all promising things, and
+
+353
+00:35:52.610 --> 00:35:58.860
+Ralph: I can, you know, try in some free time here to go back and look at the test suite, because the
+
+354
+00:36:00.030 --> 00:36:04.079
+Ralph: it's kind of in a little disarray, because IBM had
+
+355
+00:36:05.050 --> 00:36:07.929
+Ralph: Put in a bunch of scripts and stuff like that to run
+
+356
+00:36:08.030 --> 00:36:11.909
+Ralph: On their machine… on their test setup.
+
+357
+00:36:12.120 --> 00:36:15.800
+Ralph: And I gotta look at those and see if I can figure out, you know, how…
+
+358
+00:36:16.060 --> 00:36:24.189
+Ralph: transferable those are. You know, if somebody wanted to run it, like, at Oak Ridge, you know, could they just run one of those scripts and it would just do it?
+
+359
+00:36:24.700 --> 00:36:27.230
+Ralph: I need to look at that a little bit and see.
+
+360
+00:36:27.870 --> 00:36:31.250
+Ralph: But hopefully… Hopefully, it'll just run.
+
+361
+00:36:33.580 --> 00:36:38.740
+Ralph: Okay, well, so that, that's kind of where we are.
+
+362
+00:36:39.540 --> 00:36:49.919
+Ralph: Don't really have a whole lot more for you guys. We talked about what the release strategy's gonna be, and it's gonna be 6.1 and 4.1.
+
+363
+00:36:50.340 --> 00:36:55.490
+Ralph: Which are basically gonna be the master branches, because…
+
+364
+00:36:55.900 --> 00:36:58.820
+Ralph: You know, the only difference between
+
+365
+00:36:59.270 --> 00:37:10.769
+Ralph: 6.0 and 4.0, are… and they're… and the head of the master is just all the bug fixes that have come through, since those guys were released, so…
+
+366
+00:37:11.370 --> 00:37:16.610
+Ralph: So that'll be pretty current.
+
+367
+00:37:17.410 --> 00:37:28.429
+Ralph: There haven't been any new features going into any of these things in the, you know, any time recently, really. Especially not in Pimix. Pimix has been really stable for quite a while now.
+
+368
+00:37:29.410 --> 00:37:31.309
+Ralph: Minus bug fixes.
+
+369
+00:37:32.000 --> 00:37:41.649
+Ralph: This project to do and make things elastic, I sent you a note, Sonia, about it. You may have crawled through all your back. Okay, good.
+
+370
+00:37:41.950 --> 00:37:48.790
+Ralph: I'm trying to get to it, but it's… it's gotta come after, you know, getting these bug fixes done, so…
+
+371
+00:37:49.450 --> 00:37:52.690
+Ralph: I'm not making much progress on it at the moment.
+
+372
+00:37:52.850 --> 00:37:57.460
+Ralph: But that would be the next big feature, and that'll be a Curte thing, not a Pimix thing.
+
+373
+00:37:57.640 --> 00:38:00.309
+Sonja Happ (ParTec): Yeah, that's how I understood your mail, so…
+
+374
+00:38:00.310 --> 00:38:01.140
+Ralph: Yeah.
+
+375
+00:38:01.380 --> 00:38:08.409
+Sonja Happ (ParTec): I think I will contact the BC guy to understand a bit better in which context they're going to use it.
+
+376
+00:38:09.030 --> 00:38:13.460
+Sonja Happ (ParTec): Yeah. To have a little bit of exchange, and then… We see.
+
+377
+00:38:13.920 --> 00:38:15.460
+Ralph: How we can collaborate.
+
+378
+00:38:16.460 --> 00:38:17.400
+Ralph: Sounds good.
+
+379
+00:38:17.890 --> 00:38:26.200
+Ralph: See, big changes or big fixes that have gone in, Let's see…
+
+380
+00:38:27.640 --> 00:38:34.210
+Ralph: Sort of things people care about. The debugger operation was… wasn't working properly,
+
+381
+00:38:34.600 --> 00:38:38.570
+Ralph: For one particular use case. It worked fine for the others, but…
+
+382
+00:38:38.830 --> 00:38:48.209
+Ralph: The one where the debugger spawns off MPI run, if you will, which then spawns off processes. That one wasn't working quite correct.
+
+383
+00:38:48.440 --> 00:38:53.339
+Ralph: The DDT guys brought it to my attention, so we got that fixed.
+
+384
+00:38:53.760 --> 00:38:56.580
+Ralph: And then there's…
+
+385
+00:38:57.840 --> 00:39:06.029
+Ralph: Really, the only other one that was of any impact to people is, you know, when you call PMIX get, you can ask that the cache be refreshed.
+
+386
+00:39:06.430 --> 00:39:11.100
+Ralph: That was not working in, PIMX5.
+
+387
+00:39:11.620 --> 00:39:17.300
+Ralph: And so I fixed that. Just, it's a one-line fix, but it needed to be done.
+
+388
+00:39:18.430 --> 00:39:24.400
+Ralph: For anybody who cares, there were a number of things wrong with Perte.
+
+389
+00:39:24.730 --> 00:39:29.659
+Ralph: But most… most of them were mapper-related things,
+
+390
+00:39:30.590 --> 00:39:33.529
+Ralph: And so, I fixed all of those.
+
+391
+00:39:34.200 --> 00:39:43.609
+Ralph: a lot of them were edge case kind of things, well, what if I want to map by this, and have it do that, have it do this, bind over this way, and stuff, and go, yeah, well…
+
+392
+00:39:43.970 --> 00:39:48.490
+Ralph: That doesn't work, but I'll fix it. So, it was that kind of stuff.
+
+393
+00:39:49.640 --> 00:39:58.770
+Ralph: I guess the main thing that happens in Perte now, going into 4, per day…
+
+394
+00:39:58.890 --> 00:40:08.000
+Ralph: Had been set up so that the mapping and binding and ranking directives, you know, how we place processes and rank them.
+
+395
+00:40:08.350 --> 00:40:09.790
+Ralph: Assign rinks to them.
+
+396
+00:40:09.960 --> 00:40:22.580
+Ralph: Was all assigned at the job level, so if you had a, you know, multi-executable command line, they all wound up with the exact same placement strategy applied to them.
+
+397
+00:40:22.920 --> 00:40:30.670
+Ralph: I had somebody, Rather beating me up over the holidays about, you know, that that wasn't
+
+398
+00:40:30.800 --> 00:40:32.660
+Ralph: sufficient. It was Azure.
+
+399
+00:40:32.940 --> 00:40:37.140
+Ralph: That they really needed it by app… by executable.
+
+400
+00:40:37.650 --> 00:40:42.950
+Ralph: And so I spent a little time over the holidays, and actually, got that to work.
+
+401
+00:40:43.610 --> 00:40:47.580
+Ralph: So now you can specify in Perte 4,
+
+402
+00:40:48.020 --> 00:40:53.950
+Ralph: You know, a different placement strategy for each executable on the command line.
+
+403
+00:40:54.730 --> 00:41:02.139
+Ralph: Those are the main differences, the things that have gone in, other than just, you know,
+
+404
+00:41:03.390 --> 00:41:04.770
+Ralph: bug fixes
+
+405
+00:41:05.050 --> 00:41:13.180
+Ralph: I guess the only other thing that came up that was… that was annoying and a little difficult… Azure, has a…
+
+406
+00:41:13.500 --> 00:41:16.650
+Ralph: Rather odd or different,
+
+407
+00:41:17.730 --> 00:41:28.760
+Ralph: way of doing things. They, they don't use containers, they use actual virtual machines. And so the hypervisor has to take some of the cores.
+
+408
+00:41:28.950 --> 00:41:31.530
+Ralph: For its… its exclusive use.
+
+409
+00:41:31.940 --> 00:41:38.710
+Ralph: And when they do that, what happens is the topology is no longer symmetric. By that, I mean that
+
+410
+00:41:39.250 --> 00:41:41.760
+Ralph: Typical topology in a chip.
+
+411
+00:41:41.950 --> 00:41:52.560
+Ralph: You know, all the… all the NUMAS have the same number of cores under them, or threads under them. The L3 caches have the same number of cores under them.
+
+412
+00:41:52.700 --> 00:41:53.850
+Ralph: etc.
+
+413
+00:41:54.270 --> 00:41:57.860
+Ralph: But in the Azure machines, that's not true.
+
+414
+00:41:58.340 --> 00:42:05.530
+Ralph: You know, they'll have… Looking at the L3 caches, they have
+
+415
+00:42:05.880 --> 00:42:07.719
+Ralph: Five of them that have 8
+
+416
+00:42:07.980 --> 00:42:13.949
+Ralph: Cores, and then one that only has 4, because the hypervisor took them.
+
+417
+00:42:14.380 --> 00:42:17.720
+Ralph: And then they'll have 5 that have 8, and 1 that has 4.
+
+418
+00:42:18.190 --> 00:42:25.050
+Ralph: And so, what that does is it… it… it complicates…
+
+419
+00:42:25.730 --> 00:42:30.089
+Ralph: the, the placements strategies.
+
+420
+00:42:30.470 --> 00:42:36.649
+Ralph: Because things aren't symmetric. HWLOC doesn't like asymmetric topologies. It, it, it, it…
+
+421
+00:42:37.180 --> 00:42:45.799
+Ralph: It doesn't… well, it just doesn't like them. But it does them. You just have to put a lot of integration code above it in order to make it work right.
+
+422
+00:42:46.350 --> 00:42:48.649
+Ralph: And so,
+
+423
+00:42:49.240 --> 00:43:01.660
+Ralph: So I've been working with Azure to try and figure out the best way to do this, and we've got a way that works. I've got an alternate way that would be cleaner and use less memory.
+
+424
+00:43:01.850 --> 00:43:13.070
+Ralph: And, they're working to get me an account that I don't have to pay for, that will let me test it on their machine and debug it and try and get it to work, so…
+
+425
+00:43:13.380 --> 00:43:25.049
+Ralph: You guys, I don't think, do that, but just as a heads up, in case you ever encounter it, or you have any of your users that talk to you about, hey, I tried this on Azure and it didn't work.
+
+426
+00:43:25.350 --> 00:43:32.640
+Ralph: That's… Probably what's going on is you're encountering this asymmetric topology problem.
+
+427
+00:43:33.870 --> 00:43:36.810
+Ralph: So… It's just…
+
+428
+00:43:36.810 --> 00:43:39.930
+Thomas Naughton (ORNL): Good to know, Ralph, actually. We… we…
+
+429
+00:43:40.380 --> 00:43:47.359
+Thomas Naughton (ORNL): intentionally keep them uniform, because when they reserve the system cores, that way that all the L3 caches do look symmetric.
+
+430
+00:43:47.540 --> 00:43:51.210
+Thomas Naughton (ORNL): But that problem has come up.
+
+431
+00:43:51.870 --> 00:43:56.609
+Thomas Naughton (ORNL): For people mixing and matching their job scripts where they don't have it, but I've never seen it where it's…
+
+432
+00:43:57.140 --> 00:44:03.279
+Thomas Naughton (ORNL): on a… you know, that… that diverse. So that is very good information to know, because I…
+
+433
+00:44:03.800 --> 00:44:10.509
+Thomas Naughton (ORNL): would not have… understood the… That would have been… the user would have said it at the beginning.
+
+434
+00:44:10.510 --> 00:44:21.119
+Ralph: Yeah, well, with Perte, your workaround, if you encounter it, is to set the heteronodes command line option.
+
+435
+00:44:21.460 --> 00:44:26.330
+Ralph: So that we… we… we just treat every node as if it's completely different.
+
+436
+00:44:26.690 --> 00:44:33.810
+Ralph: It eats up some extra memory on MPI run, because it's storing the topology of every node on there.
+
+437
+00:44:33.990 --> 00:44:36.370
+Ralph: Even though it actually doesn't need to.
+
+438
+00:44:36.590 --> 00:44:42.540
+Ralph: And that's what I'm trying to resolve, because the nodes are the same, they're just… they're just asymmetric.
+
+439
+00:44:42.690 --> 00:44:46.640
+Ralph: each node is, and so… at least on Azure.
+
+440
+00:44:47.020 --> 00:44:48.730
+Ralph: And so,
+
+441
+00:44:49.190 --> 00:44:56.800
+Ralph: you know, you need to be able to trigger the extra integration to say, hey, here's how we have to make HWLOC deal with this.
+
+442
+00:44:56.990 --> 00:45:07.310
+Ralph: And right now, the hetero nodes flag does that, and so I'm trying to take that out so you don't have to… don't store all these topologies, because it gets to be rather large.
+
+443
+00:45:07.460 --> 00:45:15.660
+Ralph: So… Anyway, I guess that's about it.
+
+444
+00:45:16.180 --> 00:45:17.389
+Ralph: That's about it.
+
+445
+00:45:17.670 --> 00:45:20.879
+Ralph: So… Does anybody have anything else?
+
+446
+00:45:21.190 --> 00:45:22.450
+Ralph: Wanna talk about?
+
+447
+00:45:25.130 --> 00:45:29.739
+Sonja Happ (ParTec): Perhaps just the usual quick check-up when's the next planned meeting?
+
+448
+00:45:30.420 --> 00:45:38.289
+Ralph: It's… So, you know, if you want, Sonia, you could, subscribe to the Pimix calendar.
+
+449
+00:45:38.460 --> 00:45:50.680
+Sonja Happ (ParTec): I do, but sometimes, you know, there are collisions with, I don't know, events whatsoever. So, for me, I have it on the calendar on the 5th of February, and
+
+450
+00:45:50.860 --> 00:45:55.349
+Sonja Happ (ParTec): would be… okay to have it there. I'm not sure about the others.
+
+451
+00:45:56.040 --> 00:45:59.120
+Ralph: It is indeed on the 5th of February.
+
+452
+00:46:01.590 --> 00:46:03.960
+Thomas Naughton (ORNL): Good. Yeah, that works for me, unless we need…
+
+453
+00:46:03.960 --> 00:46:05.269
+Sonja Happ (ParTec): Nobody's shouting.
+
+454
+00:46:08.310 --> 00:46:08.930
+Ralph: Okay.
+
+455
+00:46:08.930 --> 00:46:09.830
+Sonja Happ (ParTec): Okay.
+
+456
+00:46:09.830 --> 00:46:12.820
+Ralph: Well, thanks again, folks, for coming. Thank you.
+
+457
+00:46:12.820 --> 00:46:14.310
+Sonja Happ (ParTec): Thank you, bud, for your time.
+
+458
+00:46:14.860 --> 00:46:19.769
+Ralph: We will, I will talk to you guys in February, I guess.
+
+459
+00:46:20.870 --> 00:46:22.070
+Thomas Naughton (ORNL): Wonderful.
+
+460
+00:46:22.910 --> 00:46:24.180
+Ralph: Alright, take care, everybody.
+
+461
+00:46:24.180 --> 00:46:25.220
+Felip Moll: Thank you.
+
+462
+00:46:25.220 --> 00:46:25.670
+Sonja Happ (ParTec): I care!
+
+463
+00:46:25.670 --> 00:46:27.700
+Ralph: Bye. Bye-bye. Bye-bye.
+
+464
+00:46:27.700 --> 00:46:28.650
+Thomas Naughton (ORNL): Hey, Ralph?
+
+465
+00:46:28.650 --> 00:46:30.420
+Ralph: Yeah, oh yeah, you were gonna stay on, weren't we?
+
+466
+00:46:30.420 --> 00:46:35.190
+Thomas Naughton (ORNL): Yeah, let's, you want to do that quick test to just see if it was a snafu or a one-off thing?
+
+467
+00:46:35.560 --> 00:46:37.230
+Ralph: Yeah, sure, sure.
+
+468
+00:46:37.230 --> 00:46:49.859
+Thomas Naughton (ORNL): just, so I think what we need to do is… so we'll let this end, give it 30 seconds to let it, you know, not think it's the same meeting as this one, and have you, if you want, we can get on Slack, but have you connect
+
+469
+00:46:50.000 --> 00:46:53.510
+Thomas Naughton (ORNL): And if you can't get in, you know, let me know, but I… I think that…
+
+470
+00:46:53.900 --> 00:46:55.430
+Thomas Naughton (ORNL): That's my fear. So, okay.
+
+471
+00:46:55.430 --> 00:46:58.480
+Ralph: Okay, alright, let's give it a try. Thanks, bye.
+
