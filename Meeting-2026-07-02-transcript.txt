@@ -1,0 +1,489 @@
+Source transcript 1: ../2026-07-02-meeting-July/GMT20260702-145759_Recording.transcript.vtt
+
+Sonja Happ (ParTec): Hello!
+Ralph: Hey, Sonia, how are ya?
+Sonja Happ (ParTec): Good, how are you?
+Ralph: Well, I'm hanging in there.
+Ralph: You can get in there.
+Ralph: You guys are… have more of a heat wave going than we do over here, though ours… we have one as well, but…
+Ralph: Not as bad as what you guys have, I guess.
+Sonja Happ (ParTec): Oh, it's getting better. So, today is below 20 and rainy.
+Sonja Happ (ParTec): Appreciate this kind of weather.
+Ralph: Fantastic! Yeah.
+Sonja Happ (ParTec): Last week, he was above… 40 degrees Celsius, that was not really…
+Ralph: No.
+Ralph: No.
+Sonja Happ (ParTec): Thanks a lot for these areas, actually.
+Ralph: Yeah, I, we've been… we've been sitting…
+Ralph: At around… well, let's see, let me convert it for you so that you don't have to figure it out.
+Ralph: 92. Around 35 degrees.
+Ralph: Celsius is where we're sitting.
+Isaías Alberto Comprés Ureña: Yeah.
+Ralph: Yeah.
+Ralph: It is, it is. It's hotter in the eastern part of the country than it is here, but…
+Ralph: Lots of fires, and lots of, lots of wind.
+Ralph: So… yeah, we got a big fire just south of us.
+Ralph: That's, completely uncontained, because the wind is blowing too hard.
+Ralph: And it's It's burning its way up to a city called Pueblo, which is a fairly good-sized city.
+Ralph: But, yeah, so everybody's kind of in a panic down there. They're about…
+Ralph: 60 miles south of us, so…
+Ralph: We just get the smoke, we don't have the fire threat, but… Not… not good.
+Isaías Alberto Comprés Ureña: You know that Pueblo means small town in Spanish.
+Ralph: Yeah.
+Isaías Alberto Comprés Ureña: Yeah. So you have a Jehovah City, that means small town.
+Ralph: Yeah.
+Isaías Alberto Comprés Ureña: That's what Pueblo means. Pueblo can also mean, people.
+Ralph: Yeah.
+Isaías Alberto Comprés Ureña: There are people someplace, they call it the El Pueblo de Tancito.
+Isaías Alberto Comprés Ureña: So it has two… it has two meanings, so it's clearly… From the old Spanish times.
+Ralph: Oh, yeah.
+Ralph: I don't know why they called that city Pueblo, but they did.
+Isaías Alberto Comprés Ureña: Probably the old name.
+Ralph: Yeah, well, it's been a long.
+Isaías Alberto Comprés Ureña: Well, let's hope that it doesn't burn, huh?
+Isaías Alberto Comprés Ureña: Anyway, I was thinking when there's… this type of emergencies happen, isn't it possible to create,
+Isaías Alberto Comprés Ureña: Like, a mold, or something, just so that the fire doesn't move, or does…
+Isaías Alberto Comprés Ureña: So they did kind of jump over.
+Ralph: They, they create fire breaks. They go through with a bulldozer, basically, and just scrape the ground clear.
+Ralph: But,
+Isaías Alberto Comprés Ureña: But it's not enough, most of the time.
+Ralph: Well, when the wind is gusting to 50 miles an hour,
+Ralph: The, it… and the heat is so high that the…
+Ralph: Flames are easily cresting 100 feet high.
+Ralph: It's very difficult to make a fire break big enough
+Ralph: To, to actually stop it.
+Isaías Alberto Comprés Ureña: That's what I was thinking, yeah.
+Ralph: Yeah, a lot of aerial bombers instead that go through with fire retardant.
+Ralph: Try and just hammer an air, the edge, but it's…
+Ralph: it's not easy to do in these conditions. Everybody's instead just… mostly, you do a lot of hoping that the wind will die down, because then you can… you can get ahead of it, but not when it's gusting like this.
+Ralph: So, we'll see. It's been going for about 2-3 days now. It's been blowing this hard with the fire going, so…
+Ralph: Hopefully, it stops sometime in the next day or so.
+Ralph: That would be nice.
+Ralph: Anyway, we got… we got…
+Ralph: four of us here. I don't know who else will be coming. This is a short week on our side.
+Ralph: because of the July 4th holiday, which is celebrated on the 3rd, because otherwise… Oh, that's right. So, a lot of, a lot of people in the States aren't here, so…
+Ralph: But let's go ahead.
+Ralph: So, like I said in my little reminder note, It has been a… Very busy month.
+Ralph: Largely because, I had a friend who is in the AI business, And he decided he would…
+Ralph: Take me under his wing and try and teach me how to use
+Ralph: Clawed in an effective way, and we spent a lot of time
+Ralph: Talking about, what it does and what it can't do, and…
+Ralph: And had some amusing, Revelations along the way.
+Ralph: The one I loved the most was I had asked it to write a unit test, set a unit test for me.
+Ralph: And it said it did it, and I looked, and sure enough, the files were there.
+Ralph: So then I was working on something else the next day, and I found a bug.
+Ralph: And I asked Claude a simple question of, well, why didn't the unit test pick this up? I mean, it's an obvious thing.
+Ralph: And it came back and told me, oh, it looked like too much work, so I didn't implement it. The files just return that the program doesn't actually test anything.
+Ralph: And just to go, a lazy AI. Just…
+Sonja Happ (ParTec): It's human.
+Ralph: work.
+Sonja Happ (ParTec): Yeah.
+Ralph: We just had a great laugh about a lazy AI saying, I just didn't feel like it.
+Isaías Alberto Comprés Ureña: Yeah, that's crazy.
+Ralph: So, so anyway, So, a lot of the work…
+Norbert Eicker: Maybe it's too young in the meantime.
+Ralph: Yeah, I think so. We're just…
+Ralph: I just couldn't get over it, and it asked me, would you like me to implement it now? You know, it's like, yeah, you know, that's a good idea. Why don't you do that? It's like,
+Ralph: Oh, gosh, so… I learned the hard way, that you… if it says it did something, you better look and see if it really did, because it might not have.
+Ralph: So, so most of the work
+Ralph: really was, A, getting the…
+Ralph: The agent documentation set up so that
+Ralph: It would know, you know, what the rules are for working in this repository, how we do things, and how the code is laid out, that kind of stuff.
+Ralph: So there's a lot of that that went on, and then…
+Ralph: A lot of unit tests being added.
+Ralph: Especially in the Pimix utility, since those are used over in Perte a lot.
+Ralph: as well as in Pimix.
+Ralph: Those were, low-hanging fruit to, to, you know, identify any bugs and fix them.
+Ralph: And there were, you know, a number of things that I would call them more edge case things, you know, bad input generating a bad output, or even segfault, that kind of thing.
+Ralph: So, so that all got cleaned up.
+Ralph: And then, then we started doing more… I would say,
+Ralph: You know, functional kinds of things.
+Ralph: And… and so, like, the…
+Ralph: So the… well, yeah, so we found, for example, there was a bug in the, SMEM connection.
+Ralph: you know, from the server to the client, the client gets an address, a SMEM address, basically, and tries to connect, and there was a bug in there that would cause it to sometimes fail when it shouldn't have.
+Ralph: So, so we fixed that.
+Ralph: And I think that actually has… was… was being tripped occasionally,
+Ralph: I think even you guys at Partech, one of your people had reported it a long time ago that
+Ralph: For some reason, it was tripping on his test setup.
+Ralph: And we… so we tracked that down and fixed it. So, all in all, it actually has been a positive experience, I'd say, other than just you really have to watch it when it says it does something, because sometimes it really doesn't.
+Ralph: Or it does part of it, but then it just… there's a little line at the bottom saying, well, you know, I saw this other problem, but I didn't bother to look at it, because after all, it isn't the bug you were reporting.
+Ralph: And so we… I've tried to catch a bunch of those.
+Ralph: So the other part of it that it has been used for in looking just at Pimics is
+Ralph: We've been doing a lot of work on making perte fully elastic.
+Ralph: And I think this morning, we finally reached the end of that, where it now is, with the last couple of PRs that need to be committed.
+Ralph: Where you can… you can, shrink and grow per day at will.
+Ralph: As many times as you want, and it seems to hold together very well.
+Ralph: Pimix didn't have a lot of changes associated with that, it's mostly adding some attributes.
+Ralph: And a new data type for handling some of the allocation requests.
+Ralph: information. So… Not a lot of changes there.
+Ralph: So, the majority of changes for Pimix have been bug fixes, agent documentation in there.
+Ralph: And, and then some attribute additions.
+Ralph: But other than that, it's been pretty stable. I brought some of that back into the 6.1 series.
+Ralph: I need to look and see what… what still is lingering, because other than the attributes, there's no reason not to bring all these bug fixes back.
+Ralph: Oh, and there was one thing that the Slurm guys uncovered.
+Ralph: or ran into… That, necessitated
+Ralph: a new AP… some new APIs.
+Ralph: The, in a, in a change.
+Ralph: In one of the attributes, in terms of the data set, or data type it took.
+Ralph: So, and that's worth mentioning, because it… Might impact you guys.
+Ralph: So, when we generate a regular expression, and we generate the PPN, Compression.
+Ralph: We used to generate a string would come back, and that string
+Ralph: Was generated using a pattern parser.
+Ralph: Based on what we… What we expected from the input.
+Ralph: The problem that you ran into with that is
+Ralph: Was in the node regex generator.
+Ralph: People have varying degrees of… of…
+Ralph: Oddness when it comes to how they want to name their nodes.
+Ralph: And we kept running into problems where the parser would hit a node name pattern.
+Ralph: That it… it just… it couldn't handle.
+Ralph: So we eventually abandoned that and went simply to compression. We use Zlib, or Zlib NG now,
+Ralph: And we just… we just take the input string, and we just… we just compress it.
+Ralph: In some cases, it's not as good as the original pattern.
+Ralph: analyzer was, but it doesn't have the… the problems of, you know, of all these varying
+Ralph: ways of naming nodes to have to deal with.
+Ralph: So, the negative to that is that
+Ralph: That returns a blob, not a string.
+Ralph: Because it's just… it's just treating it as a, you know, a bunch of… 8-bit binary, data.
+Ralph: So we, we, we, we… Foolishly, I must admit.
+Ralph: Said, well, what we'll do is we put a little prefix on it, saying that this was generated by the compression, and so therefore it's a blob, not a string.
+Ralph: And we passed it back as if it was a string.
+Ralph: And we created a new data type called Pimix Regex.
+Ralph: And we said, well, just, you know, tell us it's Pimix Regex, and we know it's not really a string, so we'll copy it correctly when we transfer from one infrastruct to another, etc.
+Ralph: Unfortunately, the Slurm guys missed that change, and they didn't change the name of the data type they were using.
+Ralph: For, maneuvering the info structs around.
+Ralph: And so, eventually they hit one, Where the blob had a… And I'll fight in it.
+Ralph: In the middle. And so the string…
+Ralph: Designation, the string handlers, and all these info routines.
+Ralph: truncated it.
+Ralph: And, and caused it to fail.
+Ralph: So, so they're fixing Slurm to say, hey, no, it's actually a regex, it's not a string.
+Ralph: That'll fix the immediate problem.
+Ralph: But we agreed that, it was really kinda…
+Ralph: not a good idea to be playing that game, so… There is now a new… regex generator.
+Ralph: PMIX generate REGX2, we deprecated the generate regex and the generate PPN, because we don't need
+Ralph: There's… we're not using pattern recognizers, and so the patterns that those things we're looking at no longer are of interest.
+Ralph: So we deprecated those, We now have just generate regex2, you generate the regex.
+Ralph: with whatever you want to put in, a node list or a PPN list is fine.
+Ralph: It doesn't matter.
+Ralph: And you get a new structure back called the PMIX Regx T, regex2T, to keep it consistent.
+Ralph: Which actually is a blob.
+Ralph: And the, and we added…
+Ralph: A new function to parse that blob and give you back the original input.
+Ralph: called PMIX.
+Ralph: parse regex2.
+Ralph: As a, you know, as a complementary function.
+Ralph: Because the scheduler needed it to be able to take the regex that came in and be able to parse that back to something it could understand.
+Ralph: So, so those changes are also brought over to, 6.1, because it fixes… A significant bug.
+Ralph: Hopefully that was clear enough, but if you're using the old functions, it's fine, just be aware that,
+Ralph: If you're not…
+Ralph: if you don't take the result from those guys and pass them into… put them in an info as PMIX regex, if you try and put them in as PMIX string.
+Ralph: You can and… Likely will, at some point.
+Ralph: Hit a problem.
+Ralph: I mean, it lasted for… almost 6 years. 6… 6 years or so? Maybe… maybe 6 or 7.
+Ralph: Before they hit a problem. So, you know, I was like, hey!
+Ralph: But, but, yeah.
+Ralph: No, we shouldn't have done that, but we did.
+Ralph: The only other thing in there, Norbert, is I did…
+Ralph: You had asked me about putting in, well, two things. One was on Pimic's log.
+Ralph: Giving you an MCA parameter, so it would only log to the host. It would not attempt to do any local processing. I did that.
+Ralph: And that's now in, in 6.1.
+Ralph: And then, you had asked…
+Ralph: You'd raise this point about, error detection on things like Pimic's fence, somebody calling it when they're not part of it, that kind of thing.
+Ralph: And I had said I would handle the…
+Ralph: client side of that, and I did, on Pimic's Fence.
+Ralph: And that's in 6.1.
+Ralph: So… If you call a,
+Ralph: if you call Pimix Fence, and you're not part of the
+Ralph: Of the fence, you will get an error back that you are not a member.
+Ralph: Okay. So…
+Ralph: I did that much. I didn't do the server side, because I… you… you said you'd do that when you… when you felt… felt like it.
+Norbert Eicker: Yeah, so unfortunately, I was too busy the last, say, 2 months or so to really look into that. So, but it's still in my inbox, marked as unread, so, which is my mark for, this is a to-do.
+Ralph: Well, I don't think it's… I mean, it'll be at your timetable.
+Ralph: But, Yeah, I also had said I would tackle some other client-side, collectives, like, Connect.
+Ralph: And even group construct when it's just the
+Ralph: The normal, if you will, construct.
+Ralph: Where everything's known. I'll tackle those.
+Ralph: I just wasn't high on my priority list when I was trying to chase bugs down and stuff like that, but… but I'll get to it.
+Norbert Eicker: Okay.
+Ralph: So, so that's kind of,
+Ralph: I mean, that's… that's… that's it for Pimix. I say a lot of… a lot of unit tests were added, a lot of… some bugs were uncovered and fixed.
+Ralph: And then, I guess the biggest one being this, this regex that,
+Ralph: That, that, that bit the, the slurm guys.
+Ralph: Perte has been really busy.
+Ralph: All this, elastic mode, changes.
+Ralph: Really, I focused a lot on that in the month of June.
+Ralph: And,
+Ralph: made a lot of progress on it. We went all the way to the point now where it's basically, I think, complete. I do need to add one other thing that…
+Ralph: We used to have, and then it bit rotted, and that's the ability to bootstrap, per day, so you…
+Ralph: You could put Perte in your node image, and when it… when it… the node comes up, Perte would automatically wa… that DAM would automatically wire itself into the controller.
+Ralph: And the controller would automatically wire itself to the local scheduler if it found one.
+Ralph: So that's on my list of things to tackle.
+Ralph: Over the next few days, and then I can…
+Ralph: Sign perte off as being, quote, complete.
+Ralph: So the main thing I've been doing there is there's a lot of changes to the… to the mapper. We went from mapping at the job level to mapping at the application level.
+Ralph: So now you can have different mappers for each of the… each of your apps… app context that you have on the command line in an MPMD arrangement.
+Ralph: We did the, All the…
+Ralph: Communications have all been… been,
+Ralph: Hardened so that they can handle, shrink, and grow operations.
+Ralph: The, schedulers have been wired in for, shrink and grow requests.
+Ralph: So that's all been accomplished.
+Ralph: And, and then the other thing I did as part of this is… I,
+Ralph: Every time we're making a change, we generate a spec file that explains how it's supposed to behave.
+Ralph: And how it looks to the user, and then we develop a plan for how we're going to implement that against the current code.
+Ralph: And then a task list for that plan, so we can look at step-by-step how it's going to be done. All of that's being saved in the docs.
+Ralph: And then we implement it.
+Ralph: And, and update that,
+Ralph: Any changes that we hit while we implement get updated in the docs.
+Ralph: So all that's… is there for people to be able to use, and also for agents to be able to use, to look and see what was done, and how was it done, if they need to do something like fix a bug, or extend it in some way.
+Ralph: And then the last thing I've started doing
+Ralph: over the last couple of days, and I'm gonna continue on, is… I'm having…
+Ralph: the, the AI generate
+Ralph: Agent files for each of the frameworks and each of the components within each framework.
+Ralph: Detailing exactly how that works.
+Ralph: And what it does.
+Ralph: To the point where an agent can come in and read that and say, okay.
+Ralph: This is how the round robin mapper is supposed to work. And and so, if there's a bug, it can find it a little easier. It knows how, basically, it's all supposed to function together.
+Ralph: And, and then when it makes its changes, it can record that in there.
+Ralph: So that the next time the agent comes in, it has a better, you know, complete picture of what's been done, and how it's all supposed to work.
+Ralph: And I'm gonna do that for each framework.
+Ralph: And each component in each framework.
+Ralph: As a way to make it easier for somebody else
+Ralph: to come in and maintain this code, as long as they're using an AI assistant to help them.
+Ralph: You know, you can read it yourself, and you figure it out, and it's not bad for a human.
+Ralph: But it's really, really aimed more at the… at the AI assistant to be able to pick it up and run with it.
+Ralph: So, as you can see where I'm going with all this, is to try and get this so somebody else can pick it up.
+Ralph: Without all the code burden of trying to understand it all from scratch, as a… as a human, and figure out how all this works together.
+Ralph: Is to… is to really aim at
+Ralph: what I… what appears to be the future of coding, which is that it's a human working with an AI assistant.
+Ralph: And the, and making that… easier and, and, and, hopefully, more effective.
+Ralph: As we move on.
+Ralph: So anyway, that's kind of it.
+Ralph: As to what's been going on, there's been a ton of commits because…
+Ralph: These AIs like to do very atomized commits, which is… which is fine.
+Ralph: And I'm not overriding it and squashing a lot of this, so I'm just letting it go and say, if you think that's…
+Ralph: Should be 5 commits, then we'll commit 5 commits.
+Ralph: So, what I'm thinking is…
+Ralph: the changes on the PIMX side for all of this Elasticity and Scheduler integration.
+Ralph: are pretty minor, and so they'd fit fine into, like, a 6.2
+Ralph: Or a 612 even, because they're just attributes.
+Ralph: So that, that, that, I think.
+Ralph: we'll just move forward, in that manner. It'll be a minor change, a minor, triplet change.
+Ralph: The perte changes are pretty, pretty major, and structural.
+Ralph: So, I think…
+Ralph: trying to backport some of this into a 4.1. Maybe some of the bug fixes, I can kind of see, though it's starting to get complex with all the other changes that are sitting on top of it, or underneath it.
+Ralph: So I, I think that… Sometime late this summer, there'll be a Perte 5 release.
+Ralph: That'll have all the elasticity in it.
+Ralph: And… but that…
+Ralph: I don't… I mean, there's no way that's coming back into a 4. That's just too… too much.
+Ralph: But I think there'll be a perte 5.
+Ralph: The current release candidates are all stuck, because I'm not hearing anybody.
+Ralph: Having tested them.
+Ralph: So, I did release a Perche 3 and a Pimix… 5. Change.
+Ralph: for the OpenMPI guys to absorb, because… There were some…
+Ralph: A critical fix in each of them that a couple of companies really needed.
+Ralph: And, and I don't know when OMP6 is ever gonna come out.
+Ralph: I'm sure it will someday, but it hasn't yet.
+Ralph: So… So I just released those because the changes were…
+Ralph: Were contained, and the companies involved both verified that they worked correctly.
+Ralph: And… and so… and it only impacted them.
+Ralph: And so that was fine. The… the Pimix 6… Perte, 4.1.
+Ralph: Anybody have any ideas on what I should do with them? I mean, I could… they've been hanging around for several months. I could just go ahead and release them, I guess.
+Ralph: Or should I make another plea for somebody to please test them?
+Sonja Happ (ParTec): Well… Either no news is good news here.
+Sonja Happ (ParTec): or, people didn't have resources or time to go through the testing.
+Sonja Happ (ParTec): Which is, in my case, the case.
+Ralph: Yeah.
+Sonja Happ (ParTec): But I don't see on the horizon when I will have time, so… Yeah.
+Sonja Happ (ParTec): Maybe before they linger around for another 6 months or so.
+Sonja Happ (ParTec): Better to push them out, and if then people are seeing issues, we have to file bug fix releases.
+Ralph: Okay.
+Sonja Happ (ParTec): That would be my hunch, because I'm not sure,
+Sonja Happ (ParTec): when I would have time to do proper testing.
+Sonja Happ (ParTec): Honestly, I'm not sure.
+Ralph: Yeah.
+Sonja Happ (ParTec): For other organizations, but…
+Ralph: That's kind of my impression, and
+Ralph: And that's fine. You know, I know how things go.
+Ralph: What I'll probably do, I think, is send out one last note. The…
+Ralph: The only gating thing I'm aware of, or time pressure thing I'm aware of on either of those is the OBV6 release, which…
+Ralph: Seems to be lingering on and on. We've had this happen before in OpenMPI.
+Ralph: For releases, you know, it's always one more thing, one more thing that somebody wants in, and they just linger. Right now, they're running almost a year behind on this 6.0 release.
+Ralph: So, at some point, they'll get tired of it, and they'll release it, and
+Ralph: And we need to have… I need to have a release
+Ralph: of the updated Perte and Pimix, so that they can put it in there, because they embed
+Ralph: the latest copy.
+Ralph: So… so I'll probably just gait off of them.
+Ralph: And, and we'll see where things go.
+Ralph: I had heard that MPISH lost its funding, So,
+Ralph: I know that impacts you guys, some.
+Sonja Happ (ParTec): Yeah, so Empage is currently taking activities to join the High Performance Leads Foundation to become a more open project.
+Sonja Happ (ParTec): So there's a lot of,
+Sonja Happ (ParTec): Governance reorganization ongoing, and questions on setting up steering committee, and license, and attorney work happening.
+Ralph: Oh, my.
+Sonja Happ (ParTec): It's fun on their end, I think.
+Sonja Happ (ParTec): But it will continue as an open project, under the roof of the high-performance Software Foundation.
+Ralph: Okay. Well, that's good. That's good.
+Ralph: Yeah, I'd be interested to see how it works, because it's…
+Ralph: It's a very different model than the way IMPISH has been run for all these years.
+Sonja Happ (ParTec): That's true, and they are trying now to…
+Sonja Happ (ParTec): find a good compromise between more openness, to get more people on board, give also leeway to people… to influence where MPH is going, so that's not only Argonne saying the directions.
+Sonja Happ (ParTec): And this core team that they have on the day-to-day maintenance and development work.
+Sonja Happ (ParTec): So that they can keep it…
+Sonja Happ (ParTec): Somehow, within the new governance framework, and this is the discussions which are currently ongoing, really work in progress towards the new mode.
+Ralph: Okay. Well, I know Ken left.
+Sonja Happ (ParTec): Yes, now it's Cornelius.
+Ralph: And so there's just one person there.
+Sonja Happ (ParTec): But Ken is still part of the maintainer team, so I think…
+Ralph: Oh, man.
+Sonja Happ (ParTec): Elise, allows, or… I don't know.
+Sonja Happ (ParTec): gives some freedom for him to still take part in MPitch. Maybe not at the extent he did while he was at Argonne, but he's still showing up in the regular telcos, making contributions. Okay, interesting. So he's not gone from the team, he just changed the hat he's wearing.
+Ralph: Okay. Yeah, I was kind of wondering what his situation was, because he's shown up over on the OpenMPI community now.
+Ralph: And,
+Sonja Happ (ParTec): Change the heights.
+Ralph: Like, okay. But at the moment…
+Sonja Happ (ParTec): At the moment, there is, I think, a lot of work ongoing to implement the MPI ABI in OpenMPI, and MPitch has been through this process already, so there's a lot of exchange going on between OpenMPI and mpitch people at this time.
+Sonja Happ (ParTec): Because now that OpenMPI is also getting an API support, there's the first time we can actually make use of
+Sonja Happ (ParTec): the ABI and start comparing the behavior of two MPI libraries without recompiling the application.
+Sonja Happ (ParTec): So that's why the exchange at the moment is…
+Sonja Happ (ParTec): relatively intense between the two teams, and OpenAPI files issues to Embed Hitch, and vice versa. It's just kind of weird. It's kind of weird. No, your test suit is doing this wrong, no, our testude is doing this right, yeah.
+Sonja Happ (ParTec): But it's a common effort at the moment to get the ABI into life.
+Ralph: Yeah, well, I mean, the… In the 22 years that I've been in contact or involved.
+Ralph: Ampish and OMPI have had quite a few disagreements on interpretation of the standard over the years.
+Ralph: And,
+Ralph: One of the things I had to laugh at when this whole ABI thing came up, because OB had resisted it for a long time, and…
+Ralph: And but the people had changed over, because Jeff had moved on, and Brian had moved on, and I'd left.
+Ralph: And the new people, you know, said, well, okay, we'll do it, but…
+Ralph: We… we all scratched our heads, because
+Ralph: Basically, the ABI was defined to be the MPISH ABI, and OMBI had to conform to it. And you look at the design, and OMBI was…
+Ralph: very different in the approach they took, and so it was like, well, great.
+Ralph: OMPI's gonna do all the work.
+Ralph: You know, so it's kind of a…
+Ralph: I don't know about that, so…
+Ralph: But they're… they seem to be approaching it And,
+Sonja Happ (ParTec): So…
+Ralph: Eventually, it'll get there, I guess, but… It has been…
+Ralph: quite a mess to make that work for OpenMPI.
+Ralph: is not… Not by any means easy.
+Sonja Happ (ParTec): I heard some stories on the sidelines. Didn't sound like fun.
+Ralph: No.
+Ralph: It's, and, you know, it's one of those things you look at, you go, it's…
+Ralph: it was probably the only way to do it, because OpenMPI has the…
+Ralph: the, manpower, if you will, to… to be able to do it, given enough time, and Embish clearly did not.
+Ralph: But…
+Ralph: But making it all just, you know, one way of, well, one group has to adopt the other group's design.
+Ralph: That… that… That did not sit well.
+Ralph: And so, I think the,
+Ralph: The MPI forum better be careful, is all I can say, is that, if
+Ralph: If they try something like that again, because that… that did not sit well.
+Ralph: In the Em… in the community.
+Ralph: But… Yeah, well, with Impish changing his status and everything,
+Ralph: Yeah, that… it'd be… hopefully we don't have a thing like that come along again.
+Sonja Happ (ParTec): Yep.
+Ralph: But anyway, that's not my problem.
+Ralph: Hasn't been my problem for…
+Sonja Happ (ParTec): Neither is mine.
+Ralph: Yeah, amen.
+Ralph: Okay, well anyway, I don't really have anything else.
+Ralph: like I say, I think I've given you a pretty good rundown. There's gonna be… Probably continued,
+Ralph: activity on both sides in terms of testing, adding testing, and adding documentation, I think
+Ralph: The shakeup on the PIMIC side will be minimal, maybe attribute level, but nothing significant, I think, going forward.
+Ralph: Perte is, I think, pretty well done with its shakeup at this stage.
+Ralph: The hooks are all in to work with the scheduler, so I think now it's just, you know, bug fixing and…
+Ralph: That kind of stuff, and edge case identification.
+Ralph: So, hopefully…
+Sonja Happ (ParTec): I would have asked a question about the… not only documentation, I've already seen there is some stuff added to the how things work part of the documentation in…
+Ralph: Yeah.
+Ralph: Yeah, I'm trying to…
+Ralph: Again, you know, the how things work part is sort of a developer interface, if you will, or explanation.
+Ralph: What I would need to do now is…
+Ralph: Take the stuff that's in there and create a user-facing set of docs that say, you know, here's how you use
+Ralph: shrink, right? From the changes.
+Sonja Happ (ParTec): Pimix. Something like,
+Sonja Happ (ParTec): I know, a simple program that allows to play with this. Is there something like that available somewhere, or is this work in progress?
+Ralph: No, there is. There's a, there's a… there's a program, an example called Elastic.
+Ralph: In the purchase side.
+Sonja Happ (ParTec): Parte, okay.
+Ralph: That, lets you shrink and grow.
+Ralph: The, the, the, the DVM.
+Ralph: One thing I'm gonna look at is, right now, it's gated, there's… you have to tell Perte to operate in elastic mode.
+Ralph: That was done to protect the,
+Ralph: You know, the, the, the, the…
+Ralph: the one-shot capability that's in there, you know, to do MPI run.
+Ralph: We didn't want to make sure that we didn't impact that, so it's all gated with this perte elastic mode MCA parameter.
+Ralph: I'm running some tests as we speak.
+Ralph: Well, Claude is running them for me.
+Ralph: To see if that's… yeah, yeah, hopefully. To see if it's actually necessary. I think we may have gotten things cleaned up enough now where it may not be necessary, and we can just let Perte be in elastic mode all the time.
+Ralph: And everything will still behave properly.
+Ralph: So, my goal is to take that requirement out, and just say, you know, Perte is an elastic runtime if you…
+Ralph: need to change, the allocation, you can do so. If you don't need to, well, then just don't, and it won't care.
+Sonja Happ (ParTec): Or could you flip this to disable it if you really need to?
+Sonja Happ (ParTec): If you want to do debugging and see if it makes a difference?
+Ralph: Yeah, I mean, we could do that, just change the default. That'd probably be the first thing to do, would be to change the default and see if anybody notices a difference.
+Sonja Happ (ParTec): Nobody notices at all, yeah.
+Ralph: Yeah, you know, but I… first I want to just check and make sure that
+Ralph: We're not seeing anything, and we turn it on.
+Ralph: But I… I… so far, it looks good, like, you know, it doesn't care.
+Ralph: It just simply has code paths that you're not using, but it doesn't… they're not causing a problem on the existing code path.
+Ralph: So, so I'll test that some more, and then, yeah, I guess that's probably the thing to do, is just change the default, just see…
+Ralph: And put it out there and see if people see a problem.
+Ralph: But I'd like to get to a stage where perte is just elastic, and if you exercise it or not, it's fine.
+Ralph: I then need to check one other thing, and that is, we have another flag for resilience that says, you know, hey, don't die if a daemon unexpectedly dies.
+Ralph: I'm not sure I can remove that one, because…
+Ralph: The default for MPI run is, if a daemon dies, you're supposed to collapse the whole thing and kill the job.
+Ralph: And, I don't know of a way to… Turn that off.
+Ralph: transparently. Say, oh, yeah, well, we're… we're… I think you have to tell it you're either in resilient mode or you're not.
+Ralph: But I'm gonna look at that some more, too, because I'd like to…
+Ralph: Takeoffs all these complex, you know, the user has to tell us things.
+Ralph: As much as possible, so it can just run.
+Ralph: And… and not have to be all this special casing, but…
+Ralph: I think resilience may be one that just has to be.
+Sonja Happ (ParTec): Yeah, maybe for now. Maybe the MPI forum at some point will come up with a fault model and fault elements, you never know.
+Ralph: Well, yeah, they do have the ULFM stuff in there, but… You do have to… Request it.
+Sonja Happ (ParTec): Yes.
+Ralph: And,
+Sonja Happ (ParTec): Could you send me a pointer to this test file with the Elastic program? Because I'm looking through the Pertia repo, I don't find it, maybe I'm blind.
+Ralph: It has not been committed yet.
+Sonja Happ (ParTec): Aha, okay, I can't find it.
+Ralph: I've got it… I've got it sitting there in a PR. I had asked a couple of people to look at it. I think they may be on vacation, because it hasn't happened yet, so…
+Ralph: It may… It may come in,
+Ralph: over the weekend here, if they're… if… because, you know, they may be on vacation, one of these guys is on vacation for, like, a month at a time, so…
+Ralph: It may just come in, and then we'll… we'll deal with any problems that occur.
+Sonja Happ (ParTec): Excellent.
+Ralph: I will… I will point you to it as soon as it comes through.
+Sonja Happ (ParTec): That's great, because that will help us understand how we could make use of all the new elasticity features, and what their impact is.
+Ralph: Yeah.
+Sonja Happ (ParTec): Really useful to have something in our hands to start playing with.
+Ralph: Okay.
+Ralph: Oh, I guess that is one other thing, just so you're aware, guys.
+Ralph: On the PIMEX side, we added some allocation, tracking capabilities.
+Ralph: So, and then on Perte, we use them.
+Ralph: So, when you ask for an allocation.
+Ralph: You can specify if that allocation is to be reserved for your namespaces use.
+Ralph: And then it… and then you can specify the inheritance. You know, so when I terminate.
+Ralph: Do my children, any child jobs I started, do they inherit those nodes exclusively? Do they go back into the general pool for usage by other nodes?
+Ralph: Do they get returned to the scheduler?
+Ralph: So there's some allocation
+Ralph: Initial, allocation request specifications about how you want it to work in terms of being reserved, and then there's inheritance.
+Ralph: definitions in the PIMIC side about what happens with that allocation when the requester terminates.
+Ralph: So,
+Sonja Happ (ParTec): That's interesting. I think I saw this in… it's already in the how-to documentation somewhere.
+Ralph: Yes.
+Sonja Happ (ParTec): Okay.
+Sonja Happ (ParTec): We'll have a look at that, yeah.
+Ralph: Okay.
+Sonja Happ (ParTec): It's interesting.
+Ralph: Alright, I'll let you guys go then.
+Sonja Happ (ParTec): Thanks for the update, Ralph.
+Ralph: Yeah, take care, guys, and stay cool.
+Sonja Happ (ParTec): When… when do we next meet?
+Ralph: It would be August… August 6th.
+Sonja Happ (ParTec): Okay, I'm out of office then.
+Ralph: Well, you just got strange priorities.
+Sonja Happ (ParTec): Yeah, I know, I know, I know. It's awkward. Totally awkward.
+Sonja Happ (ParTec): But I will be in Sweden then, so…
+Ralph: Oh, well, well, alright, I guess I can let that one go.
+Ralph: But,
+Sonja Happ (ParTec): Docs a lot, yes.
+Ralph: Alright, take care, folks.
+Sonja Happ (ParTec): Thank you. I'll be back soon. Bye-bye.
+Isaías Alberto Comprés Ureña: Excellent.

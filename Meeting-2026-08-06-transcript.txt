@@ -1,0 +1,241 @@
+Source transcript 1: ../2026-08-06-meeting-August/GMT20260806-145751_Recording.transcript.vtt
+
+Ralph: Somebody is here.
+Howards iphone: Hey Rob, it's Howard.
+Ralph: Hey.
+Howards iphone: I expect some other people would join.
+Ralph: Yeah, you're breaking up pretty bad.
+Howards iphone: Oh, I would expect some other folks… oh, do this.
+Howards iphone: Why is it doing this dumb speaking? I think we should wait a few minutes.
+Ralph: Okay.
+Howards iphone: What's this doing?
+Howards iphone: Well…
+Howards iphone: I just had a couple of questions, Ralph. So, for the 611 Pimix, are you gonna actually do a release?
+Ralph: I don't think so, no.
+Ralph: I think we're… we're gonna wind up doing a 7, just because, there's been some…
+Ralph: We found a bug in the SHMEM component.
+Ralph: And and so we cleaned that up, but that means we had to rename the SMEM component to SMEM3, I guess it is now.
+Ralph: So, so that's gonna force us to do a major…
+Howards iphone: Hello.
+Ralph: Hello?
+Howards iphone: Oh, yep, okay.
+Howards iphone: Okay.
+Howards iphone: Jeez, someone's dead.
+Howards iphone: Oh, let's see… Do you have any idea when you might do that?
+Ralph: I'm hoping pretty soon.
+Ralph: I, there are a couple things I've still got to work out. I'm trying to make a clean
+Ralph: Pass through, the whole… code base… doing, ugh.
+Ralph: A, a deep review.
+Ralph: And I'm about a third of the way through right now.
+Ralph: So… Barring any… unexpected twists,
+Ralph: Hopefully he'll finish that in the next week or two.
+Howards iphone: Okay.
+Howards iphone: O.
+Howards iphone: Let's see here… That's one other question.
+Howards iphone: So,
+Howards iphone: I noticed there have also been quite a few things going on on the Perte repo.
+Howards iphone: Are you going to just do a fork of master to some V5, or something like that?
+Ralph: That's the plan, yeah.
+Ralph: Yeah.
+Ralph: I'm trying to resolve a bunch of different things that, that came up.
+Ralph: God, I'm trying to remember everything that I did in there, but… The majority of it
+Ralph: I started running,
+Ralph: some, reviews, you know, Claude helping me out, right, doing some really deep reviews, and we found
+Ralph: A number of bugs, mostly in, in the error paths, but some that are in the primary path.
+Ralph: And so, I've been going through cleaning those up.
+Ralph: And then… I got a report, actually, from the HPE guys about… Some really bad scaling
+Ralph: In, during launch, so I've been trying to resolve that.
+Ralph: Hmm.
+Ralph: And so, I'm hopefully getting… gonna get that done in the next day.
+Ralph: Or two.
+Ralph: I thought I had a solution, but it's got a race condition in it that I haven't been able to figure out yet, so…
+Howards iphone: Is this using the SSH PLM?
+Ralph: Yeah, it's not a PALS-related issue, it's just it's an inherent, problem.
+Ralph: And…
+Ralph: It's not in the launch itself, it's in the Modex that we have a bad scaling launch. And we've known it for a long time.
+Ralph: That there's some problems in there, but, you know, the whole idea initially was to try and
+Ralph: get away from doing, you know, a full Modex, but we haven't been able to do that, so…
+Ralph: Apparently, there was a meeting inside Cray, or HPE, and this was a heavy point of criticism, and so,
+Ralph: try to see if there's a way I can address it. Thought we had a way, it seemed to be working, but it's got a race condition down inside it somewhere, so…
+Ralph: Still trying to chase that down.
+Howards iphone: Okay.
+Howards iphone: Hopefully, they're providing some useful information.
+Ralph: No.
+Ralph: Oh. Just, you know, they're their usual self. It's like.
+Howards iphone: What type of note counts are we talking about here where they're seeing this?
+Ralph: They're… well, they're… they're, of course, are in the hundreds of nodes, and… and I, of course, don't have access to anything like that, so…
+Ralph: So I'm trying to do it, you know, with a…
+Ralph: You know, a 40 container, sort of pseudo-cluster, and…
+Ralph: you know, I can kind of see it there, and it's good enough that I can try different things.
+Ralph: And, but…
+Ralph: I'm still not there. Like I said, I thought we had a solution, it looked like it worked pretty well, but then we started getting some inconsistent results.
+Ralph: And, it's pretty clear there's a race condition, and so…
+Ralph: trying to find a way around that. I found a way, but it leaves a,
+Ralph: What's probably an unacceptable hole, the,
+Ralph: I can do it, but this way, but the problem is that, for the fault tolerance guys.
+Ralph: If they migrate a process from one note to another, then this… this fix breaks.
+Ralph: If it's midstream.
+Howards iphone: There's men.
+Ralph: mid-collective, then the stream… then this whole thing breaks, and so…
+Ralph: You know, it's one of those things you look at and go, yeah, well, we could probably get away with it.
+Ralph: But… sure as shooting, somebody would come up and say, you broke it! You know, so…
+Howards iphone: Yes.
+Ralph: Let's try… I'm trying to find another solution, and
+Ralph: I have an idea where to look for it, but I…
+Ralph: Just haven't gotten to it yet. Still trying to work on it.
+Ralph: So, I mean, if all else fails…
+Ralph: I will back out those changes, and we'll just go ahead and release it as a, you know, it doesn't scale as well as we'd like, but…
+Ralph: It's no worse than it has been.
+Ralph: So… We can always go back to that, and just say, fine, Frey, you win.
+Howards iphone: And this is a perte thing and not a PIMEX thing, right?
+Ralph: Oh, yeah, yeah. On the Pimix side,
+Ralph: the changes I made there are fine, they're solid.
+Ralph: And, it's a… it's a 30x reduction in the… in the fetch time, you know, on a PMIX get.
+Ralph: It's about 30 times faster than it was, so…
+Howards iphone: Nope.
+Ralph: You know, just… Is that noticeable? Well, yeah, if you're doing like Pammy does.
+Ralph: Where they… they harvest all the VATMODEX values out.
+Ralph: So they can do a pre-compute of all the collective patterns that they support.
+Ralph: So they pull all the endpoint information out during MPI init, and…
+Ralph: And compute all these things, so…
+Ralph: They would harvest, you know, on a…
+Ralph: On a thousand process job, they would harvest all thousand processes worth of endpoint information, because they didn't know what you might use.
+Ralph: Right. And then they would compute all their collective patterns.
+Ralph: So…
+Ralph: having a fast fetch, having a fast Pimix get was really important, because you recycled over so many things.
+Ralph: And we kind of got a little… a little away from that. Our team had spent a bunch of time on that, getting that really, really efficient, and we kind of moved away from that when Sam helped me rewrite the SHMEM component.
+Ralph: And so I spent some time, about a week or two.
+Ralph: improving that again, getting that back. And so… We've gone from a few…
+Ralph: Well, you know, 10 or 20 microseconds to do a get down to, you know, about…
+Ralph: About 10 or 20 nanoseconds.
+Ralph: So quite a bit faster, and that helps the PAMI, you know, model.
+Ralph: So… So that's in there, and that's solid. It's the collective, it's the Modex operation.
+Ralph: Where I'm still having some problems getting it… getting it right.
+Ralph: So…
+Howards iphone: So, I guess this doesn't really… Impact Direct Modex, or,
+Ralph: No. Usage. No.
+Howards iphone: Okay.
+Ralph: Yeah, no, doesn't impact that at all.
+Howards iphone: Are they seeing this using their in-pitch?
+Ralph: Yeah, yeah, so, you know, they, they, they adopted the MPISH,
+Ralph: Ring algorithm for the… for the fence.
+Ralph: that Adam Moody and company had put together.
+Ralph: And, and it's pretty good.
+Ralph: But, I'm having a little problems in getting it
+Ralph: to work right for us. So, I'm… I'm gonna do some…
+Ralph: a little bit of diving into their code base and see if I can perhaps
+Ralph: Isolate where the problem is, and and then, you know, get this working properly.
+Howards iphone: I see.
+Ralph: the analysis that Claude and I did, and we spent a fair amount of time on it over the last week.
+Ralph: Show that for a zero-byte barrier.
+Ralph: Their algorithm is actually a whole lot slower than it is, than a straight tree would be.
+Ralph: And so…
+Ralph: Rather than just adopting their algorithm and taking that penalty, because, you know, OMPI has two barriers in it, they're zero-byte barriers.
+Ralph: One in init, and one in… in Finalize.
+Ralph: we're trying to do it where we have basically a switch that says, hey, if we're doing a Modex collect, well, let's use the, you know, ring… a ring-like algorithm, and… but if we're doing a,
+Ralph: a barrier, well, let's use the tree.
+Howards iphone: Wow. Yeah.
+Ralph: And… and that's… that's working.
+Ralph: Except, we have the problem of, well, what happens if…
+Ralph: I release a, a fence operation.
+Ralph: In this distributed manner where things are flowing down, and then immediately go into another fence.
+Ralph: There's a race condition in there, and…
+Ralph: And we're kind of stuck on that. We fixed it, and then we got this thing of, well, okay, now.
+Ralph: All that works properly, but… If, in a fault-tolerant situation.
+Ralph: A process fails, and we restart that process somewhere else.
+Ralph: In the middle of a… Modex.
+Ralph: then… the Modex hangs because that process isn't where it was expected to be.
+Ralph: I see.
+Ralph: And so, that's where I'm stuck at the moment, Howard. It's a, well, I could put that in right now, and we would run just fine with it, and it looks like it scales better, but I don't have a big enough thing to really know.
+Ralph: But the problem is, then, that if I have a researcher that's trying to do relocation of processes on failures.
+Ralph: They're gonna get screwed.
+Howards iphone: Yeah.
+Ralph: And so I'm trying to find a way not to do that to them. Right.
+Ralph: So… so I'm gonna give it another couple of days, and if I can't find a solution, then we'll just…
+Ralph: go back to what we had before, because it was working. It's just, you know.
+Ralph: I get their complaint that, well, we haven't looked at the collectives in a long time, and they kind of suck, so…
+Ralph: See if we can do something better later.
+Howards iphone: Yeah, that sounds like a safe strategy.
+Howards iphone: Okay. I had one other question, and I… Sure. It's more operational. This Docker swarm thing, is that…
+Ralph: Yeah.
+Howards iphone: Do you spin that up, like, on a single server to simulate a large cluster?
+Howards iphone: Thanks.
+Ralph: Yeah, we now have, a couple of variants of it in Perte. There's a…
+Ralph: There's a straight one that is great for SSH testing.
+Ralph: I've now added one that does Slurm.
+Ralph: So it has a complete slurm cluster in it.
+Ralph: It's real easy to add
+Ralph: You know, take your favorite pick of resource managers, as long as you don't need a license for them.
+Ralph: You can add them in.
+Ralph: But those two are in there, and and they start up… Has 10 nodes.
+Ralph: The, the one I'm working right now, for scale testing is a 40-node, swarm.
+Ralph: And if you look in the build…
+Ralph: you know, build.sh thing, in there, you'll find where I think you can give that an argument to build any size you want.
+Ralph: Oh, man.
+Howards iphone: Okay.
+Ralph: But it's been… it's been very, very helpful. I'll tell you that the… if you run the full test harness suite in there, it's about 2 hours.
+Ralph: on my little Mac, to run the whole thing.
+Howards iphone: That wasn't bad.
+Ralph: Yeah, it's just, it's, it is really, complete.
+Howards iphone: But…
+Ralph: I wasn't kidding in my note. I mean, it's running thousands of tests.
+Ralph: Everything… every…
+Ralph: function that can be done as a unit test is now being done as a unit test. When you do make check, it's running
+Ralph: A couple thousand unit tests. Now, that goes fast.
+Ralph: But, but there's stuff that really needs to be tested multi-node, and that's what's over in the harness.
+Ralph: Yes. We don't run that, as part of MakeCheck, because,
+Ralph: Yeah, you couldn't do it in a CI environment, because it needs Docker.
+Ralph: But it also because, if you run the tests, the harness test suite, it takes 2 hours.
+Ralph: So, so it's not run automatically with MakeCheck, but you can run it real easily. And I do periodically, just to make sure that
+Ralph: We haven't screwed something up.
+Howards iphone: Okay.
+Howards iphone: Sounds good. I'm just curious.
+Howards iphone: I didn't have anything else, Ralph, at least I have a clear picture of what
+Howards iphone: we'll be doing… we're gonna start doing, all these 600RCs here in the…
+Ralph: Okay.
+Howards iphone: probably a week or two, and I'm just going to point our Shaw's,
+Howards iphone: into Pimix Master and Perte Master for now, and just say the.
+Ralph: Alright.
+Howards iphone: The way… what people are getting.
+Ralph: Well, if I can't stabilize this problem I'm having… this is the last thing I was working on, and it only was because someone from Craig reached out to me and said, hey.
+Ralph: We're having this internal discussion, because they'd been debating about switching over PALs to Perte.
+Ralph: And, and I've been going back and forth with them about it, because they've been having this internal debate over whether they should do that.
+Ralph: And, and that's what surfaced it, so I'm trying to…
+Ralph: Get this fixed so that they, you know, to help with that discussion.
+Ralph: But,
+Ralph: If I can't get it the next week, I'm gonna… I'm gonna abandon it, or set it aside, and just, you know, say, okay, great, we know this works, so we'll just go back to what we know works.
+Howards iphone: Right. Do you think they're, they're, looking for options so they can abandon that project internally? They probably wouldn't tell you that, you'd have to sense that.
+Howards iphone: the path.
+Ralph: No, they actually have told me that.
+Howards iphone: Oh. Yeah. It does. Okay.
+Ralph: Yeah, you know, they, they… It's one of those things that…
+Ralph: It's between us turkeys. I mean, I don't think they want that on the news, but the,
+Ralph: The issue is, is, you know, is this pivot over to AI.
+Ralph: That's, that's occurred.
+Ralph: And so they're looking for cost reductions, and so saying, well.
+Ralph: If we dump PALs, we get rid of
+Ralph: Well, we can redirect, at least, a number of people who are engaged in maintaining it, and…
+Ralph: And maybe make it, you know, be part of a community project, so it's not just us bearing the cost.
+Ralph: So… so that's why they're looking at it, and
+Howards iphone: Okay.
+Ralph: You know…
+Ralph: you know, that we had a thing I thought at one point that they were gonna make the switch, and then they, well, you know, there's these things here that we'd have to do.
+Ralph: Mainly, we didn't have a test harness, so I fixed that. Now there is a test harness that's pretty robust.
+Ralph: But, but now there's this, launch scaling issue, and so…
+Ralph: I'll keep trying to resolve that, because if we could get them to do it, then they would have a couple of people that would be, helping to maintain perte on a full-time basis.
+Howards iphone: Yeah, and I don't even know how many…
+Howards iphone: I wouldn't… I'm not interested. I guess if I showed up, it,
+Howards iphone: what is it, CUG, you might find out, but, you know, most of their customers, I think, who were in this HPC business were using Slurm.
+Howards iphone: And so they didn't need PALs, it was only…
+Howards iphone: I think CSCS may use it, and…
+Howards iphone: I don't know why I… the only… only customers who I don't think… the only customers I think that had… who needed it were those who just did not want to use Slurm for whatever reason.
+Ralph: Yeah.
+Howards iphone: So, yeah.
+Ralph: Yeah, it's… it's a… you know, I… I had my arguments with him about it, because it…
+Ralph: To me, it's a messy solution. You know, a web service-based solution just
+Ralph: that just felt overly complex, but, you know, I heard their argument that it was hard to maintain a monolith, but
+Ralph: I'm not sure this was the right answer. But anyhow, that's one of the things they've been looking at. That's why I've been fiddling with these things.
+Howards iphone: Okay, well, I think this helps me know what I'm going to be doing for the next several weeks with this project. Okay, thanks, Ralph.
+Ralph: Alright, take care.
+Howards iphone: Bye.
+Ralph: You too. Bye-bye.

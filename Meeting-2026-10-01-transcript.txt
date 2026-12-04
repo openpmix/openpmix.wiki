@@ -1,0 +1,417 @@
+Source transcript 1: ../2026-10-01-meeting-October/GMT20261001-145946_Recording.transcript.vtt
+
+Sonja Happ (ParTec): Hi, Ralph.
+Ralph: Hey, Sonya, how are ya?
+Sonja Happ (ParTec): Good, how are you?
+Ralph: Hanging in there.
+Ralph: Still here.
+Sonja Happ (ParTec): Still alive and kicking, right?
+Ralph: Well, the alive part's true. I don't know about the kicking part, but…
+Sonja Happ (ParTec): At least kicking in open pimics.
+Ralph: Yeah, there you go.
+Sonja Happ (ParTec): Do you expect many people to join today? Because your email sounded like there's… Oops, something on the table.
+Ralph: Well, I was hoping Philippe would.
+Ralph: He's mad at me, so he may not.
+Sonja Happ (ParTec): Okay…
+Ralph: I shouldn't have vented like I did, but I, there was a slurm problem.
+Ralph: that crept up, and we've always had this problem with integrating with Slurm.
+Ralph: That they, they tend to change things.
+Ralph: Without telling anybody.
+Sonja Happ (ParTec): Yeah.
+Ralph: And.
+Sonja Happ (ParTec): True.
+Ralph: And they, they broke us again.
+Ralph: And I, I vented a little about, you know, you swore up and down you weren't gonna do that again, and here we are, you know?
+Ralph: So, he got mad at me.
+Ralph: And I shouldn't have bent it. I should have just said, fine.
+Ralph: Let's fix it again.
+Ralph: But, yeah, it's the way it is.
+Ralph: I apologized, but that may not be enough.
+Ralph: Anyway, I guess you and I can do this, then.
+Ralph: I don't… I don't know if anybody else is coming. I wish they would, but…
+Sonja Happ (ParTec): I was hoping for Norbert to be here, but he's on vacation, unfortunately. Well, for him, it's great, but for us, it's bad.
+Sonja Happ (ParTec): He's really not coming, he's also traveling, I think, so…
+Ralph: Well, I'm… Priorities, priorities, I mean, I just don't understand.
+Sonja Happ (ParTec): Ew.
+Ralph: Well, let me explain to you the problem.
+Ralph: And, and… I'm starting to get an idea of how to resolve some of it, at least, but…
+Ralph: So, the issue that sprang up Over the last few weeks.
+Ralph: the…
+Ralph: You know, normally we run at user level, and so… and Pimix is used at user level, and so, you know, we…
+Ralph: Relied on the host.
+Ralph: To deal with security-related issues.
+Sonja Happ (ParTec): No.
+Ralph: The library wasn't, you know, designed for anything beyond that, really.
+Ralph: Slurm kind of violated that, and we've had a couple of CVE incidents with them.
+Ralph: Where, they actually run it as root.
+Ralph: And then… Partway through the launch process, they…
+Ralph: you know, set UID and switch over to the user level.
+Ralph: And the problems they ran into were, you know, things they were doing
+Ralph: On, when they were still root.
+Ralph: And on one of them, I made a change to the library that helped them out.
+Ralph: I'll never do that again, because suddenly everybody said, well, well, Pimix has security vulnerabilities. And I said, no, it doesn't. It's the way they were using it, and it was just easier for me to make a fix than for them to fix the problem. And so, won't do that again.
+Ralph: They should fix their problem.
+Ralph: But what happened, was it… Because of the slurm issues, People have started
+Ralph: running security scans on the Pimix library itself.
+Ralph: And… and of course, there are vulnerabilities that pop up.
+Ralph: Because we trusted the host.
+Ralph: So… the problem comes in that if I, you know.
+Ralph: So I've been working on it, if you've been following the commits. We aren't… I'm telling… I'm working carefully with Claude to say, you know, look, here's what we're gonna do, but you cannot say anything about a vulnerability. You know, don't…
+Ralph: Claude wants to sit there and tell you exactly what the vulnerability was, and how to exploit it, and we fixed it. You go, no, don't do that. So, most of it's the usual kind of nonsense of, you know, well, you're trusting the user input.
+Ralph: And you shouldn't, so you ought to check every type of an info before you actually unpack it. You ought to…
+Ralph: You know, check the size of things before you allocate.
+Ralph: That kind of stuff. And, yeah, that's… alright, fine. That's no big deal.
+Ralph: Where it comes into play and becomes more… concerning.
+Ralph: Is in access control.
+Ralph: So… One of the complaints was that, well, you allow anybody
+Ralph: to any job or any tool that connects, you allow them full access to all the job-level information and connection information, etc, that's being shared, you know, through the GDS.
+Ralph: And, and so… and process state tables and, you know, monitoring information. All of that's accessible to anybody who connects.
+Ralph: And you go, well, okay.
+Ralph: That's true.
+Ralph: Again, we… we do ask the host first if this person's allowed to connect, but…
+Ralph: I mean, alright, if you're standing alone.
+Ralph: And looking at it. That's not… that's not good.
+Ralph: So, so I've spent almost a week now on this.
+Ralph: putting access controls into the, the data and the operations. So, if you want to do a job control, for example.
+Ralph: we will check the user ID of the… of the…
+Ralph: tool or proc that's asking for that job control against the user ID of the job itself, whoever created that job.
+Ralph: And if it doesn't match, then we'll reject the request.
+Sonja Happ (ParTec): So this is access control on a user level.
+Ralph: Yes. Okay, I see. It's at the user ID, and then, the user…
+Ralph: has the option of, like, when they start a job up, they can… they can also post a group ID
+Ralph: permissions.
+Ralph: As part of the spawn command, and specify one or more groups that they want to allow people to have access.
+Ralph: To the… to that job.
+Ralph: So, since a lot of…
+Sonja Happ (ParTec): IDs again, so they specify the user IDs of these people.
+Ralph: Well, no, what they… what it is, is that, one, they can specify specific user IDs. Say, only these users can do it.
+Ralph: The other they can do is they can specify a group ID, and basically it's anybody from that group, without having to specify who they are.
+Sonja Happ (ParTec): Okay, yeah, I see.
+Ralph: So you can do either way, or both.
+Ralph: And we'll check them.
+Ralph: That's… That I'm not…
+Ralph: too perturbed about. I mean, we have to be careful about debuggers, for example, and stuff.
+Ralph: Being able to get in there, but…
+Ralph: But that's okay, because, you know, the user's doing that, so it's the same UID coming in.
+Ralph: So that's okay. You know, if it's the same user ID, they've got access to anything that they have started.
+Ralph: So… For a single user ID environment,
+Ralph: you know, this is no change. You won't… you won't see any change.
+Ralph: It's only when you have multiple users having access to things that you'll start to see, well, there's some restrictions now.
+Ralph: So, so I think that's probably okay. I haven't committed it yet, there's a couple of PRs sitting out there.
+Ralph: Where that's all been implemented.
+Ralph: But I… I haven't… I haven't committed them yet, because I wanted to talk to… well, to you, first.
+Ralph: But… to make sure I wasn't… I wasn't going off the deep end.
+Ralph: But, you know, this all hinges on… Knowing the user ID, of the…
+Ralph: Process that's starting things, and process that's asking about things.
+Ralph: And so, that led me into the connection validation, part of the code.
+Ralph: the PSEC, area.
+Ralph: And we discovered that when we took out the, the USOC support.
+Ralph: That had been using, I think it's SO Peer Cred, or something like that, calls.
+Ralph: to, that Unix allowed that, would give you the true user ID of the process that had opened that up.
+Ralph: AF Unix socket.
+Ralph: There is no equivalent for TCP.
+Ralph: Which is what we switched to. And so, when we made that switch, we took that out.
+Ralph: We left the native component in there.
+Ralph: But the native component is just looking at the user ID that the TCP connection declared. There's no validation that that is, in fact, correct.
+Ralph: So, so basically there was no secu- there's no security at all today on the connection, is what it boils down to.
+Ralph: Anybody can easily declare any user ID, and… and we will…
+Ralph: You know, there's no check that it's legit.
+Ralph: So we started fixing that. And,
+Ralph: And so, one of the problems that it surfaced, though, is something that had occurred, or been reported, oh gosh, like, 6 months ago. Well, it was, it was actually, no, it was…
+Ralph: Late last year.
+Ralph: Where a container was unable to connect through.
+Ralph: Because it didn't… it couldn't… it couldn't pass the security.
+Ralph: And you're probably well aware of the problem with TCP connections coming out through the… through the container wall.
+Ralph: Yeah, you really can't authenticate them.
+Ralph: So… So the problem is that
+Ralph: if… if I do this and say, okay, everything's based on UID, then…
+Ralph: The problem is that I have to lock down the TCP
+Ralph: UID thing, and I can do that…
+Ralph: By a couple of kernel calls.
+Ralph: But it doesn't work across a container boundary.
+Ralph: And so that, you know, Howard's suggestion, when I sent that note out to the three of you, was, well, just cut them off.
+Ralph: And I go, well, okay, but there are a lot of container users out there nowadays.
+Ralph: And, you know, if I do that, it's going to cut it off for all of you, right? Because Pimix will refuse a connection from a container.
+Ralph: Yeah. I don't know that you guys really would be happy with me if I just did that.
+Ralph: Oh.
+Sonja Happ (ParTec): I don't know either, honestly. It's difficult to say. I mean, on the one hand,
+Sonja Happ (ParTec): trying to serve everybody's needs as best as possible. On the other hand.
+Sonja Happ (ParTec): people are… start looking into these security topics more and more these days. So, could we make this,
+Sonja Happ (ParTec): security part in the TCP, like.
+Sonja Happ (ParTec): An optional thing, or rather, allow containers to… to skip this part if they want to really run in a container.
+Sonja Happ (ParTec): Like, if you're running in a container, you have to, I don't know, set an option, an environment variable, to make that work out if you run into this problem.
+Ralph: We could probably come up with something that did that. The,
+Ralph: My only concern is that the security guys are gonna be ripping us anyway, on the grounds of, well, you've left a hole in here, all somebody's gotta do is just…
+Ralph: You know, set the flag, and away they go.
+Ralph: I've discovered there is one option around it.
+Ralph: And… And that is, it does… it's the same thing Munge does.
+Ralph: Which was nice to see that, okay, somebody else is using this.
+Ralph: I wouldn't want to use it multi-node, because it requires a daemon if you're going to do that, and we don't want to put another daemon out there, or have our daemons
+Ralph: You know, anyway. I don't want to do another Damon-based system, but on the local level.
+Ralph: What you do is, you have the…
+Ralph: The containerized client and the… And the, server… open an AF Unix socket.
+Ralph: Solely for the purpose of harvesting the…
+Ralph: Authentication, token out of it.
+Ralph: Since it's purely local.
+Ralph: Now, what we used to do, of course, is we did that, and then we just did the communication over that socket.
+Ralph: I… I…
+Ralph: I could put that all back, but I kind of hate to, because it's a completely different communication mechanism.
+Ralph: And, and so it's… You know, it's just… it's a lot of code.
+Ralph: What I'd prefer to do is what Munch does, which is you use that socket
+Ralph: solely to do the authentication, and then you close it and go back to TCP.
+Ralph: And that… You know, that didn't feel like that was gonna be… overbearing. I mean…
+Ralph: We used to use Unix sockets all the time as our sole communication mechanism.
+Ralph: At the… in the early days, because we only did local, we didn't allow tool connection from off-node.
+Ralph: So, but then we took it out because, well, we wanted to do the tool connection. For a while, we had both TCP and USOC.
+Ralph: But, you know, it's just…
+Ralph: You got a thousand or a couple thousand lines of USOC code in there, just to handle the local connection that you could have done through TCP.
+Ralph: And so we took it out.
+Ralph: So I guess that's my question, Sonia, is…
+Ralph: I mean, it's a lot of code to bring back in, but it's doable.
+Ralph: Should we just have USOC for local connections?
+Ralph: And then, and just, you know, TCP is strictly for off-node.
+Ralph: And then we use the authentication that's built in for… for USOCs.
+Ralph: Or should we stick with strictly TCP?
+Ralph: And I guess, in order to support the container guys, say, look, if you can't get a TCP authentication, open this USOC channel solely to be able to harvest the user ID.
+Ralph: and group ID.
+Ralph: and then close it, and go back to using TCP.
+Sonja Happ (ParTec): But also, that would mean the USOC part would need to go back in to some extent, right?
+Ralph: Well, just the part where you open the socket. Yeah.
+Sonja Happ (ParTec): From… from the… Code… maintainability perspective, I think…
+Sonja Happ (ParTec): the second solution sounds more appropriate to me, because if you add in… I don't know, you said this is a lot of code to add this fully back in in option 1,
+Sonja Happ (ParTec): For just this single local connection use case.
+Sonja Happ (ParTec): Maybe that's a little…
+Sonja Happ (ParTec): the trade-off is not good. I think, to me, the second solution sounds more reasonable.
+Sonja Happ (ParTec): And then we would need to tell the container guys somewhere, if they run into this issue, that they need to go this way.
+Ralph: Well, we can make it failover transparently for them, so it just does this if the… if the TCP…
+Ralph: can't get a user ID from the kernel.
+Ralph: Then we can just fall over and say, okay, we're gonna go this route.
+Ralph: I think I can do that. I'm trying to eat.
+Sonja Happ (ParTec): Well, because afterwards, yeah.
+Ralph: Yeah, because both sides have to do it. And so, it's a question of…
+Ralph: if I recall correctly, when we…
+Ralph: when we were using USOC before, I had to put, in the server side, I had to put in the environment
+Ralph: What the socket was that we were gonna rendezvous on.
+Ralph: And so,
+Ralph: I have to look at this and see at what stage are we when we're trying to do the authentication, because it's pretty early after the connection gets made.
+Ralph: Yeah, I gotta see how I… how I do that handshake to say, okay, we're gonna… we're gonna meet on this Unix socket.
+Ralph: I think I can do it because…
+Ralph: We do the security check pretty early, but the connection has been made.
+Ralph: Because we allow for a handshake validation.
+Ralph: So the connection's been made, so I could communicate back, here's the USOC thing, meet me over there.
+Ralph: I think I can do it, but…
+Ralph: Or rather, I think I can tell Claude how to do it.
+Sonja Happ (ParTec): But it's also part of the art, right? Yeah, but to me, to my opinion, but that's only one opinion, this solution sounds a more reasonable one. I don't think it's a good idea to make container users unhappy in general.
+Sonja Happ (ParTec): I don't think that's a good… good way to go, because containers are more and more…
+Sonja Happ (ParTec): Yeah, I see them more and more around, and I think making a showstopper there is not a good idea, though I do understand how it's point to keep it simple.
+Sonja Happ (ParTec): Howard is usually one who wants to keep it simple, and I think he has a right approach there. But I think it's… there is a value in enabling the container users to keep using that.
+Sonja Happ (ParTec): So…
+Ralph: Yeah. Yeah, I think I…
+Ralph: Yeah, I don't think we can just cut them off. I mean, I agree with Howard, make it simple, but at the same time.
+Ralph: There's enough of them out there, and, you know, Kubernetes has now adopted PIMX, and…
+Ralph: And so, you've got all the Kubernetes guys that are starting to do these things that…
+Sonja Happ (ParTec): Yep.
+Ralph: And you basically would just, you know, pull the rug out from under them.
+Ralph: I don'.
+Sonja Happ (ParTec): That's not fair, and not really a good idea, I think. It's… interoperability between these systems and concepts is important.
+Sonja Happ (ParTec): And we'll get.
+Ralph: Yeah.
+Sonja Happ (ParTec): important, I think, with ongoing work that I'm seeing. So, I think it's important to keep the container people in the game, and, yeah.
+Sonja Happ (ParTec): Then make a good decision, keeping a good trade-off between the code maintainability and the features to add in so that it works.
+Sonja Happ (ParTec): So I think the second option you described, in my point of view, sounds the most reasonable.
+Ralph: Do you think this whole security thing is an overreaction on my part?
+Sonja Happ (ParTec): No.
+Ralph: I mean…
+Sonja Happ (ParTec): No, absolutely not. What I'm seeing from day-to-day business when I talk to my colleagues in the client support is that there are many, many concerns, and the more…
+Sonja Happ (ParTec): Open Pimics can say that it's been hardened.
+Sonja Happ (ParTec): towards security… possible security gaps or holes, the better it is. So this will be much appreciated by those centers who operate open permix and production.
+Sonja Happ (ParTec): So, I understand it's really a lot of work, and I'm also… I understand that you're asking Claude to make careful formulations on the commit messages, so people don't get upset.
+Sonja Happ (ParTec): But I think at some point, the question I will get back from my support colleagues is, okay, when can we install this new version with special security?
+Ralph: Well, yeah, you know, the answer is, I'm probably another week away from finishing.
+Ralph: I did a full security scan, and it identified 35 vulnerabilities.
+Ralph: Like I said, the majority of them were things like, well, you didn't check the input before you used it.
+Ralph: So that's okay.
+Ralph: This… this one about authentication, and then the…
+Ralph: Access control. Those were the two big ones, in terms of, you know, trying to deal with them.
+Ralph: I have solutions for both. Like I said, I've got a PR for the access control. I'm just sitting there, because I wanted to make sure I talked to people first.
+Ralph: Well, you won't see any impact from it.
+Ralph: At least not as long as you're just doing the usual, you know, single user stuff.
+Ralph: the,
+Ralph: The other one is the authentication code. I added an OpenSSL component so that if you are coming from a different node.
+Ralph: you know, the TCP, identification won't work, the USOC won't work.
+Ralph: Munch does, but not everybody runs Munch.
+Ralph: And so, OpenSSL's another option that's out there.
+Ralph: And so, so I added an OpenSSL component.
+Ralph: But then I had this issue about, okay, what are you gonna do about TCP, even locally?
+Sonja Happ (ParTec): Yeah.
+Ralph: So… but I think we've hammered that out, but… Okay.
+Ralph: So I, I think it's, it's in…
+Ralph: it's gonna be in fairly good shape. You know, it's the old thing, though, I have to…
+Ralph: Maintain backward compatibility with people that have earlier versions.
+Ralph: So, it all falls back to, well, if you've got an earlier version.
+Ralph: I can't hold you to those authentication standards.
+Sonja Happ (ParTec): Hmm.
+Ralph: So…
+Sonja Happ (ParTec): Well, it's just for planning now, looking from, okay, how to roll out these enhancements. Our clients are mostly still at OpenPMX 5.0.
+Sonja Happ (ParTec): Something.
+Sonja Happ (ParTec): And we're trying to make, like, open a pass up, to update.
+Sonja Happ (ParTec): And now that, OpenPenix 7, the first release candidate, came out, we have built our packages, or our build bots are on it, to build all the packages and everything that depends on them with this new version, so we want to test.
+Sonja Happ (ParTec): And we want to see if we can directly jump from OpenPix 5.0 to 7.
+Sonja Happ (ParTec): If that is possible, or if in our software part, like in our host server, there's some hiccups, that's something we have to test. And I don't know, maybe, hopefully not.
+Sonja Happ (ParTec): But if then the security patches that you're currently working on would come on top, like a non-new release candidate for…
+Sonja Happ (ParTec): version 7, or I don't know where you… how you would put that, then we would delay the testing a little bit to take these with us in the testing.
+Sonja Happ (ParTec): And also see if those authentication and group ID, checks do have an impact on the host side. I don't know, I'm not sure, actually, for us, if this will impact… if there's a different user creating things from the…
+Sonja Happ (ParTec): process management side of things than we have actually on the user side using the… this stuff. I… I can't say, but this would…
+Sonja Happ (ParTec): Needs some testing.
+Sonja Happ (ParTec): But I'm sure the clients would definitely appreciate to see, okay, there are security fixes which are relevant.
+Sonja Happ (ParTec): We want to see this installed.
+Sonja Happ (ParTec): I'm pretty sure.
+Sonja Happ (ParTec): So…
+Ralph: Okay. Well, the only catch, like I said, it… it…
+Ralph: obviously, it's passing all across version stuff. There is…
+Ralph: There is one new API from the server side for, getting direct Modex information.
+Ralph: Where, we had to add the…
+Ralph: You know, we've been going back on an as-needed basis to look at
+Ralph: APIs that, when they were originally written.
+Ralph: Didn't have info arrays in them.
+Ralph: And and the direct Modex request from the server into the library to get the information is one of the remaining
+Ralph: 1 or 2.
+Ralph: that are out there. So we had to write a direct Modex2,
+Ralph: That, passed in the information arrays, so that.
+Ralph: Because of the way it is at the moment, there's no way for the host
+Ralph: environment to pass down to the server library who's asking for this information, so the server library can apply the access controls and say, well, they're not allowed to see it.
+Sonja Happ (ParTec): I see. So that would then need to be adapted, probably, also in our host.
+Ralph: Probably. I mean, yeah, yeah. Otherwise, the old one, of course, still works, but then there's no access control to the information.
+Ralph: If you come through that route. So… so that's one of the catches to this, is I can put out a, quote, secure version of… of… of Open Pimix.
+Ralph: But It's only as, you know, it has to be backward compatible, so if the clients, they're still running
+Ralph: PIMEX 5, that security is… you know, well, I guess…
+Ralph: Yeah, well, yeah, that security probably isn't active, or not as active or thorough as we'd like, because
+Ralph: I don't have the validation of the UIDs.
+Ralph: That I do in… in 7.
+Sonja Happ (ParTec): So I think that would be important to point out when writing up some notes on the release, that for the security to be active, you'd need Pimix, what is it, 700 on both sides, so server and client. Otherwise, there's no fair chance of adapting this.
+Sonja Happ (ParTec): this.
+Ralph: Yeah, you'll get some benefit, but it won't be as extensive as.
+Sonja Happ (ParTec): Yeah, for the full benefit, you need to have it on both sides, so the… For us and the systems, we were maintaining we have an open Pimix in the system, which is used by the host servers, and one on the user side, on the software stage of the user. Those can be different,
+Ralph: Right.
+Sonja Happ (ParTec): But we would need to double-check and make sure that if we put this release in, then…
+Sonja Happ (ParTec): It should be on both sides to really…
+Sonja Happ (ParTec): Make use of the security enhancements.
+Ralph: Yeah, you know, one thing I… and again, this is a… Question is.
+Ralph: We could… we could make it mandatory.
+Ralph: Right? I mean, we know the version of the client that's coming in. We could just reject anything under 700.
+Ralph: But… but then we're… then we're breaking everybody and forcing them to update. I don't know if it's worth that.
+Sonja Happ (ParTec): Yeah, or maybe… I'll, again, have an option that enforces this.
+Ralph: Yeah.
+Sonja Happ (ParTec): For use cases where it is absolutely relevant to be strict on this, so that you can compile it, the server, in a way, the 7.00 server, in a way that it will only accept connections from clients at the minimum version.
+
+Source transcript 2: ../2026-10-01-meeting-October/GMT20261001-153127_Recording.transcript.vtt
+
+Ralph: Ow.
+Sonja Happ (ParTec): What happened to the recording?
+Ralph: I don't know. I mean, Thomas…
+Ralph: Thomas set this up to record so it could generate notes automatically. You should have seen a note about it when you came in, or heard a word about it.
+Ralph: But, but anyway, I don't know what that was about.
+Sonja Happ (ParTec): I could also ask our security people, if you agree, if that's fine, to double-check what you write, and see if they would know what to do with it.
+Ralph: Yeah, that'd be great, I'd appreciate it.
+Ralph: You could even ask them what they think of all this, you know, I'd appreciate the input.
+Sonja Happ (ParTec): Because I see when centers realize, well, there's a much more secure Open Pimix version out there, then they will push us to roll this out immediately for
+Sonja Happ (ParTec): valid reasons.
+Sonja Happ (ParTec): But this would leave us a little bit of time for testing and ruling out that we are breaking things.
+Ralph: Yeah.
+Ralph: Well, you know, I don't…
+Ralph: I don't have any problem holding a release candidate until, you know, people… because this is a big change, and I think I'd really like people to have a chance to look it over thoroughly before.
+Ralph: We throw it out there, because otherwise, this does have the potential of breaking people on a wide scale if we're not… if we're not right.
+Ralph: I'll prob… I mean, obviously, this security stuff hit after RC1 went out.
+Ralph: So, there will be very definitely an RC2.
+Sonja Happ (ParTec): Yep.
+Ralph: I've… I've taken advantage of the new
+Ralph: Testing harnesses that are in there.
+Ralph: To, to run a lot of tests on this thing.
+Ralph: The testing harness has over… I think actually over 800 tests in it now.
+Ralph: multi-note tests.
+Sonja Happ (ParTec): Close to the MPI test suit, the number of tests.
+Ralph: Yeah, you know, basically, what we've been doing is, every time we add
+Ralph: Every time we fix a bug, or every time we add a new… code, piece.
+Ralph: We write a test for it.
+Sonja Happ (ParTec): That's how it should be, right? That's, how it.
+Ralph: Yeah.
+Sonja Happ (ParTec): Keep code coverage high.
+Ralph: Yeah, yeah, that's not how a human like me works, but…
+Ralph: As long as I have a minion that will go do it for me, I'm perfectly happy to assign it.
+Ralph: But, so we've got over a thousand unit tests now.
+Sonja Happ (ParTec): Hmm.
+Ralph: And, if you combine the Pimix test harness with the Perte Test Harness.
+Ralph: Because the Pimix test harness doesn't require per…
+
+Source transcript 3: ../2026-10-01-meeting-October/GMT20261001-153508_Recording.transcript.vtt
+
+Ralph: Oh, stop at you.
+Sonja Happ (ParTec): Interesting. What I would like to do is, in fact, run a full set of MPI test suit and benchmarks on a multi-node setup with our host implementation and the new PIMX version, and then see where we see
+Sonja Happ (ParTec): breaking points.
+Sonja Happ (ParTec): Where there are locks somewhere in our loggers that don't look like we want them to be there. So this kind of testing, I think, would be really necessary with such large changes.
+Ralph: That would be great. The other thing that's in there is… And, and this is… arbitrary, but…
+Ralph: On the CERTA test suite.
+Ralph: has been… I had them, Claude pull that out so it could be run on anybody's cluster. Now, it's perte.
+Ralph: So I was calling per day run and stuff.
+Sonja Happ (ParTec): Hmm?
+Ralph: But it would be easy enough to alias, you know, your MPI run or whatever to Perte run.
+Ralph: Though, well, I guess the command lines are different.
+Ralph: Anyway, you can.
+Sonja Happ (ParTec): We'll figure that out. We'll figure that out.
+Ralph: You might… it might be useful to you to see what we're testing.
+Sonja Happ (ParTec): Definitely. I mean, for our setup, we also have, so for the runtime system we're developing, we also have a test suit, so that does… this is also giving us a little bit of confidence, but we need to go through this process before making a decision to deploy new PMIX versions with that many
+Sonja Happ (ParTec): changes. But yeah, then I will talk to my colleagues internally and, let you know.
+Sonja Happ (ParTec): What's the plan?
+Ralph: Okay, yeah, if you could, that'd be appreciated. Like, so I think the release candidate will be out towards the end of next week.
+Sonja Happ (ParTec): All right.
+Ralph: And, and then…
+Ralph: you know, if you guys give me any idea, hey, we need 2 months or something, then I can at least inform the OpenMPI guys, okay, it's going to be roughly that long before I do the formal release.
+Sonja Happ (ParTec): Okay. I'll do my very best, to give you a timeline for us, for the testing. I mean, maybe we don't see many things, and then that's easy, but usually…
+Sonja Happ (ParTec): In the details, you know?
+Ralph: Oh, yeah.
+Sonja Happ (ParTec): You see some hits somewhere where you really didn't expect them.
+Ralph: Yeah, no, I… believe me, I expect it, but
+Sonja Happ (ParTec): But yeah, you know… Do you have more life experience, Rife, of course.
+Ralph: It never comes out right the very first time. That's been my experience. Right, so…
+Sonja Happ (ParTec): Yeah, I think it's a great thing now to have these release candidates, so we can rule things out at an early stage before making a release.
+Ralph: Sounds good, and I appreciate it, like I said, it's just an estimate that I'm asking for, and I'm not going to sit there and go, well, you said it'd be on Wednesday, you know.
+Sonja Happ (ParTec): No, we will need some time, right?
+Ralph: Yeah, you do, and you know, it'll vary based on what you find.
+Ralph: But, I just need to know if it's a year, well, then I might have to, you know, rethink things, but if it's, you know, a couple months, well, that's a.
+Sonja Happ (ParTec): Since we're talking about security here, we…
+Sonja Happ (ParTec): Probably can't afford to make it a year, though.
+Ralph: Yeah, I'd appreciate it if you didn't.
+Sonja Happ (ParTec): We certainly don't want to, and it's been a while. We've been discussing for a while to bump the Open Pemix versions on the systems. We're operating at least 6.1.
+Sonja Happ (ParTec): And now it seems like we could have a reason to go directly to 7-0.
+Ralph: Yeah, I… I would encourage it, just be… it's not just… well…
+Ralph: The security aspect, I think everybody is getting more and more sensitive to. It's also… the bug change… the fixes are pretty, pretty significant, so… Yeah.
+Ralph: I hate saying I did a crappy work on 6-1, but on the other hand, it's not as good as it should be. So…
+Sonja Happ (ParTec): I mean, software, software is never finished and never done. You always find things that you can improve.
+Ralph: Yeah.
+Sonja Happ (ParTec): Since you're… you're running a one-man show here, I'm pretty sure nobody's going to… to blame you for anything.
+Sonja Happ (ParTec): So,
+Ralph: Oh, no, they will. They will. They will.
+Sonja Happ (ParTec): So then it's a matter of how they do and which tone they use, right?
+Ralph: Yeah, that just… that has a big influence on just how receptive I am.
+Sonja Happ (ParTec): Yeah, so, let's see what I can get out of my colleagues, and we'll make a plan.
+Sonja Happ (ParTec): Okay. I'll get back to you. So we have our next monthly, when? November Rakuten? We're already in October, that's…
+Ralph: I know, it's November 5th.
+Sonja Happ (ParTec): November 5th, right?
+Sonja Happ (ParTec): Sounds good.
+Sonja Happ (ParTec): Latest, then I will give an update. I hope that I can write to you earlier.
+Sonja Happ (ParTec): Okay. About the plans, I will.
+Sonja Happ (ParTec): discuss this. Not next week, next week is MPI Forum, hooray.
+Ralph: Oh, okay.
+Sonja Happ (ParTec): but the week after.
+Ralph: Okay, sounds good.
+Ralph: Alright, well, thank you.
+Sonja Happ (ParTec): Thank you, Ralph, for your time and discussion.
+Ralph: Yeah, no, I appreciate you coming. Did you have anything you wanted to raise, or…
+Sonja Happ (ParTec): Nothing in particular, but I just read through the emails, and thought it is worthwhile showing up. Seems I was the only one.
+Ralph: Okay.
+Sonja Happ (ParTec): But all the better than I got.
+Sonja Happ (ParTec): All your attention.
+Ralph: Yeah, that's true. All right.
+Sonja Happ (ParTec): Alright, take care.
+Ralph: You too.
+Sonja Happ (ParTec): Soon. Bye-bye. Yep. Bye-bye. Thanks.

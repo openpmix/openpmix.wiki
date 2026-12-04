@@ -1,0 +1,582 @@
+Source transcript 1: ../2026-09-03-meeting-September/GMT20260903-145919_Recording.transcript.vtt
+
+Ralph: Oops.
+Felip Moll: Hello.
+Ralph: Hey, Philippe, how are ya?
+Felip Moll: Ugh.
+Felip Moll: Just busy, very busy. It's summer, but here, work doesn't stop.
+Ralph: That's a shame.
+Felip Moll: Yeah.
+Ralph: I've often… I've often thought that they, that we… we have things backwards.
+Ralph: You should have your retirement years when you're 20.
+Felip Moll: That's right.
+Ralph: And then you work when you're 70.
+Felip Moll: Or, or not work at all.
+Felip Moll: But that's difficult, no.
+Felip Moll: And how about you?
+Ralph: doing okay, I guess.
+Ralph: Hanging in there.
+Ralph: It's, been… been… it's been a busy couple of months, you know? Just,
+Ralph: just beating the crud out of the code, trying to get the error paths all right, stuff like that. So, it's probably worth doing, it's just, it's like, geez, oh, Pete.
+Felip Moll: Right, you have an AI assistant now, no?
+Ralph: Yeah, that's the only reason for doing it.
+Felip Moll: is,
+Ralph: Because I wouldn't spend that much time, you know, writing. I mean… Claude has written,
+Ralph: I think close to 1,000 unit tests
+Ralph: And close to 2,000, multi-node harness tests.
+Ralph: I mean, it's just… it's great. I mean, I tell it, look, write unit tests for the, the communication subsystem, and then I go off and go do something for a few hours, you know, and come back and see, are you done yet?
+Felip Moll: But you know what? I think in the end, it will give us more work than we had before. It seems this helps speeding up things, but in the end, it will be worse for us.
+Ralph: Yeah, it… Go ahead.
+Felip Moll: No, at last is what I'm experiencing. In 6 months from now.
+Felip Moll: things have changed radically, and I think I'm working more.
+Ralph: Oh, I know I am.
+Felip Moll: more.
+Ralph: Yeah, no, I know I am.
+Ralph: And what I'm really finding is that the…
+Ralph: Because I used to do neural net research back in the day, and I'm beginning to see
+Ralph: the same problems in Claude.
+Ralph: That we ran into back then.
+Ralph: And that is, it's, it's, it's saturating.
+Felip Moll: It's terribly, yes.
+Ralph: You know, it… A neural net can only hold so much information.
+Ralph: And then it saturates. And when it saturates, it starts pruning.
+Ralph: And so, like, you know, with Claude.
+Ralph: What I'm encountering now is that, It forgets.
+Ralph: what the rules are, it forgets what the code style is.
+Felip Moll: Yeah, but are you using skills and memory and data.
+Ralph: Yeah, even with all that, it forgets, and then it… I catch it, and it goes, oops, I'm sorry, yes,
+Ralph: You know,
+Ralph: This last one this morning was great. He said, you should not rely on me to read the room.
+Ralph: So, don't rely on me to have read the agent's file.
+Ralph: And to remember what's in the agent's file.
+Ralph: So, it, he just forgets.
+Felip Moll: Which model are you using?
+Ralph: Because,
+Felip Moll: You can choose a model, the effort… And…
+Ralph: I've got, I'm using Opus 5 at the high level of effort.
+Felip Moll: Okay, yeah, that should have a lot of context, but yeah.
+Ralph: Yeah, but it just… it forgets. I mean, you know, it's… it… it's…
+Ralph: It's got so many things it's trying to do.
+Felip Moll: Yes.
+Ralph: That it just, you know, things get pushed out. And so,
+Ralph: But what that tells me is that, you know, they're constantly, quote, training the model more, and
+Ralph: The, the problem is… That the model has simply saturated.
+Ralph: And so it, it's, it's just…
+Ralph: You know, it's doing what a neural net will do.
+Ralph: And that is, it's taking the things that it judges to be less important, or, you know, older, or whatever.
+Felip Moll: I'm proud.
+Ralph: And it, it, yeah, it deletes it.
+Ralph: And replaces it with something else, so…
+Ralph: Yeah, so that's why I'm winding up with more work, because I need to double-check everything it does.
+Felip Moll: That's… yeah, that's the point.
+Ralph: Yeah. Good man!
+Felip Moll: become now a reviewer of AI.
+Ralph: Yeah, because man, does it make mistakes.
+Felip Moll: Like, mistakes, or doesn't get the big picture, and tries new ones.
+Ralph: Yes.
+Felip Moll: Which are not in sync with what.
+Ralph: Yeah, yeah, exactly, you know, and it's just…
+Ralph: I kind of got a laugh because I was doing, you know, to do this error path stuff. I tell… do a deep review.
+Ralph: And so, it does a deep review, and it does a pretty good job of it.
+Ralph: But…
+Ralph: I then come back, you know, a little later after I've gone a pass through a bunch of the code, and I say, let's just double check it. Do it again on this area that you were working.
+Ralph: And inevitably, it comes back and says, I was wrong.
+Felip Moll: Yeah, no.
+Ralph: And I gotta… I gotta fix it again. And it's like, okay, so how do I know that this time you're fixing it right?
+Ralph: As opposed to the last time when you thought you fixed it right. And, so it's a lot of stuff like that that just… I mean, it just eats the time.
+Felip Moll: It's a time. Yeah, yeah, yeah. I experience almost the same, so yeah.
+Ralph: Hey, Sonya!
+Sonja Happ (ParTec): Hello, sorry for being late.
+Ralph: Oh, it was… it was horrible, I mean…
+Sonja Happ (ParTec): Yeah, I don't know how you could stand that.
+Sonja Happ (ParTec): No, I was caught up in a previous meeting, but now I'm here. How are you doing?
+Ralph: Well, okay, I mean, it's…
+Ralph: The travails continue. Yeah, probably the biggest thing for me, personally, was that,
+Ralph: We had to go and operate on the knee again.
+Ralph: And so, that was just a couple of weeks back, so…
+Ralph: Trying to recover from that one, and
+Sonja Happ (ParTec): But… Oh, boy. Your knee doesn't like you, does it?
+Ralph: Oh, it doesn't.
+Ralph: I mistreated it a lot when I was younger.
+Ralph: But, yeah, so, yeah, like I told the surgeon, I'm getting to the point now where I'm giving up on never being able to hike again and do a lot of those active things I used to do. I just want to be able to get up in the morning and not have my knee so painful I can hardly stand up.
+Ralph: Get me there.
+Sonja Happ (ParTec): Yeah.
+Sonja Happ (ParTec): Stay patient and do the physical therapy.
+Ralph: Yeah.
+Ralph: So anyway…
+Ralph: Yeah, Philippe and I were just talking about, you know, the joys of working with an AI assistant, and all the… all the extra work…
+Sonja Happ (ParTec): Smush from the context, yes.
+Ralph: all the extra work it's creating. Yeah.
+Felip Moll: At the beginning, it seemed that it would be helpful, but…
+Ralph: Yeah.
+Felip Moll: That creates, yeah, a lot of overhead.
+Ralph: Though, you know, the one thing it does that I… that I appreciate is when there's a bug.
+Ralph: It is relentless in trying to figure it out, and find it, and I… I would be… I wouldn't. The only thing that… that I've had to… and I…
+Ralph: My wife laughs at me because she hears me swearing in my office, and then I write a sometimes heated note to Claude, because it's
+Ralph: It spends hours, sometimes, trying to… determine exactly Who committed the bug?
+Sonja Happ (ParTec): Flames.
+Ralph: Who to blame? Yeah, and it is several times now, it just puts it in bold across the screen. I did not write that. You know, it's like…
+Ralph: Finally, I said to him, look, dude, I don't care who wrote it. Fix it.
+Sonja Happ (ParTec): Like a child, it wasn't me, I didn't do anything.
+Ralph: Yeah, yeah, it just cracks me up. It's like, jeez.
+Ralph: So then it gets sulky on me, and and it starts getting a little snide in its comments and everything, and so you start laughing, and then I have to…
+Ralph: I start complimenting it, saying, that was a good job you did on fixing that thing. And then the snidiness eventually, you know, sort of slowly goes away, and now it's more congenial interaction.
+Ralph: And so, it is…
+Sonja Happ (ParTec): Awesome.
+Ralph: That's like a chair.
+Ralph: Yeah, just like a child.
+Ralph: It's like, oh man, I thought I stopped working with children on these projects a long time ago, but I guess not.
+Felip Moll: have a new one, and you cannot fire him.
+Sonja Happ (ParTec): Okay, that's right.
+Sonja Happ (ParTec): That's right.
+Ralph: Well, let me tell you what's been going on. As I said in my note, you know, I've been…
+Ralph: mostly using, Claude to…
+Ralph: To really review the code, you know, we've had troubles getting adequate testing on releases and stuff in the past, and so…
+Ralph: So I'm trying to… Somewhat… it's not a full replacement, but somewhat at least compensate for it.
+Ralph: By, doing deep reviews and running, stress tests across a multi-container, you know, swarm.
+Ralph: And, and that's actually done pretty well. I mean, we've…
+Ralph: We've worked through a lot of the code.
+Ralph: And like I was telling Philippe, I mean, we…
+Ralph: Claude is generated both for Pimix and for PERTA.
+Ralph: You know, over a thousand unit tests.
+Ralph: Where it has, you know, gone in and atomistically been able to exercise a particular piece of the code.
+Ralph: And as well as… A couple thousand chess…
+Ralph: On each project, that uses the harness, the multi-container harness.
+Ralph: And, and just runs the full gamut of, you know, every Pimix API
+Ralph: Every perte, supported operation, you know, like all the group operations and connect operations and everything get exercised at different scales.
+Ralph: We've been doing this work with Barcelona on, you know, making perte elastic, so all of the grow and shrink operations get exercised at different scales, at different radix for connection… connectivity.
+Ralph: All that stuff is going on. And so…
+Ralph: There's been a fair amount of churn in the code, as you may have noticed if you've been watching.
+Ralph: One negative is that Claude likes to…
+Ralph: Take every time it corrects a typo and make that a separate commit.
+Ralph: And so… You know, when we finish working a code section.
+Ralph: there may be 100 commits that get put in the repository, and it's just, you know, so Howard complains, because he goes and updates per, OpenMPI, and he's like, you know, here comes another flood of 72 commits, you know? It's like, yeah, only
+Ralph: Fixed a typo in one, and they, you know, put a…
+Ralph: a release in an error path before it returned, to free up memory, in another, and all of those are completely separate commits, so…
+Ralph: It looks like a ton of churn, because there are all these commits.
+Ralph: But, the majority of them have been in these, you know, error paths.
+Ralph: And there's been a few in the…
+Ralph: main code path, if you will. Most of those have been Thread safety, and…
+Ralph: I would say, well, somewhat performance and correction. So, for example, in Pimix, we completely rewrote
+Ralph: The shared memory component.
+Ralph: Or at least a lot of it, I should say.
+Ralph: Because… We found a bug in it, and…
+Ralph: And then when we started digging deeper into that.
+Ralph: And then we started, you know, putting together, what do we really want the shared memory components to do? So we wanted the Modex information, the exchange information from the fence to go into shared memory. It was going into the hash.
+Ralph: Instead, because, sam Gutierrez, who wrote the shared memory system, CHM2,
+Ralph: Didn't know how to get the Modex information into it, wasn't sure, and he didn't have time to spend on it, so…
+Ralph: So we fixed that.
+Ralph: So, the shared memory system now holds all the information.
+Ralph: Not just the job information, and it has a way of updating that information
+Ralph: It is now also completely lock-free.
+Ralph: So, the host thread, host applications thread, can directly access all the information on it.
+Ralph: Without having to go through a locking system.
+Ralph: So, so we knocked the access time down by about a factor of 5.
+Ralph: On a per data element basis.
+Ralph: So, so it's things like that that we did, that, in the, in the Pimix side.
+Ralph: In the perte side, I had gotten a…
+Ralph: Question from a friend at one of the
+Ralph: big vendors, about, PIMIC scalability, because people…
+Ralph: in his organization, we're comparing it to the MPISH launch scalability, and saying, well, you know, you guys aren't as good.
+Ralph: Which has nothing to do with Pimix, as I explained to him, because Pimix is just local on the node.
+Ralph: It doesn't scale.
+Ralph: It was just the perte collectives that were the issue.
+Ralph: And so we spent… Probably about… 2, almost 3 weeks.
+Ralph: Working through the… Superte Collective's And knocked about an order of magnitude out of their time.
+Ralph: And also made them scale much better.
+Ralph: In terms of the scaling law, so…
+Ralph: What was taking us seconds, we're now running in milliseconds.
+Ralph: And, yeah, so it was… it was a…
+Ralph: It took a while to hit it, but we did finally, I think, get our ducks in a row and really improve those things, so…
+Ralph: So, my… My suggestion to people is.
+Ralph: I'm getting close to wrapping it up.
+Ralph: Probably here in the next few days, or maybe within a week.
+Ralph: We'll put a stick in the ground and say, this is it.
+Ralph: But I, I really urge people To test this, because…
+Ralph: You know, it's all review and running on containers on my little desktop Mac.
+Ralph: And that's… You know, it's not bad, but it's… it's… it's not a real world.
+Ralph: So, people really need to test this and make sure that we haven't inadvertently broken something.
+Ralph: But it'll be a Pimix 7 and a, Perte 5.
+Ralph: Because there's just too much change.
+Ralph: To do it otherwise.
+Ralph: Let's see… Things to… that pertain maybe to you guys, in particular.
+Ralph: So, Philippe, I've heard from the DOE today that, apparently in Slurm 2025, you guys changed the
+Ralph: the behavior of SRUN again.
+Ralph: S-Run with the external launcher.
+Ralph: Tim has sworn up and down to me that when he put that in there, that it would never change, that the whole idea of external launcher was that SRUN's behavior would remain fixed.
+Felip Moll: And it's… it's fixed, what changes you touch? Because.
+Ralph: Well, you made a huge change.
+Ralph: If you use SRUN External Launcher.
+Ralph: Then, when it starts the process that you ask it to start, SRUN exits.
+Ralph: Never used to do that. It used to be stay there and maintain its connections. Now it exits.
+Ralph: And what that does is because We forked exact.
+Ralph: S run off, Right? To launch the daemons. We see Srun exit, we think the job died.
+Felip Moll: Ehh…
+Ralph: And so we think all… we think all the daemons are gone.
+Ralph: And we tear the whole system down.
+Felip Moll: No, but… but wait, external launcher creates a new special step, but it doesn't quit, it just stays.
+Ralph: No, it doesn't. It actually exits.
+Felip Moll: H.
+Felip Moll: Don't…
+Ralph: Well, I will…
+Ralph: Take a look at it if you get a chance, but we're gonna have to find a way to work around it in the.
+Felip Moll: Anytime.
+Ralph: But it showed up in their 2025 release.
+Ralph: And, for the first time, and it just… it just broke open MPI. You know, it's like…
+Felip Moll: to us, it was for OpenMPI, precisely. So…
+Ralph: Yeah.
+Felip Moll: Can you, after, when you have time, just write me a short example of what you are seeing, maybe? So…
+Ralph: Yeah, I can actually, I will… if you want, I will link you in on the issue that we filed on.
+Ralph: That we're working from.
+Ralph: And and we can work from there, because it kind of…
+Felip Moll: A run shouldn't die. Shouldn't die, because it creates a step, and the only particularity is that the step has access to everything in the node.
+Felip Moll: So, then… No.
+Felip Moll: Yeah, just, just link me to the issue. I want to take.
+Ralph: Yeah.
+Felip Moll: that.
+Ralph: Yeah, okay.
+Ralph: Yeah, it's, it's new behavior, but, you know, obviously we don't know why. But,
+Ralph: But it just, it kind of caught us by surprise.
+Ralph: and then, let's see, that's the only thing… oh, I guess the other thing is,
+Ralph: There had been an inadvertent, change a while back.
+Ralph: Brian Barrett over in OP had changed the, configure.m4s that we share with them in a submodule.
+Ralph: And… What he did, unfortunately, was to, change it so that,
+Ralph: If a package is present, On the system, we automatically build the components.
+Ralph: that, connect to it. So, in particular, Munge.
+Ralph: munch support. We would automatically… we were automatically building when we weren't supposed to.
+Ralph: We had, had a long talk with the communities out there, and…
+Ralph: They did not want MUNG building, Munch support building automatically. They wanted only when they asked for it, even if it was on the system.
+Ralph: And, because Munch… I know that…
+Ralph: Slurm… these Slurm guys love it, but it is controversial out there.
+Ralph: So…
+Ralph: When Brian made this change, he inadvertently removed the requirement that you actually have to ask for it.
+Ralph: So…
+Ralph: I was contacted this morning about that, saying, hey, what the heck? We're finding that this thing's active on our system, and you promised us that you weren't going to do that unless we asked.
+Ralph: So, so I just committed a change to put it back.
+Ralph: So you have to say with MUNG, otherwise MUNG support, even if it's present, will not build.
+Ralph: And so, just as a heads up, Philippe, for you guys, since I know you like to use it, you'll need to explicitly tell Pimix to build it.
+Felip Moll: Okay.
+Ralph: And then, Sonya, I guess, looking at all the other stuff that's in there,
+Ralph: all the group and connect stuff now is sharing information like it's supposed to.
+Ralph: One change that's in there for scaling purposes, the…
+Ralph: Fence operation, if you were collecting data.
+Ralph: It was… It was pushing up to the host.
+Ralph: A complete copy of all the data.
+Ralph: Since the beginning of time.
+Ralph: So, everything that you put was going up.
+Ralph: Even, even though, say, let's… say you did two fences that collected information.
+Ralph: That second fence had all the puts from… since the first fence, plus all the puts that were already provided in that first fence.
+Ralph: So it was the cumulative.
+Ralph: data.
+Ralph: We changed that.
+Ralph: in this version of Pimix, that it's only the delta.
+Ralph: So… If you do a bunch of puts and then call fence.
+Ralph: you'll get the data from those puts. If you don't do any puts, you call fence again, saying collect data, you won't get anything, because there haven't been any… there haven't been any puts since the last time we shared the data.
+Sonja Happ (ParTec): So… That sounds reasonable, yeah.
+Ralph: Yeah, it made a big difference in scalability.
+Sonja Happ (ParTec): This lives currently in the master.
+Ralph: Correct.
+Sonja Happ (ParTec): Okay.
+Ralph: But it is a change.
+Ralph: So… I want to make sure people were aware of that.
+Ralph: And the… the SMEM area.
+Ralph: What we did that's different now is, we… we…
+Ralph: we tweaked the location of the Schmem area because H.W. Loke
+Ralph: And for the OP guys, the shared memory segments were all using the same formula to find a hole in the VM space.
+Ralph: And so, so we were… we were starting to step on each other.
+Ralph: So, we've changed our formula to pick a different area in the holes.
+Ralph: To break that.
+Ralph: And, and so,
+Ralph: So, we now pick a spot, and we have the job data there, we have the…
+Ralph: Fence exchange data in there.
+Ralph: And…
+Ralph: When something new comes along, like we changed some of the job data because we did a grow operation, so the number of nodes changed, and the nose names and stuff.
+Ralph: we add a new segment, a new MMAP segment, that has just Changes in it.
+Ralph: And then when we search for a key, we start with the newest segment and work our way back till we find
+Ralph: the, the, the key.
+Ralph: So… so we can change information in the shared memory system.
+Ralph: And update it.
+Ralph: And add to it, and stuff like that.
+Ralph: On the fly.
+Ralph: Which, which worked out really nicely, the, for the… for the elasticity, problem.
+Ralph: But it has this impact that, like I say, now, when you…
+Ralph: When you're going to ask for information, if Shem is available.
+Ralph: You'll always find it in the Schmem subsystem, as opposed to having to go look in the hash.
+Ralph: So it's faster.
+Sonja Happ (ParTec): I see.
+Ralph: It's also smaller, because a lot of this stuff, like the Modex information, because it was in
+Ralph: hash got replicated into every single process, and now it's sitting in the SHMEM area, and so the footprint's a lot smaller.
+Sonja Happ (ParTec): It sounds like there was a lot of work happening regarding scalability topics in the last couple of weeks and months.
+Ralph: Yeah, like I said, I got… I got…
+Ralph: pulled into this, you know, well, you're… you're not scaling very well, and like I said, that was more of a… that particular complaint, or…
+Ralph: issue.
+Ralph: Really, it was more about perte.
+Ralph: But, but in doing that, it was clear that
+Ralph: We've gotten a little sloppy, on the… on the performance of retrieval.
+Ralph: And, and so…
+Ralph: We wanted to go back… take some time and go back in and improve that so that the retrieval time
+Ralph: would also be, more performant. So, like I said earlier, we knocked it down by about a factor of 5.
+Ralph: Wow.
+Sonja Happ (ParTec): Okay.
+Ralph: Yeah, so it's… it's very fast now, and
+Ralph: And like I said, it occurs on your progress thread, so we do not need to thread shift it into the Pimix progress thread, which saves you a few microseconds right there.
+Sonja Happ (ParTec): Hmm.
+Ralph: So, so, yeah, so it's, it's, it's, it's very fast now.
+Ralph: Fast fast as it's ever been, really.
+Ralph: But,
+Sonja Happ (ParTec): Well, all those changes related to scalability will make it into… if they make it into a release, it's a PIMIC7, right?
+Ralph: Yes.
+Ralph: Okay. Yes. They will be in the release, because PimX 7 has it.
+Ralph: But,
+Sonja Happ (ParTec): I'm currently thinking… About what to recommend, as the next
+Sonja Happ (ParTec): Who makes a release on production systems, and scalability is always a topic that makes people think, okay, maybe we go for this instead of that release, if they have scalability enhancements in the 7 version.
+Sonja Happ (ParTec): I'm thinking now what would be the good recommendation, because the systems I'm thinking on, they're still sitting on PIMX5.
+Sonja Happ (ParTec): So not even 6.
+Sonja Happ (ParTec): So I'm not sure if it's a really good idea to go from 5 directly then to this new 7 release, but if…
+Sonja Happ (ParTec): Scalability… would pay off.
+Ralph: Well, here's what I would… here's maybe my recommendation, and reasoning.
+Ralph: I would make the jump to 7.
+Ralph: For one reason, and it's not scalability being the reason, though that's a benefit you get, is…
+Ralph: Like I said, we spent a lot of time with unit tests and harness tests.
+Ralph: To hammer out, bugs.
+Ralph: And… And none of that went back into the 6 series.
+Ralph: So… So, you know, if you grab 6,
+Ralph: We know that there are a number of bugs in there.
+Ralph: That have not been addressed, and that we're not going to address.
+Ralph: So… so my concern would be, or my reasoning would be, I'd rather be on 7 because it's more heavily…
+Ralph: tested.
+Ralph: With all these unit tests and harness tests.
+Ralph: It's more heavily tested than 6 was ever done, and…
+Ralph: And if I hit a problem, then…
+Ralph: 7 is the only place that fix is gonna show up.
+Ralph: So, if I hit a problem, I'm going to be forced to make the change anyway.
+Sonja Happ (ParTec): Okay, so 7, all that you're currently putting under the roof, 7 lives, or in the master at the moment, right? The master branch? At the moment.
+Ralph: At the moment, yeah. That'll probably change next week.
+Ralph: When it, when I, when I re-branch master.
+Sonja Happ (ParTec): Yeah, that's actually really good to know that there is a 7 at the horizon.
+Sonja Happ (ParTec): Because we have to start thinking about software stages for coming years, for the coming year.
+Sonja Happ (ParTec): And if we put a PIMX7 in there, that would probably not… sounds like it would be a good idea from many perspectives.
+Ralph: I think so, but, you know, I know that, especially…
+Ralph: If people call up the commit log, they're gonna see, my God, there's a thousand commits in here. Like I said, most of them are… we changed a T to an H, you know, that kind of thing.
+Ralph: But it's still… it looks bad. It looks big.
+Sonja Happ (ParTec): Yeah, but you have to do, anyway, testing beforehand.
+Sonja Happ (ParTec): So, we will figure it out.
+Ralph: Yeah, I would encourage, you know, both of you or anybody out there that
+Ralph: If you run make check, in the, in the test area.
+Ralph: on… It will run a lot of tests.
+Ralph: And, and banged through. I think we… we… I asked it to do a code coverage calculation, and it came back in the… somewhere in the mid-60% range.
+Ralph: And so I spent a little time in just one code area to say, okay, why is it 60%, you know, 65% versus 95%? Well, the answer was that the code coverage
+Ralph: Of all those tests didn't necessarily hit every error… path, line, you know?
+Ralph: And so, it hit a lot of them, but not all of them. It hit all of the…
+Ralph: non-air lines were being hit, but not necessarily all the airlines. And so, you know, one of the things we had to look at was, well.
+Ralph: We could spend another month on this and hit all the airlines, but…
+Ralph: you know, it comes to a point of saying, I've got other things to do.
+Ralph: So… Hopefully.
+Sonja Happ (ParTec): I guess.
+Ralph: Yeah, so, so code coverage, I think, is pretty good in 7.
+Ralph: But, you know, never… it's never perfect. So, I would advise, you know, run, make, check.
+Ralph: There's a Docker Swarm harness in there.
+Ralph: In the contribib area.
+Ralph: But if you look there, there are a set of, I don't know how many scripts, run…
+Ralph: Run group.
+Ralph: SH, for example.
+Ralph: That just… that runs a… a… a full sweep of… of…
+Ralph: Group behaviors, okay, tests of, you know, construct, destruct, invite, join, depart, all that stuff. Everything gets exercised.
+Ralph: You can run that on your cluster. You don't have to run it in the swarm.
+Ralph: So, you know, I would advise, you know, Run those things.
+Ralph: And, and see what happens.
+Ralph: But that's what I would suggest to people, what I've been pushing towards, is use, you know, PIMX7,
+Ralph: Perte 5, if you're inclined to work with Perte.
+Ralph: They both have their own swarms.
+Ralph: They both have their own swarm test suites.
+Ralph: That you can run, and they both have their unit tests.
+Ralph: which are… Hopefully rather extensive.
+Ralph: In case you're interested, on Perte, we did extend a number of features that people have been asking for, so now we can map by devices, like GPU devices, and bind you to the GPU devices, and do the same with NICs.
+Ralph: That kind of stuff. That's all been added in there.
+Ralph: So there are new features in Perte.
+Ralph: Not really that many in Pimix. Pimix was mostly correctness and performance, at the local level.
+Ralph: There are a couple new APIs in Pimix.
+Ralph: Probably the… well, they both relate to session level.
+Ralph: information.
+Ralph: When we were working the Schmeam areas.
+Ralph: We found that, you know, we had… a PMIX server register namespace.
+Ralph: and PMIX server register a client.
+Ralph: But we didn't have anything for PMIX server register a session.
+Ralph: For the session level information.
+Ralph: And, instead, it was just being stuck in the… in the register N space, as a… as a session array, or just the individual, values.
+Ralph: And the… That became a bit of an issue for the elastic operations.
+Ralph: Where the session information could change, but the job information might not.
+Ralph: And… and so we needed a way to…
+Ralph: you know, to manage session-level information independent of anything else. So, we added
+Ralph: A server register session and server deregister session.
+Ralph: APIs.
+Ralph: So that we could, so we could do that.
+Ralph: For what you're doing, if you're not doing elasticity, it won't matter.
+Ralph: You can still just keep putting it in the job array, and it's fine.
+Ralph: We, we identify it and pull it out and put it in its own SMEM segment, but…
+Ralph: That's all be transparent to you.
+Ralph: But I just mentioned it because those two new APIs are there, if you… you might see them.
+Ralph: And then the, the regex APIs, got the current ones of generate a… A node…
+Ralph: regex, I get… I forget what it was called, generate node regex and generate PPN.
+Ralph: Those have been deprecated.
+Ralph: They still work, but they're deprecated. Because the problem is that when we originally wrote those, we were generating strings.
+Ralph: Regular expression strings, and that…
+Ralph: problems, you know, like in a node, there is no rule about how you formulate a node name. It can have anything in it. And we were tripping constantly over, you know, somebody deciding to put
+Ralph: An asterisk in the node name kind of thing, and trying to come up with a way to
+Ralph: Come… create a regular expression for that.
+Ralph: When there are all these unexpected characters.
+Ralph: So,
+Ralph: So we deprecated those, and now there's a, there was no reason anymore to keep the node and PPN separate, so now there's a…
+Ralph: PIMEX generate regex2, and a PIMX parse regex2.
+Ralph: And, and those… those two…
+Ralph: The, the parse, the, sorry, generate one is a replacement for the, two deprecated APIs.
+Ralph: And the other one is a new one, because we never gave you a way of parsing the irregular expression. It was always just being done as part of, you know, register n space. You gave us what came back from generate node.
+Ralph: And and we did it all internally, but the server may need or want to be able to do it itself, so…
+Ralph: So those two are in there now, and they each have a new… data struct.
+Ralph: Pmix Regx2T.
+Ralph: that, that, that, you know, has a, basically a, a…
+Ralph: Several fields in it that tell us what… what,
+Ralph: regular expression generator… generator created it, the size, and the… and the blob, basically, that contains the regular expression. So we… we cleaned up
+Ralph: Some of the mess that was sitting there, we tried to force a blob into a string.
+Ralph: On the old ones.
+Ralph: So, again, you don't have to use them, but I'd encourage you to, because we have had… started having problems where people would use the old one, and it would try and treat it like a string.
+Ralph: And then there'd be a null byte in the middle of that blob.
+Ralph: That would effectively truncate The, the regular expression. And, of course, then everything went south.
+Ralph: So those are the… those are the big changes. SHMEM, performance.
+Ralph: the session APIs, the regex APIs.
+Ralph: And then a ton of correctness.
+Felip Moll: I see more than 800 commis in one month.
+Ralph: Yeah, yeah.
+Felip Moll: And more than 1,000 into one.
+Ralph: Yeah, well, you know, every… Every bug we found
+Ralph: we generated a test for, okay? And, because we wanted red, you know, red-black testing, so it… we had to have a test that would, A, break it, so we could demonstrate that, yeah, okay, we see the bug that used to be there.
+Ralph: And then B, Verify that the fix works.
+Ralph: Well, the fix itself might be…
+Ralph: one or more commits, because, like I say, you know, he says, oh, I put in a PMIX release here, that's a commit.
+Ralph: But then the test would be another commit.
+Ralph: And then the documentation of the test is another commit.
+Ralph: And so, so yeah, it really added up.
+Ralph: In terms of numbers of commits.
+Felip Moll: Now I am doing the makeshake while you were talking.
+Felip Moll: It seems to pass everything. I had some issues, but now I fixed it, I missed the install.
+Felip Moll: But everything is passed, everything is green on my books.
+Ralph: Good.
+Ralph: Good.
+Ralph: So, yeah, I think…
+Ralph: I think that kind of gives you a summary of everything that's going on. I don't know how I'm going to write the news notes for this, because I can't do it by, you know, by PR and commit like I did before.
+Sonja Happ (ParTec): Ask Claude.
+Ralph: Yeah.
+Felip Moll: Awesome.
+Felip Moll: But tell him not to be verbose, please.
+Ralph: Yeah, I actually had to stop it because it was automatically generating a news entry every… for every commit it made.
+Ralph: And I mean, when I finally caught on that it was doing this, I said, wait a minute, I mean, it would have to be 30 pages long. That's incredible. I was like, wait… and they were all detailed of exactly what would change. I said, no, you can't do this, man.
+Felip Moll: Let's so… I'm looking… I'm looking now at the commits.
+Felip Moll: My question is to tell him to not do so, so big text on the commit message.
+Ralph: Do what?
+Felip Moll: Those are long tests. When you read the commit message, it's too long.
+Ralph: Yes.
+Felip Moll: I mean, maybe asking just a 5-line commit message, it's enough.
+Ralph: Good point.
+Felip Moll: He's explaining what the committee does, but if you read the codes, you should understand, no?
+Ralph: Yeah, that's a good point. I,
+Ralph: I've had… one time he responded to an issue that had been filed without asking me. He just said, well, I'm gonna… we analyzed it, we found the problem, generated a fix, and he said, oh, I'm gonna… I'm gonna…
+Ralph: Paste a comment on this issue, explaining it.
+Ralph: It was 5 pages long.
+Felip Moll: That's the problem. I'm seeing now one comment message, which is one page long, it's too much.
+Ralph: Yeah, yeah, so I finally… I sort of smacked him over the head and said, don't do that. A, ask me before you post a comment on an issue, but B, it's gotta be short, you know, you can't put up a wall of text.
+Felip Moll: So you allowed it to… to reply.
+Felip Moll: Mmm…
+Ralph: Yeah, yeah, I do not allow it to apply, reply on an issue, without my permission and review, just…
+Ralph: In that case, I caught him because,
+Ralph: Not only was it way too long, but he was making promises about
+Ralph: you know, back-porting this to this branch, and that thing, and everything else. I said, yeah, you can't make those promises. That's not your call.
+Ralph: So he went and sulked for a while.
+Ralph: But… but yes, I'll, I will, I will… So instruct him to,
+Ralph: He doesn't need to be quite that verbose.
+Felip Moll: Okay, the makes check… everything passes for me. 21.
+Ralph: Yeah, it should be a lot more than that.
+Felip Moll: Here it says that 21.
+Ralph: Okay, I'll take a look. It… it should…
+Felip Moll: Wait, no, because it's splitting in many… yeah, no, no. It's splitting the… the results.
+Ralph: Oh, yes, it does. It does split.
+Felip Moll: Yeah, I have a pass, 30 okay, past 10 OK, past 7…
+Felip Moll: Yeah, I have many of them, but everything seems pretty…
+Ralph: Good. Good. Yeah, it does… it breaks them all up.
+Felip Moll: Yes, yes, exactly.
+Ralph: So… Anyway, so that's… that's all I've got.
+Ralph: Is there anything you guys need from me?
+Felip Moll: No, just link me to that issue with the external launcher.
+Ralph: I will do that.
+Felip Moll: Because I checked now, and it's not dying for me. So…
+Ralph: It could be that Howard has misdiagnosed it. I'm just going off of what he's been saying, and and I… but he's got his…
+Ralph: on this thing, he's got a link to his, to a .MD file that is the… contains the analysis, the diagnosis analysis, and…
+Ralph: From his agent. We all see, you know, hey, here's the link for my agent, go talk to my agent, you know?
+Felip Moll: on.
+Ralph: Yeah, I turned my agent onto his agent, and said, take a look at that.
+Ralph: But I said, I don't know if the thing's dying, we don't have a way to test that.
+Ralph: But, yeah, I will do that. And like I say, take it with a grain of salt. I said some nasty things about, you know, slurm changing on me, and I'll happily eat those words if it turns out not to be true.
+Felip Moll: Okay.
+Felip Moll: No problem, I will understand.
+Ralph: Okay. Anything else?
+Felip Moll: So, when is the plan for… having the 7… release.
+Felip Moll: More or less, time waste.
+Ralph: Well, what I'll do is,
+Ralph: probably right after the weekend, so sometime early next week, I will fork it off.
+Ralph: Into a new 7 branch, and do a release candidate.
+Felip Moll: So, we are talking about weeks, not months.
+Ralph: Well, I'm hoping, I mean, if it all comes back, you know, people test it and say, hey, it looks okay, it could be, you know, a week or two, depending on how quickly people actually get a chance to test it. This is…
+Felip Moll: I will need to adapt this norm to support version 7.
+Ralph: Yes.
+Felip Moll: So, yeah, just… I'm just asking for this result.
+Ralph: Yeah, I, you know… I, I…
+Ralph: I hesitate to release… this, this is… such a big…
+Ralph: Release, because of all the change.
+Ralph: I really hesitate to release this without Without getting feedback on it.
+Ralph: We kinda…
+Ralph: For the 6s, I didn't really get much from people. They were all busy with other things, and still using 5, etc. And so I, you know, I kind of let it go and did a partial, you know, did a minor fix.
+Ralph: Release.
+Ralph: And then I just torpedoed the… the follow-ons, because we kind of moved on to 7.
+Ralph: But for 7, I really would like to at least get some feedback from people.
+Ralph: Even if it's just, hey, we ran all these unit tests, and these swarm tests, and they passed.
+Ralph: I mean, that's a big thing right there, even, but… So it could be…
+Ralph: It really depends on testing. It could be, you know, a couple of weeks, it could be… it could be a month if I can't get any test results.
+Sonja Happ (ParTec): I will try my best. The system that I have in mind for testing, and that I was hoping to use for testing is now back. They had a severe cooling problem over the summer, so they had 8 weeks of downtime.
+Ralph: No.
+Sonja Happ (ParTec): Now it's back, and I hope that…
+Sonja Happ (ParTec): And now that finally I can get to testing there on new… release candidates of PIMEX.
+Ralph: Outstanding. Well, the release candidate will be out probably, you know.
+Ralph: Well, Monday… well, Monday's a holiday, but what do I care?
+Sonja Happ (ParTec): For you, it's a holiday, yeah.
+Ralph: Yeah, you know, it's…
+Ralph: Yeah, well, you know, when you're not working, every day's a holiday, so it's, you know, it's kind of
+Ralph: But, but I would guess, you know, by midweek, the release candidate will be out.
+Sonja Happ (ParTec): We'll see.
+Ralph: Alright, anything else?
+Sonja Happ (ParTec): I will have a meeting with the guys from Barcelona end of the month.
+Sonja Happ (ParTec): Together with other people from ParTech, and we will discuss how this elasticity topic that you've been working on with Pedro and others, can be integrated into a large European project that we're doing at the moment, with some funding in the back of it.
+Sonja Happ (ParTec): So, yeah, maybe out of this discussion, there might appear some question in your direction that we can resolve the week after when we have the next monthly.
+Sonja Happ (ParTec): call this round. Okay.
+Sonja Happ (ParTec): Just to give you a heads up, and you have something to look forward to.
+Ralph: Oh, boy.
+Sonja Happ (ParTec): Questions.
+Ralph: Yeah, well, right now, in the elasticity area, Slurm is, is supported, and as is a, any scheduler that's using, the PIMX interfaces.
+Ralph: So, I still have to get Dynoskit, going, because I sort of set it aside to, you know, get a solid foundation in Pimix and Perte first.
+Ralph: But I'll be turning my attention back to Dynaskid once the 7, release candidate goes out.
+Ralph: But the integration is there, so you have those two avenues that are available. Obviously, you don't care about the Slurm one, necessarily.
+Ralph: Sonia, but the… The Pimix one's there as well.
+Sonja Happ (ParTec): Okay.
+Sonja Happ (ParTec): Yeah, we will have a look and see what comes out of the discussion, because we have to see what overlapping fields we have, where we may benefit from the efforts that are already done, where maybe additional things are already needed.
+Sonja Happ (ParTec): We will see. That's why we have planned for the meeting in the end of the month, after everybody is back from their vacations in the various countries.
+Sonja Happ (ParTec): And then we would see where we take it, this topic. But it's definitely still something on the radar, and we're actively following what you're doing there.
+Ralph: Well, I'll be happy and excited to see it.
+Sonja Happ (ParTec): Me too, me too! So, I'm pretty curious what we'll take out of this discussion.
+Ralph: Cool.
+Ralph: Alright. Alright. I'll let you guys go then.
+Sonja Happ (ParTec): Thanks for your time, Ralph. Thanks for the updates.
+Ralph: Yeah, thank you guys. Appreciate you.
+Sonja Happ (ParTec): Hang in there with your knee.
+Ralph: Yeah…
+Sonja Happ (ParTec): Good luck.
+Ralph: Thanks. Talk to you later.
+Felip Moll: Back to you.
+Sonja Happ (ParTec): See you soon, bye-bye, take care.

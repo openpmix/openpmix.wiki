@@ -1,0 +1,505 @@
+Source transcript 1: ../2026-11-05-meeting-November/GMT20261105-155922_Recording.transcript.vtt
+
+Felip Moll: Hello?
+Ralph: Hey, Felipe, how are you?
+Felip Moll: Stressed with a lot of work.
+Ralph: Oh, Lord.
+Ralph: So I guess, NVIDIA's turning out to be busy, huh?
+Felip Moll: Yeah, a little bit more than SketMD.
+Ralph: Well…
+Felip Moll: That's good. Moreover, we had the release, the new release of Slurm yesterday, so…
+Ralph: Oh.
+Felip Moll: For the moment, it has been really busy.
+Ralph: Yeah, wow.
+Ralph: Wow.
+Ralph: I, I sent you a doc just a few minutes ago.
+Felip Moll: I saw that.
+Ralph: Okay.
+Ralph: Yeah, I haven't had a chance to read through it myself. I glanced at some of the highlights it showed me, and
+Ralph: We probably need to make a couple of changes over here.
+Ralph: But but look them over and, you know, see what you find, and…
+Ralph: And then we'll… I think the best thing to do at that stage is either
+Ralph: You and I jump on a call, and whoever else over there jumps on a call and talks about it, or…
+Ralph: We could try and do it by email.
+Felip Moll: Yeah.
+Ralph: result.
+Felip Moll: I've seen the first three items are expected, so…
+Felip Moll: This is something I need to change, for sure.
+Felip Moll: The rest of them I need to study.
+Ralph: Yeah!
+Ralph: Well, we're gonna talk, not about slurs specific, but some of the general things here.
+Ralph: Yeah.
+Felip Moll: Okay.
+Ralph: I'm hoping Sonja and Norbert show up, since they're…
+Ralph: They have their little, resource manager as well.
+Ralph: I have not… not talked to Jim Garlick yet.
+Ralph: About all this, I don't know…
+Ralph: If you guys have made any progress with him.
+Felip Moll: No no, no, we had the the ticket opened, but nothing there are. There have not been any more progress.
+Ralph: Okay.
+Felip Moll: were.
+Ralph: says.
+Felip Moll: saying about the security thing, but I saw you already… I reintroduced the socket.
+Felip Moll: the.
+Ralph: Yeah.
+Felip Moll: So this should be a solution, I guess.
+Ralph: I think so. I tried to get Jim to… Calm down. Yeah.
+Felip Moll: the.
+Ralph: And so, you know, look, we're addressing it, but
+Ralph: I don't know how well you know Jim, I've known him for…
+Felip Moll: No, I don't know him. I don't know him.
+Ralph: He, he, he's excitable, and so, you know, it's kind of like, you know.
+Ralph: One of the things that I think set him off, down your… down over to your path was that he was going on and on at me about it. I said, look, you know.
+Ralph: Has anybody died? Not that I know of. So, calm down, we'll work on it, we'll fix it, and
+Ralph: He thought that maybe I should take it more seriously, so…
+Felip Moll: Yeah.
+Ralph: But anyhow, sounds good.
+Ralph: Hi, Howard.
+Ralph: Thank you for coming.
+Ralph: Yeah.
+Howard Pritchard: Oh, hello.
+Ralph: Hello.
+Ralph: Oh.
+Ralph: There, there are a few things that… that impact OMPE directly.
+Ralph: I think, like I said over there, I…
+Ralph: I think I took care of those.
+Ralph: And George and I have been going back and forth a little bit on one of them.
+Ralph: So, so I think that…
+Ralph: that for OpenMPI, at least, this should be fairly transparent. For your users, it might not be. And that's one of the things I was going to try and raise.
+Ralph: But, that's worth some testing.
+Ralph: Yeah, but we'll talk about that.
+Ralph: Hi, Sonja.
+Sonja Happ (ParTec): Hello there!
+Felip Moll: Ralph, just to think, I will need to leave in 10-15 minutes.
+Ralph: Okay.
+Felip Moll: Just one for you to know.
+Ralph: Well, thank you. That's good to know. So, well, let's go ahead then and jump in. Obviously.
+Ralph: we're not going to resolve, you know, a lot of things today. The main thing I really wanted to do today was
+Ralph: make sure that people were aware of the magnitude of the changes. I tried to
+Ralph: Oh, you're gonna find that I've…
+Ralph: I have beaten Claude up rather strongly, and to avoid the use of any kind of security-related terminology in what… what was written, so…
+Ralph: You know.
+Ralph: I had to spank him numerous times about the word attack, and putting in the comments or whatever, you know, well, this is the attack that we're working against, kind of thing.
+Ralph: So, you'll find that there's a lot of, spongy wording in here.
+Ralph: Basically, what I… what we've done is
+Ralph: Is, focus the wording on… Commits and everything else.
+Ralph: To just simply describe what changed, but not why it changed.
+Ralph: So, you may look at things and go, well, I don't understand why, and that's…
+Ralph: That's expected, because we didn't tell you.
+Ralph: So, you know, this was mainly…
+Ralph: For Pemex now, it's been about a two and a half month
+Ralph: full-time effort. I mean, I've worked days as well as nights and weekends on it, trying to get this done as quickly as possible.
+Ralph: And most of it has been focused on
+Ralph: what I would call the, you know, the security aspect of things.
+Ralph: Split into two camps. Authentication of the initial connection.
+Ralph: and then authorization of the following operations.
+Ralph: And so… In the authentication area.
+Ralph: we have the biggest changes, and I've got them all… I don't know if you saw my note, but we put in the docs section
+Ralph: A complete explanation of, you know, of what changed relative to these things, and we broke it up in terms of what.
+Howard Pritchard: Oops.
+Felip Moll: It's not me, no?
+Howard Pritchard: I think we may have lost Ralph.
+Ralph: But a user sees what the host environment needs. Oh!
+Ralph: Oh, rats. Okay, hang on. You're not going to hear me with that.
+Felip Moll: We are listening again.
+Felip Moll: Not now.
+Ralph: Can you hear me now?
+Felip Moll: Yes.
+Felip Moll: Yes, we can hear you.
+Ralph: All right, great. Sorry about that. My headset apparently has decided to ignore me again.
+Ralph: Oh.
+Ralph: So let me, real quick, just… where I was.
+Ralph: Oh.
+Ralph: So, the main thing was we've split it into authentication and authorization.
+Ralph: So you… the authentication, the biggest things that changed in that category is
+Ralph: that local connections now are all done over USOC, Unix sockets, and not TCP anymore.
+Ralph: So that we can have the kernel tell us who the actual user and group IDs are.
+Ralph: And we no longer accept connections from other nodes, so…
+Ralph: If you're on node A and you want to connect to a server on node B,
+Ralph: The only way you can do that is to pass your message to the host on node A, and have it send it over to node B.
+Ralph: Pimx no longer does that cross-node connection for you.
+Ralph: I talked to the debugger guys, they didn't have any issue with that, but there may be other tools that do, and so this is probably the one thing that I really need feedback on from people.
+Ralph: As to how much of a problem that really is going to pose. There are other ways we could do things.
+Ralph: But they are… Lee…
+Ralph: burdensome on the… on the system administrator, you know, like, you could put in SSL, and then we could go across the nodes on SSL, that kind of thing, but…
+Ralph: To avoid that, At the moment,
+Ralph: V7 does not support internode communication.
+Ralph: Other changes in that regard for authentication.
+Ralph: We're all pretty much transparent, really. That is the big thing, is the switch back to Unix sockets like we had back in version one.
+Ralph: And, and the, therefore, the termination of
+Ralph: cross node, because the older libraries, since V. 3 are all Tcp based.
+Ralph: They would, you know, cross-version would immediately fail if we did… if we made that a… a… a,
+Ralph: A fixed… issue or constraint.
+Ralph: So you can enable legacy peers, it's called, and if you do that.
+Ralph: Then, then the server will accept
+Ralph: non-V7 peers coming in through TCP. A V7 peer can't, because it doesn't have TCP, but…
+Ralph: But we will accept the lower.
+Ralph: the, you know, V6 and V5, V4, V3 connections.
+Ralph: But there, you know, we do warn you that if you do that.
+Ralph: you're doing it at a lower security level, because we can't… we don't have any way of pulling the user ID.
+Ralph: Off of that connection, so…
+Felip Moll: So, you are saying that version 7
+Felip Moll: Will not be able to talk.
+Felip Moll: With previous versions, unless we enable this option.
+Ralph: Correct.
+Felip Moll: So it's not compatible. So if, for example, Slurm supports version 7.
+Felip Moll: and has… compile it against version 7, and somebody runs Openmpi with version 5, then it will not work.
+Ralph: That is correct, unless you enable legacy peers.
+Felip Moll: Okay, understand.
+Ralph: And again, this is a draft.
+Ralph: So, we could try and work through. I, I currently… the Enable Legacy Peers is defaults to Disable.
+Ralph: But you can enable it when you configure, and then it will pick up the older versions.
+Ralph: My expectation is that people are going to say, well, we have to do that, because we've got a lot of older versions out there.
+Ralph: I… the problem I have is just that if I… if I say that's the default.
+Ralph: Then we get, I get this, this security argument again, that's the start of the whole thing of, well, now your software isn't secure, and it's like, well, yeah.
+Ralph: because you're… you're forcing me to disable the thing that allows me to make it secure, you know? So,
+Ralph: I don't know a good answer, but…
+Ralph: But that's the situation, and I'm happy to sit down and talk with people who
+Ralph: Know more about security than I do, which is very easy, because I know virtually nothing.
+Ralph: And see if there are alternate…
+Ralph: approaches, I'm all ears. One of them, by the way, Philippe, that maybe is acceptable to you guys, is
+Ralph: If you use MUNGE, Then that constraint goes away.
+Ralph: So… because MUNS provides that authentication gateway that I need.
+Ralph: Umm.
+Ralph: But without something like MUNGE or SSL,
+Ralph: The kernel itself on TCP communications will not tell me who the user ID is.
+Felip Moll: Yeah, that's correct, but
+Felip Moll: we need to do an integration here, right? Because we use Munch at our layer, but PMIX is in another layer.
+Ralph: Yeah.
+Felip Moll: So… I always struggle a little bit to see how to connect.
+Felip Moll: Our Munch with with Pmakes.
+Felip Moll: The ones who knows about that is in our site. We have a couple of people that knows more than me, but we can work on that.
+Ralph: Okay.
+Ralph: On the authorization side of things.
+Ralph: The main concern that was raised was
+Ralph: that once… if I… once I connect to the DVM,
+Ralph: you know, I'm allowed, basically, to do anything under the… old versions, and…
+Ralph: So, for example, I could ask for job data from somebody else's job and get it. Now, I look at that and go, well, I don't know what's so sensitive about, well, how many procs is he running on node 5?
+Ralph: But, I understand the principle of it.
+Ralph: So, so there, what we've done is… that we switched
+Ralph: We added in a layer of protection, of authorization, that says, You know, if…
+Ralph: That you're restricted in your access, for example, to information To only those jobs.
+Ralph: That… that you, whose user ID… who belonged to your user ID, in other words.
+Ralph: We restricted on user ID,
+Ralph: But we also, recognize that you might want to break it up by group, and so we also restrict it on group ID.
+Ralph: So…
+Ralph: It's a little broader than that, because we allow it to be any group of which you are a member of.
+Ralph: So, but
+Ralph: And I'm sorry, I'm probably explaining this very poorly, but basically, authorization now extends into the, what information you're allowed to access.
+Ralph: You can't access information outside your own user ID, or at least group ID.
+Ralph: If somebody opens it up, somebody can specify the access controls.
+Ralph: So when they run their job, they can say, you know, "I'm willing to share my information, et cetera, with Sally over there." And then the, you know, the Schmem and…
+Ralph: And hash functions will do that. They will look and see if the Sally has access to the information before they return it.
+Ralph: There's also some impact on that in, in operations.
+Ralph: So we… We now, on every up call.
+Ralph: to the server, we include the user ID and group ID of the… of the, of the application
+Ralph: Process that's making that request.
+Ralph: So…
+Ralph: So that, that… so then it's up to the host from there. So, if somebody says, abort, this job.
+Ralph: We will not check to see if they have the authority to actually abort that job.
+Ralph: But we will pass up to the host
+Ralph: who is asking for it, both the user ID and group ID,
+Ralph: And it's up to the host to determine if that
+Ralph: Combination has the authority to actually abort the job that they specified.
+Ralph: Oh.
+Felip Moll: Yeah, that's great, because we… we found this issue. We were able to cancel other people's jobs.
+Ralph: Yeah, And,
+Felip Moll: Supposedly, this will fix that.
+Ralph: Yeah, I think…
+Ralph: I think the biggest issue we're gonna we're gonna run into here is is is one of
+Ralph: of how to… How to explain the change? I mean, you know, once we… So, so…
+Ralph: You know, Jim Garlick was very concerned about, you know, that, well, you're doing this
+Ralph: Making all these changes out in the open, and…
+Ralph: And so, you know, it's gonna mean that people are really gonna need to move on this, and adopt this, and…
+Ralph: That's a big switch from PIMIX 4.2 to PIMIX 7.0. I mean, there are big changes, and that's a big jump in level.
+Ralph: I will say this, I did try and do it all in private.
+Ralph: Oh.
+Ralph: But the problem I ran into was that, GitHub
+Ralph: charges at like a essentially a 10 x rate for the use of Github actions and Ci on private repositories. And so
+Ralph: My first PR I attempted in the private repository couldn't even get through the CI on that first PR.
+Ralph: without consuming everything, and then being told, well, it's going to be about 6 weeks before you're going to be allowed to run the rest of this CI.
+Ralph: So… Or you have to buy a rather pricey subscription.
+Ralph: To, to get the right to run more.
+Ralph: So being a private individual, I can't justify spending that kind of money.
+Ralph: On, on this. So…
+Ralph: So, like I said, we tried very hard to watch our wording, but an AI could see through it any time.
+Ralph: But that's why we had to do it, you know, the way we've done it.
+Ralph: But that said, I think, you know, it's…
+Ralph: The issue's gonna be… there's gonna be pressure for people to transition.
+Ralph: Because of the security aspect.
+Ralph: And then there's going to be a resistance to transition because it's a big change.
+Ralph: At the user level, the application level, nobody should have to change anything.
+Ralph: But it's at your levels.
+Ralph: Where… where there's gonna be… Some change required, and then a question of, okay, so…
+Ralph: You know, how do you roll that out?
+Ralph: And I don't have good answers.
+Ralph: One of the things I've added over the last couple of days, and I apologize, I… I'm worse than normal about my fuzziness. I, I ruptured a disc in my back last week, and so…
+Ralph: It's onto the oxycodone again. So life is a blur.
+Ralph: But… But I'm trying to get this all done, so…
+Ralph: The last couple of days, I added in the documentation
+Ralph: An explanation of exactly what needs to be done to transition to version 7.
+Ralph: If you're a tool vendor, if you are a user, which is basically nothing, If you are a…
+Ralph: Resource Manager, vendor…
+Ralph: Etc. Now, I just… this morning, I'm putting in if you are a scheduler, trying to work with PIMICS.
+Ralph: So, I'm hoping you guys can read that and, you know, get back to me with questions and corrections, and we'll try and iterate on it.
+Felip Moll: Yeah, for sure.
+Ralph: Yes, definitely.
+Ralph: But those are… yeah, go ahead.
+Felip Moll: No, I I need to go now. Right.
+Felip Moll: Will you put some summary of the things you are gonna talk next, just for me, or…
+Ralph: Sure, sure. If all else fails, because this is being recorded and transcribed, but actually it's not, because…
+Ralph: Because Thomas isn't here to do it, isn't available to do it, so the notes aren't being posted anymore.
+Felip Moll: But if it's recorded, can we have access to it?
+Ralph: I will… Ping Thomas, I actually have a meeting with him and his… and the Oak Ridge team tomorrow.
+Ralph: So, at the latest tomorrow, I will raise it with him and get this all put up again. We'll figure out a way to do it.
+Felip Moll: That would be great.
+Ralph: Thanks for coming, Philippe.
+Felip Moll: No problem. We stay in touch. Bye.
+Ralph: Umm.
+Howard Pritchard: So, Ralph, for some reason, my Zoom has stopped showing shared content, which is highly annoying, but just to make sure, I want to understand again, when is the scenario
+Howard Pritchard: When you want to use this enable legacy peers, configure option to both the client and the server need to be using that.
+Howard Pritchard: PIMX install with that, or just the server?
+Ralph: So… Yeah, that's an excellent question, Howard.
+Ralph: So the answer is, if if If you are having,
+Ralph: Application clients, they're trying to talk to older servers.
+Ralph: then you need to enable legacy peers on the V7 library that those clients are using, because otherwise you won't be able to talk to the legacy peers, server.
+Ralph: Likewise, if you are using V7 for the server.
+Ralph: And you wanted to be able to talk to.
+Ralph: applications that were built with an earlier version of Pemex.
+Ralph: Then you need to enable legacy peers on the servers library.
+Ralph: I I'll be honest. I mean, I I this was a a couple of days struggle with for me, because
+Ralph: I don't see any way, realistically.
+Ralph: for people not to enable Legacy Peers when this first comes out.
+Ralph: I, I just, I don't know.
+Ralph: I guess if you have a system where you control all the PIMXs, you can build against one version of PIMX and run with another.
+Ralph: A later one.
+Ralph: Technically, you could… Just say, well, we're replacing all the prior PIMX versions.
+Ralph: With version 7, and everybody's gonna run version 7.
+Ralph: But I don't… that's probably not a good idea.
+Ralph: And it may run into some problems, I know.
+Ralph: Now, Howard, you may remember in OpenMPI,
+Ralph: We actually have a check for that.
+Ralph: And we block you from doing exactly what I just described.
+Ralph: So.
+Ralph: You know, it may or may not work.
+Ralph: Yeah.
+Ralph: Yeah, I don't recommend it necessarily, but
+Sonja Happ (ParTec): So…
+Sonja Happ (ParTec): I'm just thinking out loud, and I really, really, really don't want to make your life any harder, but as far as I understood what you described, then this legacy option will enable both
+Sonja Happ (ParTec): Outgoing legacy connections and incoming legacy connections.
+Sonja Happ (ParTec): Is there… how difficult would it be to split that off? So there's one option to enable legacy incoming connections, and one option to enable legacy outgoing connections, because the problem I see is
+Sonja Happ (ParTec): that , , the question I see coming to to me in the end is.
+Sonja Happ (ParTec): If we put, let's say, OpenPMIX version 7 with this legacy option enabled in the system, so that resource manager, scheduler, whoever, will use this newer version, but with legacy enabled.
+Sonja Happ (ParTec): Then clever users may try to abuse this system version because it also enables legacy outgoing connections to do stuff with this that they are not supposed to do.
+Sonja Happ (ParTec): So I wonder if it's possible to enable this legacy version only for incoming connections and not for outgoing connections.
+Sonja Happ (ParTec): So you're… you will accept if someone tries to connect to you from a pre… from an older version, but you… you're not accepting if you're… if you're used as a… from a client side to connect to,
+Sonja Happ (ParTec): something older.
+Ralph: So what you're saying, I just want to make sure I'm not misspeaking here.
+Sonja Happ (ParTec): Maybe I'm also saying it in a confusing way, sorry.
+Ralph: Oh, no. All right, so let's… so we got a server, and we got the clients.
+Ralph: Yep.
+Ralph: What you're asking is, is it possible to enable the server to respond, to accept a connection from an earlier version of PIMX?
+Sonja Happ (ParTec): Yep.
+Ralph: but not for a version 7 client to speak an earlier version of PIMIC's Communication.
+Ralph: Right. So the client would not be able to connect
+Ralph: to a server that was running, you know, V4 PIMX. Right.
+Sonja Happ (ParTec): Correct.
+Sonja Happ (ParTec): If it's totally complex, making things more complicated, then maybe let's not do it in order not to make the code base more complicated, but I was just thinking…
+Sonja Happ (ParTec): But probably the sysadmins will try to understand what are the options, how can we fine tune the rollout and so on, what are the stages we can walk through, also educating our users on different software modules they have to load now with the new Pimix version and so on.
+Sonja Happ (ParTec): So I'm just trying to understand what options are on the table to go through this transit phase.
+Ralph: I don't think it would be very hard at all.
+Ralph: To give you a separate switch.
+Ralph: The, yeah, I'll look at it after the call. My gut reaction is that,
+Ralph: That should not be hard at all. So, I can… I'll just look and see, and if I can do that, I'll do it, and I'll drop you a note, but…
+Sonja Happ (ParTec): Okay, cool.
+Ralph: that's an issue.
+Sonja Happ (ParTec): Okay.
+Sonja Happ (ParTec): Thank you.
+Ralph: Sure, sure.
+Sonja Happ (ParTec): And other than that, I was hoping to bring a crowd from Partech. I had invited my colleagues, but, you know, sickness has fallen on them.
+Ralph: Ha ha ha!
+Sonja Happ (ParTec): So they are now, or as soon as they're back in the office, they will read through the link that you've sent this transition path documentation, and they, I'm sure there will be questions, so we might get back to you.
+Sonja Happ (ParTec): With some concrete, feedback and questions, once my colleagues are back from their sick leave.
+Ralph: Okay, yeah, no problem. And if you want, we can set up a separate call and just, you know.
+Ralph: dedicated to that. That's what the Oak Ridge guys wanted for tomorrow, so…
+Ralph: I don't have an issue with doing that.
+Sonja Happ (ParTec): I guess if we're having complicated questions, I guess that would be the easiest. If it's simple questions, like yes or no answers, then maybe we will just shoot you an email for now. Let's see.
+Sonja Happ (ParTec): Yeah, so we need to look into this, and I started also already pondering
+Sonja Happ (ParTec): If there are any effects on Ampage, because PMMIX integration is anything we need to be aware of.
+Sonja Happ (ParTec): It doesn't look like it to me. I think we should be fine. Should be rather transparent.
+Ralph: I think so. The, like I said, the, the, the…
+Ralph: at least the OMPE library, there was just one… one change in it that needed to be made, but that… that was pretty minor. And then there were a couple of places where
+Ralph: One could argue if it's a bug or not, but, you know, the interaction was such that we would trip.
+Ralph: When we made the transition, but…
+Ralph: But I don't… you know, the whole idea was…
+Ralph: Just focus just on authentication and authorization, and not
+Ralph: Not mess around with behavior, and and so…
+Ralph: Now, of course, all those changes in the V7 branch before I took off on this security venture, those are all still there. And, and so…
+Ralph: I'm working now on the… Oh.
+Ralph: on the news… entry for it, so that those things don't get lost. Where'd that come from?
+Sonja Happ (ParTec): By the way, there were other topics.
+Ralph: Yeah yeah so
+Ralph: So yeah, I think that's one of the things that I'm trying to figure out. We'll probably wind up in the news having
+Ralph: two sections to it, one that deals with the user level changes, you know, what may have changed in behavior, et cetera, and what bugs got fixed, and then this giant system administrator kind of level. You know, again, being in very generalized language.
+Ralph: But, you know, hey, here's what changed over on this side of the world.
+Ralph: Yep.
+Ralph: But that's, you know, those are details at this stage.
+Ralph: trying to think what else I really wanted to communicate, but I think
+Ralph: That's probably about 90% of what I was…
+Ralph: I want to emphasize, I think…
+Ralph: The authorization stuff, I think, is pretty straightforward, you know, it's…
+Ralph: It's what you would expect of if you, as I was saying earlier, if you want to abort the job, you know.
+Ralph: we do some things. The main thing, I think, that really
+Ralph: Was important for people to understand, because,
+Ralph: Jim Garlick and I got into a rather heated argument over it, frankly.
+Ralph: You know, PEMEX really, in my opinion, is not in a position to be…
+Ralph: The sole, arbiter of security.
+Ralph: in this whole thing. I mean, I… PHMIX doesn't have
+Ralph: Enough vision to be able to do that.
+Ralph: I don't know the… I don't know the policy of the organization. I don't… I don't want to know the policy.
+Ralph: you know, there's a lot of… a lot of… when you get into security, there's a lot of little details about, you know, who gets to do what and everything, and you know, PIMX is just not set up to
+Ralph: To handle all of that on its own.
+Ralph: And what I can do, and what we tried to do over the last two and a half months, is
+Ralph: Provide a triage.
+Ralph: So… So we will…
+Ralph: When a user connects, for example, we will do a first-level triage on that.
+Ralph: You know, is it…
+Ralph: And decide, is it even something worth consideration? And we'll try and protect the host from it.
+Ralph: So that, you know, somebody's connecting and is obviously, you know, garbage.
+Ralph: We will not send it to the host.
+Ralph: But at some point.
+Ralph: we have to say that's all we can do. You know I could do if the kernel supports it. I could do uid gid and pit.
+Ralph: That's all I've got. So all I can do is look at that and say, okay, that fits within the parameters that you specified.
+Ralph: So, I'm gonna pass that up.
+Ralph: And then it's up to the… Host.
+Ralph: To figure out the final answer.
+Ralph: And same is true of all the authorization things. I can look at it, I'll apply an early triage.
+Ralph: You can pick up the obvious things.
+Ralph: But at that point, I have to hand it up to the host and say, okay, here's their UID, here's their GID, here's their PID.
+Ralph: You decide if you're gonna allow this or not.
+Ralph: And, I don't…
+Ralph: So I think that that's one of the things I was trying very hard in the documentation to get across, that, you know, you…
+Ralph: Jim felt that we were supposed to do it all, and I just… I had to just refuse and say no, so…
+Ralph: I hope that's consistent with what most people were thinking.
+Ralph: If it turns out that that is just an unacceptable position, then… We'll need to talk.
+Sonja Happ (ParTec): I think…
+Sonja Happ (ParTec): in order to be on a system, be on a node, run a job there that uses Openpymx user
+Sonja Happ (ParTec): It's already gone through certain security checks, authentication of the site, and so on.
+Sonja Happ (ParTec): And if a user managed to get through that and do to do malicious things, then something's off elsewhere. Something's wrong elsewhere and not in OpenPMX.
+Ralph: Yeah, I would think so,
+Sonja Happ (ParTec): You know.
+Sonja Happ (ParTec): Yeah.
+Ralph: We also ran into this, this… Debate.
+Ralph: Where,
+Ralph: And I'd sent a note out about just asking people their thoughts on it, which is the attack library approach.
+Ralph: This is open source. Somebody downloads the open source, they
+Ralph: Modify it to do some incredible nasty thing.
+Ralph: And then they slide it underneath the application process using an LD preload kind of thing.
+Ralph: And, you know, and then the user executes their job, and suddenly they erase their entire
+Ralph: Personal directory space.
+Ralph: And, you know, I've been arguing
+Ralph: strenuously that, you know, there's absolutely nothing I can do about that, you know.
+Sonja Happ (ParTec): Yeah, I mean, that's not an OpenPMIC specific attack, right? That can happen.
+Ralph: Aventine.
+Sonja Happ (ParTec): Any… any library user, and… Yeah.
+Ralph: Yeah, I mean, so… so I've done a few things that were kind of easy and obvious in there. You know, like, if you…
+Ralph: If you send a command over,
+Ralph: Sorry, my brain just fizzed on me there for a minute, but… but basically, you know, I've done a few things where if… if you come across, you send me things that.
+Ralph: you know, don't make sense, if you will. I mean, I will check them, I will push back on them if you're doing something that you're not authorized to do. So if you say, hey, erase Howard's data set.
+Ralph: You know, it'll say no, I'm not gonna let you do that. Even though you have the connection and you are sending me such a command.
+Ralph: You don't have the authorization to do that. So there are little things I can do.
+Ralph: But,
+Ralph: But anyway, but you'll see that I did kind of throw up my hands and say, no, I can't.
+Ralph: I can't stop you.
+Howard Pritchard: So that actually might be so. Is there someplace? I realize it doesn't have to do with the 7 translation exactly. But
+Howard Pritchard: Somewhere where they just, like, How could I put it like sort of what kind of attack vectors
+Howard Pritchard: Is PIMX… Saying it will try and handle, and that sounds… essentially, these, kind of connection
+Howard Pritchard: validation
+Howard Pritchard: types of of attack vectors. But other things like that, you know, load Ld preload imposer thing.
+Howard Pritchard: Did you actually have this written somewhere, or maybe… so, for instance, if this came up at some meeting at SC,
+Howard Pritchard: or Garlic or someone was rattling on.
+Howard Pritchard: That, you know, there was actually some kind of
+Howard Pritchard: list of what we think, PEMICS Should be trying to…
+Howard Pritchard: To handle from a security perspective, and otherwise, it's something else that needs to be doing that.
+Ralph: There is a security page in the docs, at the top of the docs.
+Ralph: And, and I tried to…
+Howard Pritchard: Oh, good to go.
+Ralph: Yeah, try to discuss some of that in there without getting… I mean, this is always this trade-off, Howard, right, about, you know, well, you just told somebody how to do it.
+Ralph: But I try to be as… Circumspect, but still,
+Ralph: You know, convey some of that.
+Ralph: If I didn't get it, let me know, or you're always welcome to file a PR with some other alternative language, but…
+Ralph: That's something we should work on is to make sure that you know we are communicating what we, what we accept and what we can't accept.
+Howard Pritchard: Okay, this looks… I'd forgotten, I'd looked at this before.
+Howard Pritchard: Yeah, this looks okay. You're referring to the OpenPMIC security policy.
+Ralph: Right.
+Howard Pritchard: Okay.
+Ralph: Yeah, there's actually more than a security policy, because we kind of added a few things in there, but…
+Ralph: But take a look at it, see what you think, see if I conveyed things well. Like I say, it's kind of always this trade-off of, you said too much.
+Ralph: Versus, you know, it doesn't cover enough, so… Let's, let's iterate.
+Ralph: Anything else you guys can think of that you wanted to talk about about this? I know you haven't had a chance to really look at all this stuff, because I only sprang it on you a couple of days ago.
+Sonja Happ (ParTec): I guess, as I said, my team will get back to you in case of suggestions and questions, but they first need to digest it a little bit.
+Sonja Happ (ParTec): What they got, and make up our minds what we have to do in our process manager.
+Sonja Happ (ParTec): And our host's implementation, and… yeah.
+Sonja Happ (ParTec): So, for sure there will be questions, not now from the top of my head.
+Ralph: If there weren't, I would be stunned.
+Sonja Happ (ParTec): Me too.
+Ralph: Yeah, and look, tell them, you know, I…
+Ralph: I realize this is a huge change. Yeah, it's… it looks worse than it is when you're looking at the code base, because
+Ralph: As I mentioned, I think, to Sonja last time we met.
+Ralph: Oh, that… You know, when I'm doing this, I mean, I'm…
+Ralph: Claude automatically wants to generate unit tests for everything it does, which is… which is good. I don't… I don't despair. But what happens then is.
+Ralph: You know, when you look over the last two and a half months.
+Ralph: You know, thousands of lines of code have gone into the repository.
+Ralph: And and so you look at… I look at it and go, my God, what have I done? And
+Ralph: And then you realize that, well, for every line of fix that went in, there's like 30 or 40 lines of test that got added. And…
+Ralph: And so it's… you know, when I did a quick comparison, I mean, there were…
+Ralph: There were a lot, a lot of lines of tests compared to the number of… the amount of change.
+Ralph: So, it's not as bad as it looks in terms of the, you know, churn.
+Ralph: But it is a lot of churn, because structurally.
+Ralph: If we had these changes about, you know, to consider authorization and authentication changed dramatically.
+Ralph: So,
+Ralph: So I apologize for that, but I don't know how to get… how to respond to the concerns that were raised without doing this.
+Sonja Happ (ParTec): Please don't apologize for the work you've done.
+Sonja Happ (ParTec): There's no need to do that, really. We appreciate it, and we'll find a way to walk this through. I think the trickiest part will be to find a good way to transit from what is now on the systems, on user side and system side, and go to the version 7 in a…
+Sonja Happ (ParTec): reasonable manner without upsetting the users and sysadmins.
+Ralph: Exactly. I think you phrased it very well, and that's something we can talk… obviously, that's something you guys are gonna decide on your own, for your own customers and needs, but…
+Ralph: Happy to discuss it, and there are things we can do.
+Ralph: To make it easier, then we'll certainly discuss them.
+Sonja Happ (ParTec): We'll keep you posted.
+Ralph: Okay, very good.
+Howard Pritchard: Thanks.
+Ralph: All right, thanks.
+Sonja Happ (ParTec): Thanks a lot, Ralph, and get away soon, take care.
+Ralph: I've gone through this twice before, and
+Howard Pritchard: Ouch.
+Ralph: It's, it's, you know, it's one of those things that
+Ralph: after you've gone through it twice, you know the drill. And so I met with the doctor yesterday, and they were giving me all this nonsense, and I said, look.
+Ralph: Been through this twice before. You're gonna shoot me with cortisone next week.
+Ralph: That takes…
+Ralph: 6 weeks to wear off. It'll do. It won't do the job, but you have to go through it.
+Ralph: Then you're gonna hit me with an epidermal injection.
+Ralph: That also will help for a little while every month.
+Ralph: And then you'll come in and you'll say reluctantly, Ralph, we're going to have to go in and do a disectomy.
+Ralph: Scrape off the little bit of material that came out and is pinching on your nerve.
+Ralph: and we'll do it. And I said, but you know I know that I'm looking at 4 and a half months.
+Ralph: Of dealing with this. And there's no way to speed it up.
+Sonja Happ (ParTec): Oh.
+Ralph: So, you know, so…
+Ralph: All you can do is try and keep your spirits up. Zach, I know there's an end.
+Sonja Happ (ParTec): That's that's a good attitude. I hope you can keep up the spirit and hang in there, keeping my fingers crossed.
+Ralph: My biggest annoyance is it's my wife and I, my, our 50th anniversary in December.
+Sonja Happ (ParTec): So…
+Ralph: And we were trying to find a way to go do something, and and I was… finally, my knee was healing up enough, I thought, okay, great, we're gonna be able to do it, and I ruptured the disc.
+Sonja Happ (ParTec): And then, and then life strikes back.
+Ralph: Yeah, so… that's very frustrating, but…
+Sonja Happ (ParTec): Maybe you can do it next year, when there's better weather and everything in spring.
+Ralph: Yeah, well, yeah, one certainly hopes so.
+Ralph: But anyway…
+Ralph: All right, well, thanks you so much, guys, for coming, and I will look at that change that you suggested, Sonja, and
+Sonja Happ (ParTec): Alright.
+Ralph: Should be trivial, but I'll let you know.
+Ralph: Thanks a lot.
+Sonja Happ (ParTec): Not Ralph.
+Ralph: All right.
+Sonja Happ (ParTec): Talk to you soon, take care, bye bye.
+Ralph: Bye-bye.

@@ -1,0 +1,497 @@
+Source transcript 1: ../2026-12-03-meeting-December/GMT20261203-160027_Recording.transcript.vtt
+
+Ralph: Second here…
+Ralph: Repeat that one.
+Sonja Happ (ParTec): There we go.
+Ralph: Sonia.
+Sonja Happ (ParTec): Yes, I'm here. Hi, Ralph!
+Ralph: Hi, how are you?
+Sonja Happ (ParTec): Good. And how are you?
+Ralph: They got enough drugs in me to put a horse to sleep, so…
+Sonja Happ (ParTec): Oh, boy. Wow.
+Ralph: So, I'm gonna do my best, but the world is kind of, sliding around a little bit.
+Sonja Happ (ParTec): Oh, boy.
+Ralph: Yeah… So… Oh, I didn't worried.
+Sonja Happ (ParTec): Easy, then.
+Ralph: Oh, yeah, I just, I'm just, trying to keep things straight. I got…
+Ralph: For some reason, I wound up with
+Ralph: multiple things going on in response to people's questions and comments and stuff, so I've got… my wife is laughing at me. I've got
+Ralph: My laptop in one room, that's running… working one problem.
+Ralph: And then I've got my main desktop computer in my little office room here, and I've got two windows.
+Ralph: going, and each of them has at least… well, I guess one has two…
+Ralph: terminals running on different problems, and the other one has one terminal running on a completely different problem. And it's like, I'm running around between them all, saying, where are you at? Okay, do this.
+Sonja Happ (ParTec): You're, you're, you're doing multitasking at its best.
+Ralph: Oh, it's terrible. Terrible. Especially when you can't remember. I just had to go over and look at one machine and say, wait a minute, you're working on that problem? I just told the other guy to pick it up, so now I gotta run over there and tell him, don't do it!
+Ralph: Crazy.
+Sonja Happ (ParTec): Oh, boy.
+Ralph: I know Philippe… I'm Howard.
+Ralph: Hi, Howard.
+Howard Pritchard: who…
+Ralph: I just got a note from Philippe that he got pulled into another meeting, and he's not gonna be here, which is unfortunate.
+Ralph: But, but we will… Muddle on without him.
+Ralph: I would say it's unfortunate because he,
+Ralph: A lot of these security things that drove all that kerfluffle.
+Ralph: stemmed from the slurm side.
+Ralph: And so, we'll have to…
+Ralph: See what we want to do about it on… on the non-slurm side of things.
+Ralph: I know that where he's at, what he's doing, so… I, I think…
+Ralph: I think we could muddle along without him.
+Ralph: But let's go ahead and start, because there's a…
+Ralph: Some potentially lengthy discussion on these things.
+Ralph: Yeah, I don't know where, like, Paris Station is, on some of the security stuff,
+Sonja Happ (ParTec): We're investigating at the moment, but we're not… for now, we think we're not too badly hit, because our, Pimix host server is running as a user, and we have one host server per user.
+Sonja Happ (ParTec): So…
+Sonja Happ (ParTec): Yeah, I think it's not as bad as with Slum, but my colleagues are looking into this, and understanding what we have to do, and also how to talk to our clients, right? So, how
+Sonja Happ (ParTec): phrase this, and investigate how severe is the situation, and some of them were trying to push ahead, say, yeah, let's go for PIMIC7 immediately, and said, yeah, maybe we should investigate a little bit, and we need to probably also make some adjustments on the host server on our side to make that work.
+Sonja Happ (ParTec): Yeah, so… Work ongoing. We're in the middle of it, I would say.
+Ralph: I think… you know, if… If the PIMEX server is running as a regular user.
+Ralph: There really isn't much of a problem.
+Ralph: the only things that, that are, that are there
+Ralph: And it depends on your point of view, if whether it's an issue or not is…
+Ralph: The, the data that gets put into the data stores
+Ralph: Is available to any process that connects to that server.
+Ralph: So, there's no authorization protection.
+Ralph: In the, in the access layers.
+Ralph: So, if you… if you allow…
+Ralph: User A, for example, starts a job and has got their job running. If you allow User B to connect to that server, user B can look at what's in their Modex or their job level information.
+Ralph: That's all…
+Sonja Happ (ParTec): We don't allow that. I think a user has its own Pimix host server for good, and will never talk to any other Pimix host server than his own.
+Ralph: Yeah, that… that's the way most people have it. I mean, I think pretty much everybody has it that way.
+Ralph: So, you know, so if in that… In that setup.
+Ralph: There really isn't any security issue here.
+Ralph: Where it gets into a little more murky situations is if you do enable foreign tools, for example, then you are allowing a tool from user B to connect to the server.
+Ralph: He won't reject them.
+Ralph: And so, but that's an option. And so, you know, the answer is, well, don't do that.
+Ralph: Problem goes away.
+Ralph: So…
+Ralph: I mean, this is what I kept trying to explain to Jim Garlick, and I just… I mean, I couldn't get past his knee-jerk reaction.
+Ralph: To really stop and look at the problem.
+Ralph: Because he was looking at it from the Slurm perspective, and said, well, this is running as root, and, you know, now all these things can be done. Well, yeah, but…
+Ralph: If you take that out of the equation, I don't… I don't know that this is a big, serious issue.
+Ralph: So, what I say to people is,
+Ralph: I would advise going to Pimic 7.
+Ralph: Because, your security analyzer, is gonna be happier.
+Ralph: And your, security personnel are going to be happier.
+Ralph: Because it covers, you know, protects a lot of things. It has a lot of stuff in there to try and deal with.
+Ralph: People, you know, trying to connect, and it does deal with, you know, the multi-user aspect of things, even though that may not be in your use case.
+Ralph: So, I think, you know, it does a much better job of dealing with
+Ralph: Things that security people would be concerned about.
+Ralph: And would probably be happier with, even if it didn't necessarily pertain to your use case today.
+Ralph: The only thing I would say is that
+Ralph: You probably want to, initially at least, Enable legacy peers.
+Ralph: And I say that because…
+Ralph: The, if you enable legacy peers, the operation… Relative to…
+Ralph: applications that are linked to older versions of Pimix, that will become completely transparent. They will be completely unaffected by things.
+Ralph: The negative to it is that you then, you know, reopen at least some of those security holes, because…
+Ralph: I can't check user IDs and group IDs of TCP connections.
+Sonja Happ (ParTec): Yeah, well, I guess,
+Ralph: System doesn't support that.
+Sonja Happ (ParTec): I guess… In the end, the hosting sites need to decide.
+Sonja Happ (ParTec): What they want to do, and from my point of view, and that's just really my personal point of view, none of these enable legacy
+Sonja Happ (ParTec): options should be enabled by default, but rather, whoever is building the packages, PIMIX packages for a certain nursing site, should make an informed, curated decision.
+Sonja Happ (ParTec): If those peers, legacy peers, shall be enabled, then this option should be part of the spec or whatever building tool they're using.
+Sonja Happ (ParTec): So that, in the end, they see this was their choice to make, and in the future, maybe after some transition period, when also the client side has switched over to version 7 at some point.
+Sonja Happ (ParTec): This option can be removed, and then it's back to the full…
+Sonja Happ (ParTec): Capabilities that have been added with respect to enhanced Checks and security and authentication.
+Sonja Happ (ParTec): That would be my view on this, or one question that you have asked in your reminder email earlier, that…
+Sonja Happ (ParTec): Everything you've done should be enabled by default, and if a hosting site or packager wants to disable it for some reason, they have to think about what they're doing, and if it's the right thing to do for their use case.
+Sonja Happ (ParTec): And put it in their, documentation or wherever, so they can get back to it.
+Ralph: Yeah, so I… I… I agree. I mean, that's… that's kind of where… where I'm coming. Yeah, the only thing I did…
+Ralph: was, so… legacy peers, is disabled by default.
+Ralph: If you enable legacy peers, And so, enabling legacy peers requires two things. One, you have to configure it.
+Ralph: That way, and then two, the server has to explicitly put an attribute in the server init.
+Ralph: the host does.
+Ralph: That says, yes, even though that
+Ralph: capability was enabled, I wanted to be active.
+Ralph: And so there's an attribute they have to pass.
+Sonja Happ (ParTec): Hmm.
+Ralph: The only thing I did for…
+Ralph: Backward compatibility. That obviously would require a change in code on the host side to add that attribute.
+Ralph: So, I did do one thing as a… as a temporary thing.
+Ralph: And that is that… If you configure with, legacy peers enabled.
+Ralph: I default that attribute to be true. So if you don't pass it, then I just assume that you meant, you know, that you actually want that capability.
+Sonja Happ (ParTec): Yeah, makes sense.
+Ralph: Yeah, I mean, I vacillated on it, because I said, well, the whole idea was that you could configure the capability, but you still had to opt in.
+Ralph: And now I've kind of removed that second step.
+Ralph: But, but I just knew that, you know, trying to throw a thing in that requires everybody to change their host software
+Ralph: That's kind of an intrusive thing to do, so… That's where it sits today.
+Ralph: Okay. Well, Howard, do you have any opinions on this?
+Howard Pritchard: I would not enable that, legacy peers thing by default, since we…
+Howard Pritchard: Went to the trouble to add this.
+Howard Pritchard: security thing.
+Howard Pritchard: That would make it… I just think that's the simplest thing.
+Ralph: Okay.
+Ralph: In terms of… phrasing this. I get this.
+Ralph: you know, I sometimes get beat up, though it's calmed down over the last month.
+Ralph: About, well, you're saying things That, you know, are security-related in… You know, open channels.
+Ralph: And all I can do is keep pointing back that I don't have a closed channel.
+Ralph: You know, I don't.
+Ralph: So…
+Ralph: But I've been trying to be careful about how I phrase some of this. I mean, obviously…
+Ralph: It doesn't take a lot to penetrate.
+Ralph: what I'm saying, and…
+Ralph: But, you know, all I can say back is that, well, you know, 15 minutes with
+Ralph: your choice of AI looking at the codebase would show these problems anyway. So…
+Ralph: It's not like we're hiding this from anybody who's actually interested in going after it, and to be honest.
+Ralph: He got referred to the Red Hat guys, and they basically just shrugged, and said, well…
+Ralph: We've got a lot bigger problems to worry about than somebody trying to read somebody else's MPI job-level information. So…
+Ralph: So, my temptation is to just put a note out basically saying, look, There are these
+Ralph: Potential crossover, things, not necessarily going into anything about what you could do with it, but…
+Ralph: We've made an attempt to isolate the data access.
+Ralph: We've made an attempt to strengthen the connectivity, or the connection validations and authentications.
+Ralph: And there's this new configure option to be aware of that's…
+Ralph: on by default, I mean, or off by default, it's disabled.
+Ralph: But if you want to enable it.
+Ralph: You can do so, and…
+Ralph: All it does mean is that we can do… we can't do as thorough a job of authentication.
+Ralph: on clients that are coming through the TCP channel.
+Ralph: And… and kind of leave it at that, and
+Ralph: The documentation inside is much more detailed, of course, but at least that way, on an open channel.
+Ralph: Not talking in depth about what these various authentication mechanisms are, or any of that kind of stuff.
+Ralph: Does that make some sense in terms of the, you know, the announcement of the release and the news entries?
+Sonja Happ (ParTec): Yeah, I think.
+Howard Pritchard: I think it's so…
+Sonja Happ (ParTec): as you said, keeping, like, in a positive way, we have enhanced this, we've done… we've done that, makes sense, to me. I wonder if, at the beginning of our discussion today, we had this topic of which
+Sonja Happ (ParTec): Scenarios are probably the most affected, and which are probably not so much affected by the…
+Sonja Happ (ParTec): potential security issues that may be hit or not. I'm not sure if it would make sense to put a sentence or so in there saying… giving a hint to which hosts
+Sonja Happ (ParTec): scenarios, which premise host client scenarios, should pay special attention to this new release. If it is possible to say that in a generic way, I'm not sure.
+Ralph: Well, what I can say is that
+Ralph: Alright, so there are some simple statements that can be made, right?
+Ralph: MPI run, You don't have a problem.
+Ralph: Right. If you're running MPI run as a regular user, You don't have a problem.
+Ralph: If you're… Running directly against a host environment.
+Ralph: Like, like, somebody, you know, using S-Run, for example.
+Ralph: Then it relates depends on And I'm not going to mention slurring specifically, obviously, but…
+Ralph: Host environments, it might be… they need to take a closer look, because if they're running something as privileged, then that could be a potential issue. I really don't want to get that detailed, though, because then it highlights, well, you know, if it's running as privileged, you've got a problem.
+Ralph: So,
+Ralph: But maybe something like, you know, you need to evaluate your use case. Things like MPI run, for example, being executed by a user, a regular user, really, it doesn't make any difference.
+Ralph: The other thing I was going to point out in there was that
+Ralph: Because people tend to forget this, and…
+Ralph: You can build against, say, PIMEX 5.0,
+Ralph: And then just change your library path and run against version 7.
+Ralph: As a client app.
+Ralph: We test that all the time on the CI, and and so… as a… As a user.
+Ralph: you shouldn't really care if you're using version 5 or version 7. It doesn't impact you in any way.
+Ralph: Obviously, there's always a question about, well, are there new bugs or something in version 7? But in terms of the ability to run.
+Ralph: It doesn't matter which one's on your machine.
+Ralph: So… I was gonna point that out again, because people are always asking me this, and it's…
+Ralph: Because they say, well, but I built under version 5, I can't use version 7. I go, that's not true.
+Ralph: So, I don't know, is that worth putting in there to remind people that the transition for a user is just change your library path?
+Sonja Happ (ParTec): So, there is a binary compatibility between those versions, and you don't need to recompile the entire stack. Maybe that's…
+Ralph: Correct.
+Sonja Happ (ParTec): the point.
+Ralph: Correct.
+Sonja Happ (ParTec): to make.
+Ralph: Yeah.
+Sonja Happ (ParTec): Yep.
+Ralph: Does that make some sense? Because I think people… users tend to get, you know, oh my gosh, I have to recompile everything, and that's just simply not true.
+Sonja Happ (ParTec): Yeah, maybe it's worth pointing it out again.
+Sonja Happ (ParTec): But I guess for the people who have to make, let's say, the updates of the PIMX and the systems, they will be also interested in this point. What happens? Do I need to adapt my host server implementation to make it work with the new OpPIMXv7? Is there anything I need to add? Will it work out of the box?
+Sonja Happ (ParTec): And I guess there is this transition document that you've prepared, in the Read the Docs page there. I think pointing to that for a first…
+Sonja Happ (ParTec): Point of contact, when, when starting the process, is, is, is a good idea, and then for any, any further
+Sonja Happ (ParTec): Detailed questions or concerns, people can reach out.
+Ralph: Okay. Yeah, I'll make sure that that point about the user transparency is in that doc.
+Ralph: You know, I originally.
+Sonja Happ (ParTec): I think it is.
+Ralph: I wrote it.
+Sonja Happ (ParTec): I think it is.
+Ralph: Okay, good. Well, I'll double-check just to be sure, but…
+Sonja Happ (ParTec): Yeah, do that.
+Ralph: My initial intent was to aim it more at people like you.
+Ralph: Say, no, hey.
+Ralph: What's involved in, you know, from a system administrator and from a host environment? What's involved in making the transition across?
+Ralph: Because, you know, that, that…
+Ralph: You don't have to do anything.
+Ralph: But if you want to, You know, activate some of these features than you do.
+Ralph: And so, that was the whole point of it.
+Ralph: So I didn't want people to, to, you know, to look at this and go, oh my god, it's, you know, it's just…
+Ralph: Huge.
+Ralph: Hurdle to… to move to V7,
+Ralph: Because we spent a bunch of time on this trying to make that not be true, make it as invisible as possible.
+Ralph: Wow.
+Ralph: Okay, alright. I will draft some notes. I think that…
+Ralph: I haven't heard a lot of test results coming back.
+Ralph: I know Philippe has been doing some testing, it's kind of caught up in some other things that he's doing, so it's…
+Ralph: not progressing as fast as I think we would all like.
+Sonja Happ (ParTec): We're also trying to test, we have some issues getting the RPMs ready, because the make check in our container GitHub CI doesn't work due to.
+Ralph: I don't know.
+Sonja Happ (ParTec): of the 3-4 tests are failing, and then the RPM is not coming out as we want, so we have to…
+Sonja Happ (ParTec): We have to figure out what's going on. I guess it's the combination of the changes made here and some GitLab CI…
+Sonja Happ (ParTec): voodoo needed.
+Sonja Happ (ParTec): So we're going through that, but also regarding what the conceptual ideas and so on, we're looking at this and see how and if we are affected on the host server side.
+Ralph: Okay.
+Ralph: Yeah, I haven't heard back…
+Ralph: From anybody else at this stage.
+Ralph: From testing purposes, at least.
+Ralph: I need… I need to start rattling the chains and going through my mailing list and asking people.
+Sonja Happ (ParTec): Did you hear from, the Flux people? So, Jim?
+Ralph: No.
+Sonja Happ (ParTec): Because he'll… he'll… somewhere else, in a different context, you said that he did some changes into Flux Pimix support to make it work with OpenPIMXv7,
+Sonja Happ (ParTec): Which sounded to me like at least he's looking into this, and he figured some things need to be changed, and that would also imply he's doing some testing of sorts somewhere.
+Sonja Happ (ParTec): So, maybe you could…
+Sonja Happ (ParTec): Ping him again and ask what he figured out, if there are any findings on his side, or if everything's clear and green and he's happy?
+Ralph: Yeah, I'll do that. I'll, I'll, I'll… I'll poke him.
+Ralph: He's on my, my, my… list of people to hit.
+Ralph: I need to hit the, the Amazon team, though. I did… Talked to one of them.
+Ralph: And about a feature that he was testing and everything, and…
+Ralph: And and it was clear that he is working with V7.
+Ralph: Because the feature doesn't exist before that. So, I know they're doing some work with it.
+Ralph: But, you know, how thorough it's going through their CI, I don't know.
+Ralph: And I gotta do the same with the Azure folks.
+Ralph: So anyway, yeah, I was gonna start… you know, everybody was tied up with supercomputing over here, and then everybody immediately after that takes the Thanksgiving week off, typically.
+Ralph: So things are kind of dead.
+Ralph: We got a window here of about a week or so, and people sometimes, you know, try and catch up and do a bunch of things, and then we hit the Christmas holiday, and things go dead for two weeks.
+Ralph: So, it may be…
+Sonja Happ (ParTec): you.
+Ralph: January. Yeah. Yeah, this is a very bad time of year to try and do releases.
+Ralph: But,
+Ralph: So it's probably gonna wind up being in January before I get any real test results, and this is one where I…
+Ralph: You know, sometimes I've released with Limited.
+Ralph: Test input coming back.
+Ralph: But, you know, this one is fairly significant changes, and I really don't want to do that.
+Sonja Happ (ParTec): So how about we use, one of the first meeting in next year, to double check in again on the testing statuses with everybody you may want to poke? Like, in early or mid-January, depending on when people are back from their…
+Sonja Happ (ParTec): End-of-year vacations, and then we see what is their… what is their status.
+Sonja Happ (ParTec): And how much time they may need or so to finalize their testing.
+Ralph: Yeah, I might send out a…
+Ralph: A little more sternly worded announcement for that meeting.
+Sonja Happ (ParTec): Chase them.
+Ralph: Yeah, come on!
+Ralph: Okay, yeah, so it looks like, you know, version 7 release.
+Ralph: Is not happening, imminently.
+Ralph: What I am trying to do is be careful here, because there's a…
+Ralph: A lot of work going on right now.
+Ralph: With the, dynamic scheduler.
+Ralph: stuff, both in Perte and Pimix.
+Ralph: And, And so I'm trying not to automatically, you know, scoop all those things up.
+Ralph: Because… I don't… I'd rather not.
+Ralph: I'm not gonna use the word pollute, but you know, merge that… that ever. I'd like 7…
+Ralph: Pimic 7 to be about the security release.
+Sonja Happ (ParTec): Yeah, makes sense.
+Ralph: Yes.
+Ralph: And then, you know, we slide in or bring in the dynamic scheduler stuff, and, like, it could be a 7.1, or maybe it's an 8-0, I don't know.
+Sonja Happ (ParTec): I think for the work, at least where I'm involved in what we're doing, it's totally fine to have, like, a prototyping branch that we can use to play around and try things out, and when or not that gets merged.
+Sonja Happ (ParTec): into master is, well, not so critical if this is a month or two or three later.
+Sonja Happ (ParTec): This doesn't matter, and it will help us to make things maybe a little bit more mature, and get, yeah, more insights, more feedback, before merging into master or main, so I think that's fine, too.
+Sonja Happ (ParTec): To keep that out of the discussion, and out of the changes right now.
+Ralph: Yeah, it's… It's nothing…
+Ralph: disruptive. I mean, it's not like it's huge changes to the internal operations of the code, it's a lot of, you know, attribute kind of stuff, again.
+Ralph: But it's… it is…
+Ralph: it's got nothing to do with the security stuff and things. I'd like to keep those two subjects.
+Sonja Happ (ParTec): Yeah, it makes sense to not do too, too many things in one release.
+Ralph: Yeah.
+Ralph: So the,
+Ralph: So the dynamic scheduler stuff, just so people, just so you guys are aware, is coming along rather quickly.
+Ralph: The…
+Ralph: the Barcelona folks had been doing, some work with Slurm in that regard, by piecing together Slurm allocations, since SLRM doesn't really do dynamic, changes. They've been doing, you know, piecemeal little,
+Ralph: allocations that… that change, that they then merge together inside Bertie and stuff. So it's really very clever, but…
+Ralph: I'm working on the Dynasket stuff, which is the True Dynamic Scheduler, and…
+Ralph: I, you know, we're getting there. It's moving along fairly quickly. So,
+Ralph: So hopefully we'll have that platform up and running sometime first quarter.
+Ralph: And people can play with that.
+Ralph: Sounds great.
+Ralph: Let's see, oh, and in doing all that, we did uncover
+Ralph: This, this minor thing, I put it out here, it's on, number 4474, the issue on the Pimix thing.
+Ralph: But, we… we misnamed a prefix on the,
+Ralph: On some of the device IDs, and…
+Ralph: In particular, like, IP over IB, it's got a prefix on that URI of IPv6, because it's got a certain number of colons in it.
+Ralph: And…
+Ralph: I don't, you know, looking at the codebase, we can't find any place that actually uses the prefix, so it doesn't really matter.
+Ralph: But…
+Ralph: It's a question of, at some stage, you know, do we want to correct the naming scheme in PIMEX?
+Ralph: So that it's not mislabeling URIs as being IPv4, implying it's a TCP4.
+Ralph: You, you know, address, when in fact it's It's a PCI address.
+Sonja Happ (ParTec): at first glance, I think, since we're not doing a new major release, doing this fix now is a good opportunity to clear this.
+Ralph: That's… that's kind of what I lean towards, just… it's…
+Ralph: Nobody's using it, as far as we could tell. We did a scan, and from the…
+Ralph: Publicly visible software we could identify.
+Ralph: Nobody's using the prefix, they just skip it.
+Ralph: So it shouldn't make any difference.
+Ralph: But it would… it would certainly…
+Ralph: clarify things for the person who reads it, because otherwise they look at it and go, that's not an IPv4 address. It is confusing. It's like, what the heck is that?
+Ralph: Yep.
+Ralph: Howard, you… do you care? Does it… I…
+Howard Pritchard: I don't think this is gonna be a feature that's gonna be taken up.
+Howard Pritchard: Quickly in other sites, so… I don't really have a particular
+Howard Pritchard: View on, on, on this.
+Ralph: Okay.
+Ralph: Well, I know Yin already has got a PR up on Master for OpenMPI to…
+Ralph: To utilize it, but he doesn't use that… he doesn't use the prefix, so he doesn't care.
+Ralph: But… But that's okay.
+Ralph: Alright, I'll probably change it just because it is a major release, and we've got so much other change in there. This'll be in the weeds.
+Ralph: Alright, so let me ask you the… this is a…
+Ralph: A tough question I don't know the answer to, by any means.
+Ralph: And Sonja, you were on that email thread that kind of went south.
+Ralph: But the question is, what do we want to do about the standard?
+Ralph: And, and the reason I ask is because I, you know…
+Ralph: with the help of Claude, I… we created man pages.
+Ralph: in version 7.
+Ralph: That covers… all of the APIs, all of the data types and structures, etc. They're all… everything's in there.
+Ralph: And we updated those man pages.
+Ralph: To reflect what actually is going on, and also to include all new things, or extensions, if you will.
+Ralph: From the last published standard.
+Ralph: And, and I think those are…
+Ralph: At least some of those are flagged. There was an attempt to flag them, at least, as this is, you know, not in the standard, if you will.
+Ralph: But… but the problem I'm running into, and that email thread was just another case of it, is, you know, people come to me and they say, well, here's this standard that is several years old.
+Ralph: And is frozen because the standard body has, you know, basically Gone, sequestered itself.
+Ralph: Oh.
+Ralph: And… The problem is that things continue to evolve.
+Ralph: As they should.
+Ralph: So…
+Ralph: I point them to the man pages and say, if you want to know what really is going on, or how to really use that API, you need to look there.
+Ralph: Which then gets back to them, what's the standard?
+Ralph: And I'm kind of stuck in this situation now, where either people tell me, well, you have to adhere to the standard that's no longer active.
+Ralph: Or, you're saying, well, now you're just a library.
+Ralph: And I'm kind of caught in between. And so…
+Ralph: I had Claude look and say, what could we do? Could we integrate these two documents somehow? And the answer is yes, we can. The easiest way is just to bring the standard over into
+Ralph: RST, out of LaTeX, and posted on RTD.
+Ralph: And then the man pagees work we do just automatically integrates into that in an easy fashion, and I'm maintaining one set of documentation.
+Ralph: Oh, it just goes… but then there's no vote being taken.
+Ralph: on anything I change. It's just going right in.
+Ralph: That's the simplest mechanism.
+Ralph: But anyway, I don't know the answer. Do you guys have any opinions on what we should do? I don't see the standard body coming to life again in the near future.
+Howard Pritchard: I don't either. I like that idea you just described. The one thing I'd add is…
+Howard Pritchard: Who was nominally on that?
+Howard Pritchard: august body. And I was thinking, at the bare minimum, it'd be nice to at least get,
+Howard Pritchard: Some kind of sign-off that basically, from people who used to be on that, that they no longer have any time or interest.
+Howard Pritchard: And that they're fine with the solution you have, and then just…
+Howard Pritchard: Have someone take that, you know.
+Howard Pritchard: to the extent it's possible to wipe it off the internet, or just delete… does this… does this PIMEX standard website still actually exist?
+Ralph: Well, yeah, there's a GitHub-hosted website that has the documents on it, the,
+Ralph: The pages around those documents are woefully out of date.
+Howard Pritchard: Oh.
+Ralph: You know, and I… and I… Pardon me?
+Howard Pritchard: Do you have authority to archive it?
+Ralph: Oh, yeah.
+Howard Pritchard: How do you do that?
+Howard Pritchard: I mean… The people who were…
+Howard Pritchard: insisting on this and moved on to other things.
+Howard Pritchard: Because I think probably the overlap between those who are insisting on this and those who've been sucked into the SI, Genesis
+Howard Pritchard: world.
+Howard Pritchard: It's probably almost 100%, and they probably don't care anything about this.
+Howard Pritchard: anymore.
+Ralph: that's been my impression. There's still a lot of people who care about using it, but I don't know that anybody… I mean, Catherine was the one that really was… initiated the whole.
+Howard Pritchard: Yes.
+Ralph: And and she's long gone.
+Ralph: But, I guess my only real hesitation was.
+Ralph: Maybe, Sonja, maybe you can chime in on this.
+Ralph: As soon as I do this, there's a certain person at Argonne.
+Ralph: We all know. Yeah, I know.
+Sonja Happ (ParTec): What do you mean?
+Ralph: Yeah, just gonna say, see, I told you, it was never actually a standard, it's just his library.
+Ralph: And my question is, how much…
+Ralph: ammunition am I giving him by doing this? And how much impact does you think that might actually have in what you're trying to accomplish?
+Sonja Happ (ParTec): well, I know who you're talking about, and of course, this will… yeah.
+Sonja Happ (ParTec): say him he was right at some point, but I don't know, that's… I don't care, I mean, even if he was. For me, actually, it's, as Hari said, more important to have a single source of truth regarding how things are working in OpenPIMX.
+Sonja Happ (ParTec): So, have a clear documentation, whether it's a text from the standard, or some additional text, which is currently in the man pages. If we bring this together to a single source of truth, and on the various pages of the PIMEX standard, and the OpenX library docs, and wherever people may hook into, to get informed about PIMEX,
+Sonja Happ (ParTec): get a clear info. Okay, guys, we had the standard committee up into end of, whatever, 2025, 2026, and then we ceased operations, and as of now, the documentation of Pimix and OpenPMIX and whatever you can do with it can be found here. Here's the docs.
+Sonja Happ (ParTec): This is more important for me, to have a single source of truth, than…
+Sonja Happ (ParTec): Calling this a standard or… or not.
+Sonja Happ (ParTec): Hui will continue with PMI1, and he can, of course, do that if he wants to, and I'm not against it. It's his choice, but I don't see him objecting to continue with Pimix either.
+Sonja Happ (ParTec): So, at least not as long as I'm a contributor and maintaining a vampage as well. So…
+Sonja Happ (ParTec): And I don't see a reason why. Many hosting sites, including the Aurora, have switched over to Pimix as their default, and I don't see them changing that anytime soon, because there are many things that you can do with Pimix that you can't do with PMI1, even the enhanced PMI1 that Hui's working on.
+Sonja Happ (ParTec): So, I don't see a real issue, as long as the pointers towards Pimix and OpenPMIX are made clear to the single source of truth for what's happening and how is it happening in OpenPIMX.
+Sonja Happ (ParTec): And not having a document here and there, and different versions, and you never know what you're reading, and whether that's the actual,
+Sonja Happ (ParTec): Reflecting the actual status of implementation in OpenPMIX and the version you're using.
+Ralph: Okay.
+Howard Pritchard: I agree, and the other reason to move on this in some way is, of course, agents might go out and find this old stuff and get confused, and then run up big bills as they hallucinate.
+Howard Pritchard: So… both the humans and the agents do better when they're… they have a…
+Howard Pritchard: Are confident they have a single source of truth.
+Ralph: That's a good point, yeah.
+Ralph: Okay.
+Ralph: Yeah, one of the funny things, I had to do a prototype.
+Ralph: Of the conversion, and so it did just, you know, like, the first
+Ralph: Couple of sections of the standard.
+Ralph: And I just… I just fell over laughing, because the very first Half page of the standard.
+Ralph: It says that, well, the standard will include transparent definitions of the PMI1 and 2 interfaces.
+Ralph: And I was like, what?
+Ralph: When did we say we were gonna do that?
+Howard Pritchard: Yeah, no worries.
+Ralph: came from. I know where it came from, because initially we said we would provide wrappers.
+Ralph: for the PMI1 and 2, libraries.
+Ralph: To make it easier to transition to PIMX, this is way back at the very beginning, the first release.
+Ralph: And somehow, in the various working groups that were working on the document, somebody translated that into, you know, well, we're gonna put… we're gonna stand… we're going to include those definitions in the PIMIC standard.
+Ralph: He was like, oops.
+Sonja Happ (ParTec): I mean, now that we're going through this transition period anyway, we may eventually clean up such places and rather not include them in the single source of truth documentation, because that may cause more confusion than it will help.
+Ralph: Yeah, I… well, they were never in there, but just the sentence is in there saying, oh, that… we're gonna put them in. I go, no.
+Ralph: So, yeah, so there's a bunch of cleanup that needs to be done.
+Ralph: But, all right, I will… I will proceed, with that effort.
+Ralph: One thing I do like is that it, it… that the…
+Ralph: what we decided we would do with, you know, there's all those tags about, well, what version of the standard did this thing first appear in? We're replacing those with what version, release version of the library did it first appear in.
+Ralph: As being probably the more important thing.
+Ralph: Yes. And, and the positive thing is, then, that Oh.
+Ralph: the…
+Ralph: version of the documentation that gets released with the version of the library is accurate with that version of the library. So…
+Ralph: If you want to know what, hey, well, what does this API, what are the attributes it's using in version 7.1 of the library, you can go to read the docs version 7.1.
+Ralph: Look at that man page, and that is accurate for that particular release, even if it has changed since in the master branch, for example.
+Ralph: Yep. So there, there's… there is this correlation, that goes… that follows along with it.
+Sonja Happ (ParTec): Yep, makes sense.
+Ralph: Alright, I will, take your advice, Howard. I will send a note to a couple of people that
+Ralph: were last interested in the standard, and just, you know, let them know and see if they have any heartburn over it. I can't imagine they will.
+Ralph: But I'll at least ask.
+Ralph: And who knows? Maybe after the, you know.
+Ralph: AI bug has worn its way off, people will come back and say, let's go back to reality again.
+Sonja Happ (ParTec): Maybe you're waking up sleeping dogs. Who knows?
+Ralph: Who knows? Yeah, I… Okay.
+Howard Pritchard: I mean, two of the biggest committers were at IBM, and I don't know, I assume they're still there, Hersey and Zolt.
+Ralph: I just talked to them the other day, in fact.
+Howard Pritchard: And then I'll need y'all.
+Howard Pritchard: What did Ken Raffinetti have so many commits? Well, he wouldn't care now anyway, he's somewhere else.
+Howard Pritchard: So, yeah, I just think you don't have to have a sign-off and just archive this
+Howard Pritchard: you know, update the README and then archive it.
+Ralph: Yeah.
+Ralph: Okay.
+Ralph: That's… that's… that's easily done. I still own all those spaces, so, so I can just do that, but I will… I will get a sign-off loop from those guys.
+Ralph: I don't think they'll have any issue with it.
+Ralph: Okay.
+Ralph: Anything else that people, that you guys have?
+Ralph: Howard, I don't know how…
+Sonja Happ (ParTec): Immediately. Sorry.
+Ralph: No, that's okay. I was just gonna say, Howard, I know that my delays may impact OpenMPI's release schedule. I don't know what I can do about it. I can't really release
+Ralph: 7.0 without… some… Guaranteed that somebody's tested it.
+Ralph: I know you're doing stuff with it,
+Ralph: I'll post, you know, I'll keep pushing on people, but…
+Ralph: My hands are kind of tied.
+Howard Pritchard: Yeah, it's not gonna be a problem for us. We're just going to release with Shaw as pointing into Master.
+Howard Pritchard: In both Penix and Part A.
+Howard Pritchard: Okay. At least for 600.
+Ralph: Yeah, yeah.
+Howard Pritchard: hopefully we're gonna actually do, in the next couple of weeks, just as a Christmas present, Oh, great.
+Howard Pritchard: Star C4.
+Ralph: Oh, cool.
+Howard Pritchard: Well, at any rate, that's the plan. Okay, yeah, I like that idea of mothballing this Pimic standard thing.
+Howard Pritchard: It's kind of turned into a big waste of time.
+Ralph: Well, I think it… I'll say this, I think that the discussions in those early 2-3 years
+Ralph: Those were valuable.
+Ralph: I think that, trying to keep maintaining the document at this stage probably is not.
+Howard Pritchard: Yes.
+Ralph: Okay, alright, well, thanks, guys, really appreciate it.
+Sonja Happ (ParTec): You're welcome.
+Ralph: C.
+Sonja Happ (ParTec): When is our next meeting?
+Sonja Happ (ParTec): Just to double check, I'm just looking at…
+Ralph: In January, it is technically on the 7th.
+Sonja Happ (ParTec): Alright, then I'll be still on vacation, so you'll either meet without me, or…
+Howard Pritchard: Quality.
+Ralph: You could move it. You want to move it to the 14th? Because a lot of people will be coming back that week.
+Ralph: Of the seven.
+Sonja Happ (ParTec): Yeah, just to give people some chance for testing, I'm not sure how available you are, but if you send out a reminder email that week, so that people can report back on the
+Sonja Happ (ParTec): what is it, 14th on the status?
+Ralph: Yeah.
+Sonja Happ (ParTec): The testing, if that is okay for you.
+Sonja Happ (ParTec): I would appreciate it, then I could join you.
+Ralph: Oh, as far as I know, it's okay. I don't have a surgery date yet, so…
+Ralph: Should be… yeah, any day is still good.
+Ralph: Alright, I, I need to talk to Thomas anyway. I need to get control over the, over the calendar, because, he's… he's off on other things, and…
+Ralph: doesn't have time, as well as all these meeting notes, because these things are being, you know, recorded, and I know, like, Philippe would like to, you know, see what it is, because he got called off, and…
+Ralph: That's all under Thomas' control. I have no way of doing it, and he doesn't have time to deal with the transcript to post it, so…
+Ralph: It's all kind of broken down, so I'll see what I can do to try and take control of some of this.
+Ralph: And we'll try and get our feet back under us.
+Sonja Happ (ParTec): Sounds good.
+Sonja Happ (ParTec): Have a great Christmas period, enjoy your holidays.
+Howard Pritchard: Too bad.
+Ralph: Me too.
+Sonja Happ (ParTec): talk to you?
+Ralph: Hello, everybody.
+Sonja Happ (ParTec): Take care, bye-bye.
+Ralph: Bye-bye!
+Howard Pritchard: Bye.

@@ -1,0 +1,379 @@
+Source transcript 1: ../2026-06-04-meeting-June/GMT20260604-150016_Recording.transcript.vtt
+
+Aurelien Bouteiller @AMD: Morning, RFIDEN.
+Ralph: Hey! How you doing, Aurelian?
+Aurelien Bouteiller @AMD: Busy, as usual, I guess.
+Ralph: Well, better that than the opposite.
+Aurelien Bouteiller @AMD: I guess so, why not?
+Ralph: I don't know who's gonna be here today, I had a couple of notes,
+Ralph: from the Europeans about, it being a bank holiday over there.
+Ralph: So…
+Aurelien Bouteiller @AMD: Oh, okay.
+Ralph: None of them are attending.
+Aurelien Bouteiller @AMD: Okay, so that might actually be a sparse, short on sparse meeting, I suppose.
+Ralph: I think it may just be you and me.
+Aurelien Bouteiller @AMD: I have a quick question for you, then, or we can even start about that now, it's, so I was trying to, so I'm doing some adaptation to use premix directly as a launcher.
+Ralph: Okay.
+Aurelien Bouteiller @AMD: And I'm looking… I noticed that we can get PMIX local rank only after we initialize the PMIX library, and we do a GET on the key, right?
+Ralph: Okay.
+Aurelien Bouteiller @AMD: There is no inverse set by the, by…
+Aurelien Bouteiller @AMD: you know, in the PMIX environment.
+Aurelien Bouteiller @AMD: Unlike… like, we do have the global onc that is set, but not the local org. I was wondering if that's…
+Aurelien Bouteiller @AMD: Intentional.
+Ralph: Wait, say that again? There's no… there's a global NVAR being set, but not local?
+Ralph: Yeah.
+Ralph: That doesn't sound right.
+Ralph: If you can email me an example.
+Ralph: of what… of what you're… what you're trying to do, and what you're seeing, I can take a look. It sounds like…
+Ralph: Sounds a little funny.
+Aurelien Bouteiller @AMD: Okay, so let me double-check that so that I'm not screwing some nonsense here. Here we go.
+Ralph: Yeah.
+Ralph: Yeah, it should… it's… there really shouldn't be any…
+Ralph: I'll call it philosophical difference, if you will, between local and global, like that.
+Ralph: Sounds… it sounds a little funny to me.
+Ralph: Hey, Howard.
+Ralph: I was explaining to Aurelian that we, that the Europeans have a bank holiday today, apparently, and so…
+Ralph: They will not be attending, so it may just be…
+Ralph: You know, the three of us.
+Ralph: I'll tell you the things that… the only things I really had that I thought were worth mentioning,
+Ralph: There are… we got 3 release candidates out there right now.
+Ralph: The PIMEX 5 branch, the Pimix 6 branch, and the Perte 4 branch.
+Ralph: I've had a few bug reports come in,
+Ralph: I don't… I don't think they actually were testing those release candidates, but they were…
+Ralph: You know, testing, excuse me, something relevant.
+Ralph: And the… the bugs fixes are… are backward compatible.
+Ralph: So… So I think…
+Ralph: there are some changes that'll have to be still bringing back, and then we'll have to, you know, probably do a Release Candidate 3.
+Ralph: For them.
+Ralph: But it does kind of, you know, beg the question again of.
+Ralph: timing of release candidates. We don't have release managers to help, so…
+Ralph: It's gonna go slowly on my part.
+Ralph: But, I guess that's the main thing I was gonna, you know, pass along. There's a…
+Ralph: I don't think there's much… Debate about some of these changes.
+Ralph: There… there is one request from Azure that
+Ralph: that I'm gonna have to scratch my head over for a while. I guess they're…
+Ralph: they're working with a customer to move off of Cray and, into the cloud.
+Ralph: And the, the big difference, I guess, between Cray and, and…
+Ralph: and Ompi or Perte, is that Cray
+Ralph: Does all their process placement logic
+Ralph: At the, per application level.
+Ralph: And we do it at the per job.
+Ralph: And so, you know, we certainly could convert, but that's a fairly invasive change.
+Ralph: into the RMAPS framework of PERTA.
+Ralph: And…
+Ralph: And so I've been hesitating as to whether or not to do it. I kind of get their reasoning that, you know, well.
+Ralph: there's some, I guess, some really large codes that people have been running on craze.
+Ralph: That, that need that wrap.
+Ralph: Because their mapping algorithms are completely different for the different applications.
+Ralph: But, I don't know if it's something really worth chasing, from our perspective.
+Ralph: Do you guys have any thoughts on this? I mean, I understand the codes, I mean, or what they're trying to do.
+Ralph: And yeah, these are big codes, and there's a lot of weather forecasters, or whatever they are.
+Ralph: But… But do we really…
+Ralph: Do we want to just tell them, oh, we'll keep using MPISH, or do we want to say, hey, we'd like to at least have the opportunity to put that under OMPI?
+Ralph: Or do we care?
+Aurelien Bouteiller @AMD: I missed, what's the exact block here?
+Ralph: I'm sorry, what?
+Aurelien Bouteiller @AMD: What is the exact blocker? I missed the point… that point.
+Ralph: Okay, so it's, we… We specify mapping and placement algorithms.
+Ralph: at the job level. So, if you say MPI run… map by PPR, or whatever.
+Ralph: That gets applied to…
+Ralph: all, at, you know, and then you have multiple, you know, an NPMD arrangement of applications.
+Ralph: We apply that one map-by directive to all of those applications. They're all the same.
+Ralph: I had made an extension for Azure.
+Ralph: Where if it's a PPR specification, I allowed you to change the number, you know, so it's PPR…
+Ralph: Node, colon, or, 2.
+Ralph: Er, yeah.
+Ralph: PPR colon 2, colon, node, whatever it is. Anyway, the number could be different between the applications, but the fact it was PPR and the object that you were using as the target, that was… had to be the same between the apps.
+Ralph: Well, what they need for these
+Ralph: large jobs is that, you know, Cray allows you, for example, to do a PPR
+Ralph: on the… at the L3 level for the first application, but then you could do a different PPR for the…
+Ralph: Socket level on the next application, and then you could do a rank file mapper for the third application.
+Ralph: So it allows you to just do… it's basically… it's doing process placement computation at the individual application level, not across the job.
+Ralph: And that's not how we do it, right?
+Aurelien Bouteiller @AMD: So, do they avoid oversubscribing with that method? They still take into account what's already allocated?
+Aurelien Bouteiller @AMD: I think we had the discussion before, and this was getting out of hands to do the full support of all the different cases.
+Ralph: Yeah, it's… I mean, you know, it's all software, right? I mean, it's certainly doable, what they're after.
+Ralph: it is just, you know, it's a significant rewrite of the RMAPS framework in Perte to do this.
+Ralph: Plus, we have to do a little change on the command line level.
+Ralph: Because, in terms of the processing, because we currently… Record the, placement directive.
+Ralph: Against the job, object, not against the app objects, and so that all has to be shifted.
+Ralph: And I guess the question is.
+Ralph: Doable, it's obviously doable, it's gonna take time before it happens.
+Ralph: This is only…
+Ralph: as far as I can tell, I mean, you know, look, we've had this for 22 years, nobody's ever asked for this.
+Ralph: So it's not like this is a… a huge… demand.
+Ralph: But… I guess, you know, the question is… the only other thing I can tell these guys is, well.
+Ralph: if you're gonna move Craig software over into the cloud, you're gonna have to do it with MPISH instead of OpenMPI.
+Aurelien Bouteiller @AMD: Yeah, that's kind of an unsatisfactory answer there, but
+Aurelien Bouteiller @AMD: Can we get away by just supplying a wrong file that contains all of the mappings hard-coded?
+Ralph: Maybe?
+Ralph: I'm not sure, because… You know, I plugged it for one sub-case.
+Ralph: like I say, there's just the difference in number, not… not the mapping algorithm itself.
+Ralph: My fear is that if I try and… and…
+Ralph: How do you want to call it, but just, you know, try and… and…
+Ralph: And minimize this, and just, you know, do a little hack around.
+Ralph: A, it's maybe difficult to maintain, and B,
+Ralph: I'm not sure how much easier it's really gonna be.
+Howard Pritchard: So let me understand, this is a feature, then, that, HPE is asking about?
+Ralph: No, HPE most certainly is not asking for it. This is Azure.
+Howard Pritchard: Oh.
+Ralph: They're trying to get people off of craze and into their cloud.
+Howard Pritchard: Okay.
+Ralph: But they've standardized on OpenMPI, and so that means they've got to transition these…
+Ralph: HPE command lines into, you know, perte command lines, and
+Ralph: That's where the problem's coming in.
+Ralph: Everything transitions fairly well, except for this problem of the, you know, where the mapping level actually gets done.
+Howard Pritchard: Why isn't someone from Google working on this, then?
+Ralph: Yeah, it would be nice.
+Howard Pritchard: I think that's a good question to…
+Ralph: Yeah, they, they, they, what they…
+Ralph: The latest thing was, hey, why don't we open an issue on this and see if somebody else will do it?
+Ralph: Well… you know, how many engineers do you have? Why can't you just do this? But,
+Ralph: I, I, I guess…
+Howard Pritchard: problem. It's just that I think it…
+Howard Pritchard: If they want that feature, they can have someone
+Howard Pritchard: Either a human or a, or an… A non-human add that capability.
+Howard Pritchard: That's… I mean, I don't… I see what the… what…
+Howard Pritchard: what they're talking about, or the other option, quelque, right, since they're trying to take business away from HPE, they wouldn't…
+Howard Pritchard: Wouldn't work.
+Ralph: Yeah, it, it…
+Ralph: It seems to me that's a reasonable thing to say, to ask, but I… so far, at least, they've been reluctant to step up to do it. They're hoping somebody else will.
+Ralph: I guess for me, the question was, is that even something that we…
+Ralph: want OMB to do. I don't see a negative to having the capability
+Ralph: And I, I, I'm a little… I'm like, with Aurelian, it…
+Ralph: it's not… again, you know, it's that competitive thing of… from OMP from being there for 22 years, you know, it's just like I…
+Ralph: I cringe every time I have to tell somebody, well, why don't you just use MPISH?
+Howard Pritchard: So, Ralph, have you gotten a memo about InPitch?
+Ralph: About… a memo about it? No?
+Howard Pritchard: Well, they got their funding cut up.
+Ralph: Oh, you're kidding!
+Ralph: Wow. I… well, I knew it was inevitable.
+Ralph: But, I didn't hear that, no.
+Howard Pritchard: So…
+Ralph: Wow.
+Howard Pritchard: I mean, there have been some efforts to try and find some money. I don't know if it was a Doge thing, probably it wasn't.
+Howard Pritchard: But, so…
+Howard Pritchard: hopefully impitch will remain a viable option. But I assume… I think the problem, though, is that when they,
+Howard Pritchard: even if they tried to use mPitch, unless Google is providing, like, a Hydra on steroids, or Hydra can do it, what are they going to use?
+Howard Pritchard: I bet Hydra can't do what this… this is probably a Cray launcher-specific feature.
+Ralph: I think it is.
+Howard Pritchard: Well, they have other problems.
+Ralph: Yeah.
+Howard Pritchard: Well, I don't see any problem with it. The only thing I would comment on is it looks like there's already all kinds of RAS activities going on.
+Ralph: Yes, there are.
+Howard Pritchard: So, that's like multiple things up in the air at once.
+Howard Pritchard: Yeah, that's not a lot of decision to know.
+Ralph: Yeah, well, yeah,
+Ralph: So there… there's this, as you know, there's this neuroscience project going on, and, to… to create a dynamic,
+Ralph: runtime environment.
+Ralph: and scheduler capability. And… They… and they're… they're using Perte as their, environment.
+Ralph: So, there are some… some things going on there. In particular, Barcelona's been integrating it with Slurm.
+Ralph: And so there are some… Some changes being made in the RAS slur module.
+Ralph: But they are…
+Ralph: It's a completely different API interface to the RAS thing, so in terms of just getting the regular allocation and running with Slurm.
+Ralph: It's having no impact on that, and I've been real careful to watch what they're doing to make sure it doesn't. In fact, they were putting something in
+Ralph: on today's PR that I had to tell them they couldn't do.
+Ralph: Because it would have changed the way,
+Ralph: you know, the way MPI run behaves under Slurm.
+Ralph: So, so we're gonna put… we're gonna put an MCA parameter on that, just say, you know, I understand why you need that change in behavior, but it can't be the default.
+Howard Pritchard: I see. None of this is going back into the 401 branch, right?
+Ralph: No, no, no, no.
+Ralph: No, it'll… this is all just… In Master, and…
+Ralph: I think they're hoping that we'll put it out as an official release, but it would absolutely have to be a 5 branch, because it's…
+Ralph: Having a completely elastic perte is something, I think, that… that people
+Ralph: eventually may want… I know the European Research Institutes want it in production.
+Ralph: But, but that that's… that's a lot of… of change in behavior. And so, even though it'll be on a switch, so it won't be the default.
+Ralph: It's a lot of change, and so, it'll need to be a 5.
+Ralph: But that's… that's a ways off. I mean, we've got quite a ways to go before we're, we're at that point.
+Ralph: Huh.
+Howard Pritchard: Okay.
+Ralph: And I think… I feel the same way about this.
+Ralph: I don't think that… The changing from job level to app level.
+Ralph: I guess I'm gonna put that out to you and others in the community to ask how they feel about it, but to me.
+Ralph: That feels kind of like a Herti 5.
+Ralph: And not a 4, because it's…
+Ralph: It's gonna be awfully hard to do that without introducing bugs.
+Ralph: and no matter how hard I try, it's impossible to test
+Ralph: every dimension of process placement. As you guys know, it's just, there's so many combinations
+Ralph: And so many input configurations that I just… it's impossible to test them all.
+Ralph: Huh.
+Ralph: So, so, I get the feeling, like, the answer is, yeah, we would welcome them, this happening.
+Ralph: maybe push back a little harder and say, Azure, if you really want this.
+Ralph: You really ought to put the manpower into it.
+Ralph: And do it.
+Ralph: Does that sound about right?
+Ralph: I mean, I realize the… yeah, I realize the manpower part of it is kind of more up to me than anything else. I don't think the community cares who does it, necessarily. But,
+Ralph: I just got off the phone with Jeff for a while, talking about, you know, how I might use AI a little better, and thinking, well…
+Ralph: You know, maybe this is something that I could try AI on and say, hey, help me to rewrite this code and see how easy it makes it, but that in itself will take time to learn.
+Ralph: And so,
+Ralph: I think that if… my… I think my approach is gonna be that, okay, yeah, we… we should…
+Ralph: We should say, yes, we support doing it, but…
+Ralph: I think I'm gonna push a little harder on them that, you know, you guys really ought to do this and contribute it, as opposed to waiting for me.
+Howard Pritchard: Hmm, fuck.
+Howard Pritchard: I'll find it to Nathan Yell.
+Ralph: There you go.
+Ralph: Hey, howard, on the releases,
+Ralph: I haven't made it to you guys' release manager meetings in a while, but…
+Ralph: are you still on track? I mean, you know, for…
+Ralph: I… I would… I would say, from the bugs I've seen, you probably don't want to release, Pimix
+Ralph: the current state of PIMX in your, your, OMPv6 release branch, you probably don't want to use that.
+Ralph: Without these other bug fixes.
+Ralph: And same for Perte, for that matter. They, they…
+Ralph: the people who are flagging them, I think, are all legitimate users that, would probably
+Ralph: Run into them pretty quickly.
+Ralph: Do you have any feel for what the timeline looks like on that?
+Howard Pritchard: Oh, I think we're still the proverbial one to two months away from RCs.
+Ralph: Okay.
+Howard Pritchard: Where is Mirror… Just a second.
+Howard Pritchard: What is the RC state for 6, 6-1-1?
+Ralph: We're on RC2, I'm convinced I'm gonna need to do an RC3.
+Ralph: I have not been hearing back about RC2. These bug reports are all coming back from, 600.
+Ralph: But they're still there. I mean, these are code paths that have not changed, so…
+Ralph: I'm working on my fixed one.
+Ralph: last night, and I'm looking at another one today.
+Ralph: But, it's all gonna… it's probably gonna be…
+Ralph: another week before I finish, catching up on the bug reports.
+Howard Pritchard: I see, okay.
+Howard Pritchard: I mean, what do we have here?
+Howard Pritchard: Well, we certainly, I would like, probably, for the 6… OMP6, to have,
+Howard Pritchard: PIMIC's, like, 611, if that's when it, so that would be… a good thing.
+Ralph: Yeah.
+Howard Pritchard: Okay.
+Howard Pritchard: But getting back to the Ezra thing, I… I understand what…
+Howard Pritchard: They must have quite an unusual MPMD thing going.
+Ralph: Oh, yeah, it's quite…
+Howard Pritchard: I mean, I can understand why someone might want that feature, so…
+Howard Pritchard: You know, it's just a question of who, who would,
+Howard Pritchard: Who would implement it? And also, probably, it'd be…
+Howard Pritchard: For the customer use case, it might be difficult to
+Howard Pritchard: anyone except for Azure or wherever else they're running this app, for them, apps, to actually
+Howard Pritchard: Ensure that the specific kind of cases they're wanting are actually working, you know, don't get broken.
+Ralph: Yeah, it's
+Ralph: It's like a… they've been hesitant to give me the actual command line on a copy-paste, just because…
+Ralph: of…
+Ralph: I guess there's things in there in the command line that somewhat identify the customer, I don't know.
+Ralph: But… I do know that it's, like, about 6 applications involved in this MPMD.
+Ralph: And, and I know that it's got a PPR and a… pardon me?
+Howard Pritchard: 6? Did you say 6?
+Ralph: Yeah.
+Howard Pritchard: That's crazy. Okay.
+Ralph: Yeah, it's quite enormous, and it involves rank-file mapping as well as PPR mapping, and the PPR mapping is
+Ralph: by two different… I think it's one's at the L3 level, and another's at a socket level.
+Ralph: And it's just… it's incredibly complex. And I asked him myself, I said, I cannot believe that that…
+Ralph: that command line exists today. Certainly it doesn't in Hydra.
+Ralph: So I can't believe it exists that way in HPE either.
+Ralph: But it seems like what they're doing is that there are
+Ralph: setups in HPE, like, where there's, you know, I.O. buffers and stuff, that they're having to replace with an application running as the I.O. server.
+Ralph: And, and that needs to run on, you know.
+Ralph: At the socket level on, you know, with some number per socket.
+Ralph: And then there's the, you know, et cetera, et cetera. So, I think they're stitching together, basically, what looks like a crate architecture, replacing a bunch of services with applications.
+Howard Pritchard: -Oh.
+Howard Pritchard: Hmm.
+Ralph: which is…
+Howard Pritchard: something from Argonne, or, I mean, if they've been running on something like Argon, or well.
+Ralph: Yeah, I… they're being very careful not to give me any even hints as to who the customer is, which is fine.
+Ralph: But that's why I think it's coming this really weird and complex application command line.
+Ralph: But anyway, alright, I will…
+Ralph: I will, see if I… hopefully I can get these two bugs fixed here fairly quickly, and then we'll do an RC3, and…
+Ralph: You know, if people can just smoke test it, we can… we can go ahead and get it released.
+Howard Pritchard: What are the two issues that you're trying to work on? So, I mean, is it… I saw something from someone with…
+Howard Pritchard: Pimix within the Slurm, plug-in.
+Howard Pritchard: Is that something you're looking at, or is that…
+Ralph: Yeah, it's… that's one of them, one I was gonna work on, now.
+Ralph: It's surfacing whenever we get a large enough
+Ralph: Payload in terms of,
+Ralph: node regex or, you know, PPN regex.
+Ralph: That we actually try and compress.
+Ralph: And then, you know, his proposed solution was to disable… wound up just disabling compression, which is not an acceptable solution.
+Ralph: But the problem isn't where he thinks it is. It's… it's somewhere else, and so…
+Ralph: But he gave me the key piece of information, finally, this morning, and so now I have an idea of where to look.
+Ralph: But, it's also possible the bug is in the Slurm plugin and not… not in Pimix.
+Howard Pritchard: Yes.
+Ralph: So.
+Howard Pritchard: And what was the other… what's the other issue? Is it this clarif… no.
+Howard Pritchard: update Python?
+Ralph: No, the other… the other issues are not on GitHub. They are… they are email issues.
+Howard Pritchard: Okay. But…
+Ralph: Unfortunately, but they are, there's a bug in the command line processor.
+Ralph: For, rank file.
+Ralph: Where we, if the file name to the rank file has a dash in it, apparently, it's, it's being rejected.
+Ralph: Which I think I fixed, but I… I need to just verify that it is already fixed, and it doesn't…
+Ralph: Or else I need to fix it.
+Ralph: But I could swear I dealt with that, but
+Ralph: I need to… I just need to double check. And then the… The other one…
+Ralph: I wouldn't hold it up for this, but it's actually a perte problem.
+Ralph: If we… if the, debugger guys ask us to stop on exec,
+Ralph: We're not… we're not stopping.
+Ralph: And I read something weird. We… there's a… you use a ptrace command to stop.
+Ralph: When you do the exec.
+Ralph: And, and… and we're doing…
+Ralph: He's, you know, he's… he's running, 128 ppm.
+Ralph: And so we're using threads to, to launch… actually fork exec the individual procs at that rate, so we get them out faster.
+Ralph: And I read something, and I didn't have time to dig deeper into it.
+Ralph: But something about Petrace does not like being called.
+Ralph: In a threaded environment.
+Ralph: Which sounded weird, but…
+Ralph: I need to explore that, because, you know, it… it…
+Ralph: If that's the problem, that would explain what he's seeing, because…
+Ralph: Because we are, we are definitely launching under threads. We're using threads at that point.
+Ralph: And, and so Ptrace is being called in a bit of a race condition, but it gets called in different threads.
+Ralph: And, you know, because we fork.
+Ralph: into a new thread, then you call ptrace and exec in that thread.
+Ralph: But what I saw in the… in the,
+Ralph: search results, looking on Google, is that P-Tracer…
+Ralph: and again, I need to look at this more carefully, but it said that T-Trace does not like being called
+Ralph: In a single process, In multiple threads simultaneously.
+Ralph: That you… you have to do it in a single-threaded environment.
+Ralph: Then you can have… you can call it multiple times, but you can't have them in separate threads and running.
+Howard Pritchard: cut.
+Ralph: So, if that's the case, the solution is just to say, hey, if we're doing stop on exec.
+Ralph: don't let ODLS… the ODLS subsystem… don't let it do thread… use threads, just, you know, do it sequentially to launch the individual procs. But…
+Ralph: I haven't had time to go back and re-read that to make sure I understand it, and then try it.
+Ralph: So those are the remaining bugs that are out there that I need to look at.
+Ralph: Hopefully they'll be quick.
+Ralph: Alexa, I wouldn't hold up release on the P-Trace one.
+Ralph: Hopefully it's just something simple like, hey, turn off the threads.
+Ralph: But if it's anything more than that, I wouldn't hold up on that.
+Howard Pritchard: I see.
+Howard Pritchard: Well, we'll certainly test the… I'm moving the shots to the RC2.
+Howard Pritchard: Or, I'll be Maine and…
+Howard Pritchard: Sick, so at least we'll smoke test that.
+Ralph: That'd be good.
+Ralph: Okay, well, I'll keep you posted, but hopefully it's not a… we won't be your,
+Ralph: The cause of any further delay.
+Howard Pritchard: Okay, thank you.
+Howard Pritchard: You might want to let the Azure people know about the impeachment memo.
+Ralph: Yeah, that's a… that's a shocker. When did that come out?
+Howard Pritchard: about a month or so ago, Ken… Ken Raffinetti moved off to, Cornellis.
+Howard Pritchard: Oh. Because of that funding situation. I think the only people… only person who's… has some funding is HUI.
+Ralph: Huh.
+Ralph: H.
+Howard Pritchard: But they're looking for ways to fix this problem, so it will probably get fixed, but it just shows
+Howard Pritchard: That development model had that vulnerability, right?
+Ralph: Yeah.
+Howard Pritchard: kind of center development source and all these vendors circulating around.
+Howard Pritchard: Relying on that, and so their centralized planning has its disadvantages at times.
+Ralph: Yeah, it does. It does. Interesting.
+Ralph: Okay. Well, I'll be interested to ask the para station and the neuroscience guys, because…
+Ralph: Their, their project was,
+Ralph: Well, I guess their project is, yeah, they're using Flux.
+Ralph: But, but they are still…
+Ralph: Actually, I guess the neuroscience one, it moved over to OpenMPI.
+Ralph: Because we had a talk with Dominic yesterday, he was on the call.
+Ralph: And, and… They are… they have moved to using OMPI.
+Ralph: Because of your sessions work, Howard. They wanted to be able to work with that.
+Ralph: And the fact that we had,
+Ralph: better PIMX integration, and they need to use the, some of the PIMX, functionality.
+Ralph: But the para station guys are still on MPISH, and they've been fighting a battle, or had been fighting a battle with Argonne about maintaining PIMIC support in MPISH.
+Ralph: Oh.
+Howard Pritchard: Yes.
+Ralph: Because the, the MPISH guys wanted to drop down, or did drop down to PMI1. They don't even support PMI2 anymore. It's just PMI1.
+Howard Pritchard: Nope.
+Ralph: And and that was causing some problems.
+Ralph: But, alright. Well, anyway, it'll be interesting to talk to them and see how they're working through that.
+Howard Pritchard: Yup.
+Howard Pritchard: Oh well. Okay, talk later.
+Ralph: Right, thanks guys.
+Howard Pritchard: updates. Alright, take care.
+Ralph: Take care, everybody.
+Aurelien Bouteiller @AMD: Bye-bye.

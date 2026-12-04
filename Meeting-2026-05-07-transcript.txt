@@ -1,0 +1,443 @@
+Source transcript 1: ../2026-05-07-meeting-May/GMT20260507-145507_Recording.transcript.vtt
+
+Dude…
+Ralph: Hmm.
+Ralph: Yeah, sorry about that.
+Sonja Happ (ParTec): Hello?
+Ralph: Hey, Sonya, how are ya?
+Sonja Happ (ParTec): Good. How are you?
+Ralph: Oh, hanging in there.
+Sonja Happ (ParTec): The usual madness.
+Ralph: Yeah, it is.
+Ralph: Somehow, it never seems to, be simple.
+Sonja Happ (ParTec): Nope.
+Ralph: See, that was… February 27th.
+Ralph: Goodness, there's been a lot of changes.
+Ralph: Okay.
+Ralph: But we can go ahead and start. I'm not sure who's on the iPhone?
+Ralph: Either way.
+iPhone-DX3GXN6E0DXP: That is Howard, and I don't know why I can't change that.
+Ralph: Well, that… that's okay. I just was… was curious.
+iPhone-DX3GXN6E0DXP: Yeah, I know, it sounded kind of irritating. I have no idea where it got that number, either.
+Ralph: Yeah, who knows? It's a… It's a little crazy.
+Ralph: Well, let's see, that was just last week, so we did all of that.
+Ralph: Clear pass, fix messaging problem. Okay.
+Ralph: So, just…
+Ralph: quick recap of things. I don't know how much we really have today, other than we wanted to make sure people were aware of all the changes.
+Ralph: That are in the release candidates.
+Ralph: There's a… there's a couple of them that are… that are kind of critical.
+Ralph: You know, in Pimix, in particular, there's a… there's a messaging problem in the communication logic.
+Ralph: I… you won't see it, I think.
+Ralph: in, typical use, like, you know, MPI run kind of use.
+Ralph: But if you have a server that connects to another server, then the problem is that
+Ralph: When messages come in.
+Ralph: If a server issues a message to the other server, so server A sends a message to server B,
+Ralph: And it… it'll post a receive, waiting for the reply from server B.
+Ralph: That gets done on a tag that's dynamically generated, and all the dynamically generated tags start with the same number. They're… they're unique to each, or each numbering is unique to a peer.
+Ralph: But they all start with the same number.
+Ralph: So then if, while it's waiting.
+Ralph: Some other process sends a message to the server.
+Ralph: That dynamic tag will start with the same number.
+Ralph: As the other one did.
+Ralph: It's just coming from a different peer. Will the matching logic
+Ralph: Wasn't looking at the pier, it was only looking at the tag number.
+Ralph: And so, in that scenario, it will deliver the inbound message from the second client.
+Ralph: To the wrong place.
+Ralph: So I fixed that. I mean, it wasn't a big fix, it took a little while to chase it down, but…
+Ralph: All I had to do was add in that, it not only had to match the tag, but it had to come from the same pier.
+Ralph: But that fix is in there.
+Ralph: There's also the, restoration and repair of the Omnipath support, we've been generating the
+Ralph: Security, token for them for a long time. And… They hadn't been maintaining it.
+Ralph: So, it had some bit rot.
+Ralph: A guy at Cray ran into it, and he didn't realize he had an Omnipath device in.
+Ralph: In his system.
+Ralph: But, there's been some confusion between the devices, because Intel, as you guys probably know, Intel spun out
+Ralph: the Omnipath, product, into… with Cornelis, But…
+Ralph: They retained control over the driver for it, and they also reused the PCI IDs.
+Ralph: So, so they're Ethernet… product.
+Ralph: reports… As if it was an omnipath ether… or, fabric cart.
+Ralph: just looks exactly the same, reports exactly the same as far as PCI is concerned.
+Ralph: So, so I worked… I actually had fixed it so that the bug was fixed, and…
+Ralph: You know, the fact that it got… it gets confused when there's an Intel Ethernet card in really doesn't make any difference. All it's doing is setting an NVAR, so it doesn't hurt anything.
+Ralph: But I took the component out because there was nobody maintaining it. There was no way to verify that, in fact, it was still working properly.
+Ralph: Cornellis came back and asked that we replace… we put it back in, and they tested it, and they swear up and down they will maintain it going forward, so, it's back in 611.
+Ralph: And then there were the Python bindings were… had some… had some…
+Ralph: Breakage in them, or at least some incomplete implementation might be a better way to put it.
+Ralph: And, and so… We updated those,
+Ralph: Jakob from Czechoslovakia and I, collaborated and got those updated. So that's in there.
+Ralph: And then there's a few minor fixes here and there.
+Ralph: in the, standard in, support, that kind of stuff. So, but, but nothing.
+Ralph: terribly major.
+Ralph: But, but… hey, Philippe.
+Ralph: But Philippe has reported that he's seeing a problem with, with Slurm when he tries to use it. We were just talking about 611, and I was going over what some of the major changes, issues were.
+Felip Moll (SchedMD-Nvidia): Okay, I lost the… I didn't find the link for this meeting, so sorry for being late.
+Ralph: That's okay.
+Ralph: So, when Philippe has time to hopefully try and…
+Ralph: I'm so sorry, I couldn't get to mute in time.
+Ralph: The,
+Ralph: when Philippe has time to chase it down more and slurm, I can't reproduce it here.
+Ralph: But, hopefully we'll… we'll get that fixed up, and and then we'll be able to move on.
+Ralph: I haven't heard anybody else, so…
+Felip Moll (SchedMD-Nvidia): I don't know, Ralph, if you look into that anymore. I try… I didn't have more time, but I… my plan is to focus on that in the next days, but I'm reproducing that all the time, so it's not something random.
+Felip Moll (SchedMD-Nvidia): Okay. It happens every time with PMIX abort, and that crashes as normal step D.
+Felip Moll (SchedMD-Nvidia): with the back trace that I just sent, so…
+Ralph: Yeah.
+Felip Moll (SchedMD-Nvidia): Yeah.
+Ralph: Yeah, I… like I said, I don't know how to make sense of that, because the only way you can get into that conflicting code segment is if you call deregister end space, and…
+Ralph: You're not doing it. No.
+Ralph: So, I… I don't know what to make of it.
+Ralph: But, like I said, I can't reproduce it. Everything… even when I…
+Ralph: You know, stripped back to the same kind of
+Ralph: Sequence of calls that your trace is showing.
+Ralph: I don't have a problem.
+Felip Moll (SchedMD-Nvidia): I try it with PRT, and I cannot reproduce it there, so it's… It's a slurum code path.
+Ralph: Yeah, and I…
+Ralph: The only thing I could think of is, and I won't take everybody else's time with this, but I'll just pass it along real quick, is…
+Felip Moll (SchedMD-Nvidia): Oh.
+Ralph: I know you do… you said you handle the abort call path, and in there, you do… you basically do a thread shift over into another slurm thread and call finalize.
+Felip Moll (SchedMD-Nvidia): Yes. Alright.
+Ralph: So, the only thing I can think of is, if you're getting into finalize before that abort function has time to fully return.
+Ralph: You know, that could cause some problems.
+Felip Moll (SchedMD-Nvidia): That's possible, though. That's possible.
+Ralph: But I, I, I, I don't know.
+Ralph: I don't know why it would hit where it says it hits, but.
+Felip Moll (SchedMD-Nvidia): Boom.
+Ralph: It could be that by that, you're just corrupting memory, and it's just hitting somewhere random.
+Ralph: But anyway, that's the only thing I could think of offhand.
+Felip Moll (SchedMD-Nvidia): Because, how many days do we have?
+Felip Moll (SchedMD-Nvidia): change that and fix that before PM makes it released.
+Ralph: as long as it takes. I mean, there's no point in releasing if it's breaking you that badly, so…
+Felip Moll (SchedMD-Nvidia): Okay.
+Ralph: I mean, obviously, if it took a year, well, we might reconsider, but…
+Felip Moll (SchedMD-Nvidia): Yeah, but we have one week, for example.
+Ralph: Oh, yeah, yeah, sure, sure.
+Felip Moll (SchedMD-Nvidia): So I will… I will try to dig more into that, try to provide another reproducer, if I can, and just stay in contact with you, and…
+Felip Moll (SchedMD-Nvidia): Let's see if we can find it out.
+Ralph: Okay, yeah.
+Ralph: I think there's been a few more, changes since I put out the release candidate,
+Ralph: Yeah, there's been… there's been, one of any importance, so I'll be bringing that over into the release branch, but…
+Ralph: It doesn't… it's not a major one.
+Ralph: Okay.
+Ralph: On the perte side of things,
+Ralph: There, likewise, were a couple of significant changes
+Ralph: and then I found a couple more…
+Ralph: that, over the last few days, as I was working on things that, that are likewise, significant problems.
+Ralph: And need to be dealt with.
+Ralph: But,
+Ralph: So, the big things that were in there is that we had to change the PBS launch support
+Ralph: Because the TM Library, at some point in the last 2 years,
+Ralph: They decided to distribute their own copy.
+Ralph: of the,
+Ralph: of the system libraries. So they've got their own libcrypto, and their own lib SSL, and a few other goodies.
+Ralph: That they're sending along, and so they build against those
+Ralph: They're… oh, against their copies. But then, when we link against it, of course, we have… our own
+Ralph: Components that link against those libraries, too, and they're linked against the system libraries, so…
+Ralph: As a result, we wind up with library confusion.
+Ralph: In the system. So, we had to…
+Ralph: stop linking against the TM library, and instead use a, PBS RSH wrapper.
+Ralph: And, and just do that instead. So, it's just a command line-based interface instead of a library-based interface for launching under PBS.
+Ralph: But that… that's a critical change, because otherwise, if people are using PBS,
+Ralph: From the last couple years, they're gonna run into… Oh, randomized.
+Ralph: failures.
+Ralph: Because of the library confusion.
+Ralph: The other big change was I… I revamped the heterogeneous node, support.
+Ralph: And, I talked to some of the system admins that I've worked with over the past.
+Ralph: And, and got some feedback on it, and they were all
+Ralph: Supportive of making the change.
+Ralph: But it, we basically now treat the system as heterogeneous from the beginning.
+Ralph: And, and simply deal with it.
+Ralph: So people don't have to tell us it's heterogeneous, because we're seeing more heterogeneous systems, and and, you know, users are constantly
+Ralph: Saying, hey, something isn't working right, because they've got some weirder heterogeneous system that we weren't prepared for.
+Ralph: And what we were doing before would fail. And so it was like, you know, forget it. We'll just… we'll just do it the hard way.
+Ralph: And, and so I, I revamped things. They've all tested it and said, yes, this now works.
+Ralph: Without having to tell the system it's heterogeneous, and and life is good again.
+Ralph: The only thing that had changed was that
+Ralph: It now inverted the command line logic, so rather than having an option that said, hey, this… we have hetero nodes, now we have an option that says, hey, we have uniform nodes.
+Ralph: In case you want to skip the heterogeneous logic, I don't know why you'd care.
+Ralph: But if somebody wants to, and they… and they know for sure.
+Ralph: That all their nodes are uniform. They can… They can declare it.
+Ralph: The only catch, and this is where we ran into all these problems, is that uniform means not only it's the same hardware.
+Ralph: It also means that you have
+Ralph: been allocated the same CPUs on every node.
+Ralph: So, if you've got some kind of a scheduler or system on there.
+Ralph: that's allocating different CPUs, for example, sharing nodes.
+Ralph: You do not have a uniform node system. You have a heterogeneous system.
+Ralph: And that's what was burning us. So, so that's what got changed.
+Ralph: Got tired of hearing about it. Gee blunt.
+Ralph: So, let's see, the other changes in here, were all fairly, you know, esoteric.
+Ralph: The… since the… Release candidate went out.
+Ralph: The… The biggest change… let me see if I get it right here as to where I was…
+Ralph: Switch to launch support, there it is.
+Ralph: Let's see, we did not bring over… we have commits going into Per Te Master that are dealing with extending and shrinking, the DVM. Those have not come in, or won't be coming in.
+Ralph: To the… To the, release branch.
+Ralph: There was a change in the configure logic. Apparently, there were some types of
+Ralph: Of, systems where, the configure logic was having a problem, because there's some local-dependent,
+Ralph: Configure option in there.
+Ralph: George Basilica fixed it over in OpenMPI, and I ported it over here.
+Ralph: The default mapper modifiers were not getting into the jobs, so I fixed that.
+Ralph: And, oh, and the command line MCA parameters were not getting,
+Ralph: processed early enough, and so they were not actually getting into perte or, the per TEDs.
+Ralph: To affect them, so I had to fix that. So that was all fixed since the release candidate went out.
+Ralph: I don't know, I think Perte might need a new release candidate because of those changes.
+Ralph: Just to make sure that we didn't break anything in the mapping in particular.
+Ralph: But… But I'll pro- so I'll probably do that.
+Ralph: And that's really… all that's been going on, there's a…
+Ralph: Ton of stuff happening, in the…
+Ralph: You know, in terms of looking at things,
+Ralph: Norbert couldn't be here today, so we're not going to talk about his
+Ralph: Issue that he filed, but he had questions about the group operation.
+Ralph: And when we had our meeting yesterday for the
+Ralph: dynamic operations, that came up again, and so he and I are gonna talk, I guess, on Monday.
+Ralph: about it, because I don't want it to wait another month, to be discussed.
+Ralph: But it kind of got into the… and this is maybe something that we might want to talk briefly about, is,
+Ralph: What he's asking about is… If an application Inappropriately uses a collective operation.
+Ralph: For example, say I have a fence call that involves procs A, B, and C.
+Ralph: But PROC D calls fence and passes A, B, and C.
+Ralph: That's gonna mess things up, where the,
+Ralph: the runtime's gonna think… if Proc D calls it before, say, Proc C does, the runtime's gonna think the fence is complete, and…
+Ralph: respond to that, but Prox C actually has not participated yet.
+Ralph: If A, B, and C have already participated, Proc D's gonna hang, because it's waiting for some response that's never gonna come, because
+Ralph: The fence was already completed.
+Ralph: So the question became… that he's asking is, should Pimix be responsible, or take a role
+Ralph: catching those kind of programming errors and returning an error code. So, in the case of the fence.
+Ralph: We would check to see, is D actually part of the fence it's calling? If it's not, it would return an error.
+Ralph: Rather than allowing the fence to actually be entered.
+Ralph: You know, I kind of see it both ways. I mean, it's kind of a, well.
+Ralph: You know, how much do we protect people from being Making mistakes.
+Ralph: On the other hand, it, you know, it adds
+Ralph: And we start talking especially about more complicated, collective operations, like Connect and Group and stuff.
+Ralph: Those checks start to get fairly complicated.
+Ralph: So…
+Ralph: So, I guess I'm looking for input, is, you know, do we take advantage… do we take that role, and if so.
+Ralph: You know, how far do we go?
+Aurelien Bouteiller @AMD: My opinion is that we don't have to.
+Aurelien Bouteiller @AMD: Like you said, this is, this is user error.
+Aurelien Bouteiller @AMD: If we can be helpful, we should. Like, if we can just check the input arguments and verify locally that this is wrong, who can return that this is wrong.
+Aurelien Bouteiller @AMD: If it requires making it slower, or making…
+Aurelien Bouteiller @AMD: or making the algorithm very complex, I say we don't do it.
+Ralph: Yeah, it's… Kind of my leaning too, Aurelian. I mean, the fence one is really easy.
+Ralph: the, the group and the connect ones,
+Ralph: They start getting a little harder.
+Ralph: And I don't know, I guess I look at it and go, maybe there's some obvious stuff we could pick up, like, hey, this is obviously wrong.
+Ralph: And report that back, but some of these subtle things that Norbert was asking about,
+Ralph: Can be… Pretty hard for us to do anything about.
+Ralph: Anybody else have an opinion on this?
+Sonja Happ (ParTec): I would agree to…
+Sonja Happ (ParTec): catch the simple cases, at least, because it really helps on the user side to detect errors early on, if the interface says, okay, sorry, you're asking me to do something, I… doesn't really make any sense.
+Sonja Happ (ParTec): But I also understand if things start to get really complicated and need additional synchronization and exchange of information, then probably…
+Sonja Happ (ParTec): Yeah, or even if we just make a… have, like, an idea that something may not be right, we could, maybe in the debug mode, issue a warning message so that perhaps…
+Sonja Happ (ParTec): Something may be wrong in the processes you put in that group, because we may have an idea that things may not be consistent eventually, but we cannot be 100% sure, so that users in debug mode at least, have a chance to get help and a hint on why their program is not working the way they intend to.
+Ralph: Okay.
+Ralph: I guess, one of the things that it would probably require, at least on the more complex, Collectives.
+Ralph: And this was something that Norbert and I, sort of kicked around on the, on the issue he filed.
+Ralph: Was it… Right now, on a… on a… on a collective… We tell you…
+Ralph: The arguments like, you know, what procs are supposedly involved in this collective.
+Ralph: But the local server doesn't tell you
+Ralph: Well, it doesn't necessarily tell you. I have to think about whether it does or doesn't on some cases, but it doesn't generally tell you precisely which local procs actually participated.
+Ralph: It tells you how many, but it doesn't tell you exactly who.
+Ralph: So…
+Ralph: If the runtime is going to participate in this and try and debug, or help with debugging such things.
+Ralph: It needs to know exactly who participated, not just how many.
+Ralph: If that's… Something we want to do, we'll need to have a new attribute.
+Ralph: And the server will have to be modified to…
+Ralph: to pass up, you know, these are the local procs that actually did participate.
+Ralph: I don't have a problem with doing that, it's just, you know, it's just…
+Ralph: an FYI, and if people want to comment on that, is to, you know, do we want to do that? Add another attribute for that purpose.
+Aurelien Bouteiller @AMD: would that scale? Like, this is already local parks, or that's the full list of all parts?
+Ralph: I… I… I… you… my headphone was breaking up a little bit. What was that again?
+Aurelien Bouteiller @AMD: I was asking if it is scaling. If it is only local parts, that's probably okay, although unnecessary.
+Aurelien Bouteiller @AMD: But if it is older parks, the full list, this is not scalable.
+Ralph: Yeah, well, that would be the thing, is…
+Ralph: You know, if you had 100,000 procs participating because you had a wildcard rank on an end space.
+Ralph: You know, do you really want to send 100,000 process identifiers around.
+Ralph: I mean, one possibility is we do have this,
+Ralph: local rank, rank values, you could…
+Ralph: indicate, with a namespace and the PIMICS local rank.
+Ralph: Or, I think that's what it's called, or rank local, something like that. Anyway.
+Ralph: That indicates that all of the procs in that namespace local to this node participated.
+Ralph: It would then be up to the runtime to be… to be able to know, well, okay, those… these four PROCs are the ones that were on that node, and therefore they've… those four PROC IDs participated.
+Ralph: That would make it a little more scalable. You'd be getting one PROC ID from every node… participating node. Would that make sense as an alternative?
+Aurelien Bouteiller @AMD: Yeah, that values is the factor, but that might not valueize the whole problem, right?
+Ralph: No, it's still scaling by…
+Ralph: But… but, you know, we still have… every server is still participating, right? Because it has to… it has to communicate back how many local procs participated, so we're adding
+Ralph: You know, potentially one… PROC ID to that message.
+Aurelien Bouteiller @AMD: Okay, that's not too bad, yeah.
+Ralph: Well, maybe that's what I'll… I'll propose back, is… is that we…
+Ralph: We provide the list where the list is incomplete, in the sense that, you know, it's not every local process from that namespace is participating, and we have to give you the list.
+Ralph: But we…
+Ralph: if it's… if they are all participating, we just give you the one ID with, you know, this local rank,
+Ralph: Value.
+Ralph: And maybe… would it make sense… it's a little complicated, because the server's doing this.
+Ralph: We could try and say we only do it in debug mode.
+Ralph: But that means… that might be problematic. For example, if you were on a Slurm, or probably a Partech, a parastation system.
+Ralph: That server's sitting in the host environment.
+Ralph: Having them
+Ralph: re-enable it, or reconfigure Pimix to be in debug mode and then restart, that's probably not a viable thing to do.
+Sonja Happ (ParTec): Probably not. This is rather something for debugging systems.
+Aurelien Bouteiller @AMD: One remark is that for the MPI applications, you would not do any of that, right? You would check only for easy things to check.
+Aurelien Bouteiller @AMD: Sure. And if we need deeper understanding, we would use the profiling tool, an external tool, to do post-mortem analysis.
+Ralph: That's true.
+Ralph: That's true.
+Ralph: Yeah, well, I'll tell you what, this is all good feedback.
+Ralph: Let me talk to Norbert a little more, because I… I haven't had a chance to talk to him to find out more about exactly how he ran into this.
+Ralph: And, you know, what's motivating this, this request?
+Ralph: So…
+Ralph: Let me talk to him. We… it sounds like we have some idea of how we might address it. It's just a question of, is this really the right avenue to take?
+Ralph: And, and how far do we go? And then how does, you know, how does it really fit in with
+Ralph: what I'll call more standard debugging tools.
+Ralph: And, and profiling, tools.
+Ralph: And is it really adding anything?
+Ralph: So I've made some notes.
+Ralph: I'll, and I appreciate it. I will talk to him about it.
+Ralph: I guess that's all I've got.
+Ralph: Does anybody have anything else? Like I said, I don't have a timetable for when these releases go out. I…
+Ralph: I know I have violated what I said before, that I would not be doing any more releases. I,
+Ralph: Unfortunately… Yeah.
+Felip Moll (SchedMD-Nvidia): And Raf, this is what I wanted to ask, just an update, or what… where are we now?
+Felip Moll (SchedMD-Nvidia): With releases, with versions…
+Ralph: Well, I… I,
+Ralph: Where we are is that I'm in a hell of a lot of trouble with my family.
+Ralph: And, and I have to figure out how to get out of it. But I'm kinda caught.
+Ralph: Because… There are companies out there who are depending upon these fixes.
+Ralph: And are… and are waiting on them to get out there.
+Ralph: But if I don't do the release, nobody else is gonna do it.
+Ralph: I've yet to get anybody to volunteer to help with it.
+Felip Moll (SchedMD-Nvidia): I asked Insight NVIDIA in a couple of groups, but a lot of them told me they don't have
+Felip Moll (SchedMD-Nvidia): Resources for commitment now, so…
+Ralph: Yeah.
+Ralph: That's what I got from… that's what I've gotten from every company.
+Felip Moll (SchedMD-Nvidia): Okay.
+Ralph: You know, so don't… don't feel alone, and, you know, and I…
+Ralph: I do grok it. I confess, I…
+Ralph: I… I do grind my teeth a little when… you know.
+Ralph: Companies that are in the hundreds of billions of dollars of valuation can't afford a quarter of a person to take this on, but…
+Ralph: But I know the politics. I've been in the boardroom of a couple of companies, and I do know these politics very well.
+Felip Moll (SchedMD-Nvidia): Yeah, and also, and also, since other MPIs… MPACH,
+Felip Moll (SchedMD-Nvidia): Drop it supports for PMI2, and now sticks to PMI1, and doesn't want to go for PMIX.
+Felip Moll (SchedMD-Nvidia): Yeah. I just wrote them in the mailing list, and they say PMX is too complicated, PMI2 is…
+Felip Moll (SchedMD-Nvidia): too much, and they don't have resources, so they stick to PMI-1.
+Felip Moll (SchedMD-Nvidia): And this is also Intel, right? Because Intel is based on NPACH.
+Ralph: Right.
+Felip Moll (SchedMD-Nvidia): And then, OpenMPI doesn't support PMI2 or PMI1 anymore, and they support only PMIX, so we are in a kind of weird situation here.
+Sonja Happ (ParTec): So for Ampage Pimix support, you are right, they are not…
+Sonja Happ (ParTec): super excited about Pimix, that is certainly true, but they can be convinced. So I'm doing a lot of efforts in getting the PIMEX support, or keeping it up to date and keeping it alive, so it's not deprecated or anything. It works, and it's maintained also in Ampage.
+Sonja Happ (ParTec): So it got spawn support recently… oh, not recently.
+Sonja Happ (ParTec): some time ago, in one of the last releases, they added PIMX spawn support. They added support for PIMX p-sets in the MPitch 500 release, so it's not like they…
+Felip Moll (SchedMD-Nvidia): But they don'.
+Sonja Happ (ParTec): Cross out the pimics.
+Sonja Happ (ParTec): But they don't like it too much, but they can be convinced to add new features related to Pimix if you have good arguments, so it's not… not really a no-go for them to… to support Pimix.
+Aurelien Bouteiller @AMD: And for us, that…
+Sonja Happ (ParTec): Sorry.
+Aurelien Bouteiller @AMD: My understanding from a long time ago is that PMIX could emulate PRI1.
+Aurelien Bouteiller @AMD: Is that not the case anymore?
+Sonja Happ (ParTec): I'm sorry, I had a break in the audio, could you please repeat?
+Aurelien Bouteiller @AMD: a long time ago, PMIX could emulate PMI-1. Is that not the case anymore?
+Sonja Happ (ParTec): No.
+Sonja Happ (ParTec): Not that I know.
+Ralph: Yeah, the…
+Ralph: I mean, the Pimix issue with those guys is not a technical one. It's a personal one, and I've… I've had the conversations with them about it over the years.
+Ralph: But, but there's… there's no resol… no way to resolve it. It's… it's just, you know…
+Ralph: And I understand. I mean, you know, the guy that's there that takes care of PMI support,
+Ralph: you know, felt that Pimix came along, and… and…
+Ralph: basically tried to supplant it. And, you know, it's his baby, and he feels very strongly that
+Ralph: That, you know, people should have just used what he did.
+Ralph: And… and that's… that's fine. I understand.
+Ralph: But there's no way to get around it. I think what's gonna happen between us turkeys.
+Ralph: And I've had this conversation with Ken.
+Ralph: Is that, their funding continues to drop.
+Ralph: And…
+Ralph: And so, at some point, they're gonna have to make a decision about how much they support MPI, and how much of the money they're gonna use to support PMI-1.
+Ralph: And… I think at some point, you know, PMI1 support's going away, but it's probably another year or two.
+Ralph: As their budget continues to drop before that, that, that squeeze point hits.
+Ralph: So… So I think, I think the answer is just, you know, we…
+Ralph: stay the course. I think that there's, you know, I know HPE is using the PIMIC support, they're MPISH-based.
+Ralph: I know Parastation MPI is using it. I know others are using it.
+Ralph: I just… I wouldn't worry about it. I think it'll be a… it'll be a battle, and I apologize for that. I'm sorry that that's the situation.
+Ralph: But I think you have to keep it in there, because it's probably only a couple years off before PMI1 goes away.
+Ralph: That's my best guess.
+Sonja Happ (ParTec): I haven't heard anything that MPitch plans to toss Pimix, so, maybe they keep both alive, and for Pimix maintenance in MPitch, also Partech is doing a lot of work there to support the people from Argonne.
+Ralph: Cool.
+Felip Moll (SchedMD-Nvidia): Okay, and in what relates to PMIX.
+Felip Moll (SchedMD-Nvidia): There will be releases, and things continue.
+Sonja Happ (ParTec): Yes, yes, even in the latest Impage 500, which was released, in February or so this year, they had significant additions to their PIMX support, so…
+Sonja Happ (ParTec): in the day it's bought for Pimix PSATs and, other minor…
+Sonja Happ (ParTec): fixes and enhancements also in PIMEX.
+Sonja Happ (ParTec): So I know that there is a person in Argonne who's not very favorable of Pimix, that's what they say, but when you poke them and just submit a PR to ask them, okay, can you enhance this, add this feature, they can be convinced to do this. And they do this, and they release this, so it's going on.
+Sonja Happ (ParTec): It's not frozen and, the only thing that they do is PMI-1. This is not true.
+Felip Moll (SchedMD-Nvidia): Okay, okay.
+Ralph: Yeah, as far as Pimix releases are concerned,
+Ralph: You know, I'll do them when corporations tell me that, well, we've got something critical and we really, really need it fixed.
+Ralph: But otherwise, if it's minor things, or just, you know, a bug fix that a user reported, and it's kind of like a, yeah, okay, we fix it.
+Ralph: I probably won't.
+Ralph: Cause, cause I gotta… I gotta slow it down.
+Ralph: And so,
+Ralph: you know, I'm gonna rely on you guys to tell me, you know, when it's something that, gee whiz, we just absolutely have to have it, and rely on your… your… your discretion to not tell me that unless it really is.
+Felip Moll (SchedMD-Nvidia): Okay.
+Felip Moll (SchedMD-Nvidia): That sounds… good.
+Felip Moll (SchedMD-Nvidia): And, for now, we keep on PMIX6.
+Felip Moll (SchedMD-Nvidia): There is no plan to release 7.
+Ralph: No, there isn't. I think that what we've got is fine as a 611.
+Ralph: You know, I could see perhaps a 6.2 at some point, depending on what gets changed, but I don't see any…
+Ralph: drivers to a 7.
+Felip Moll (SchedMD-Nvidia): Okay, that sounds good. So, because I want to know where to focus, no?
+Felip Moll (SchedMD-Nvidia): Yeah. So I will stick in this norm with PM86 and dedicate the efforts Good check.
+Felip Moll (SchedMD-Nvidia): on this version.
+Felip Moll (SchedMD-Nvidia): And I guess that new big fitters will not happen, so… because we will not have a PMIG 7, for now.
+Ralph: Yeah, I think… So, Pimic 6 has got
+Ralph: all the things we talked about in terms of… Yes.
+Ralph: doing the, you know, thread shifting all the APIs.
+Ralph: And dealing with the server up calls, not having to, you know, thread shift before returning, that kind of stuff.
+Ralph: All of that's been done, which I would consider to be the major changes, and that's what drove 6.
+Ralph: But, I think we've… we've got all that done. I don't think, you know, even, like, the,
+Ralph: error detection that Norbert's talking about, I don't see that as…
+Ralph: Requiring a new… a major release change, that would be a minor thing.
+Ralph: Because it doesn't change functionality, it doesn't change how you use it, it just returns an error code when certain things are true.
+Ralph: So, I don't see that… I don't know of anything that's really gonna make a big difference, as much as it did when we restructured the server up calls and stuff.
+Felip Moll (SchedMD-Nvidia): Right, okay.
+Felip Moll (SchedMD-Nvidia): No, thank you, thank you for all the work you do.
+Sonja Happ (ParTec): Yeah, this can't be said too often.
+Ralph: Hell, thanks. No, I appreciate it.
+Sonja Happ (ParTec): You deserve your retirement, but still, you are busy reacting to our reports and requests that we're getting on your nerves and consuming your time, so thanks a bunch for the engagement.
+Ralph: you don't get on my nerves, you get on my family's nerves, but not mine. But, you know, I mean, one of the big things that drives me to keep doing this is that I…
+Ralph: I don't want someone to come along, like the guy at Argonne, and say, oh, well, Pimix has been abandoned, so therefore, you guys should all
+Ralph: Switch.
+Ralph: Because there's so many impacts to that, to, like, the whole dynamic
+Ralph: Environment, effort and stuff.
+Ralph: That I… I just… I can't let that happen. So, I have to keep… I at least have to keep being responsive enough to prevent somebody from being able to use that argument.
+Ralph: So… That's what I'm trying to do.
+Sonja Happ (ParTec): I think it will work out.
+Ralph: I hope so, because someday I'm gonna die.
+Sonja Happ (ParTec): We're all gonna die someday, so…
+Ralph: Yeah.
+Sonja Happ (ParTec): Oh, but even at Argonne, they have invested a lot of work in enhancing their dynamic process management support in Ampage in the last year. They have an interest in this topic, they are very open to talk about malleability or elasticity, whatever term you prefer to use. So there is an interest on their side, and I cannot imagine that they will integrate all of the required features and abilities into PMI1.
+Sonja Happ (ParTec): That doesn't sound like a reasonable thing to do, so…
+Ralph: That'd be a huge effort.
+Sonja Happ (ParTec): The latest then, when it starts to get really malleable and elastic with NPI,
+Sonja Happ (ParTec): they will need to focus on Pimix for such features, so…
+Sonja Happ (ParTec): Yeah, I'm optimistic from what I hear in the weekly updates from their side.
+Sonja Happ (ParTec): Good. Let's up.
+Ralph: Keep this one. Now you've made me feel better, so thank you.
+Sonja Happ (ParTec): Good that we achieved that today.
+Ralph: There we go.
+Sonja Happ (ParTec): Alright.
+Sonja Happ (ParTec): our next monthly.
+Ralph: It's… let's see, it's in… let me look at my.
+Felip Moll (SchedMD-Nvidia): caliber?
+Ralph: It's in June.
+Felip Moll (SchedMD-Nvidia): Horror.
+Sonja Happ (ParTec): Okay.
+Sonja Happ (ParTec): 4th of June is a bank holiday on my end.
+Ralph: Okay.
+Sonja Happ (ParTec): Feel free to meet. If I have any topics, I will… sent emails.
+Ralph: I'll ask again if people have topics, you know, the week before, but unless they do, we'll cancel it anyway. If you do have something important, either you and I can talk about it, or…
+Ralph: We'll shift, shift the day, and maybe move it to Friday, or whatever, and… and do it then.
+Sonja Happ (ParTec): Okay, we will see how it goes. If anything pops up, we'll be in touch and see.
+Ralph: Okay.
+Sonja Happ (ParTec): With what we do.
+Ralph: Sounds good.
+Sonja Happ (ParTec): Alright.
+Ralph: Alright, well, thanks everybody.
+Sonja Happ (ParTec): And take care, both of you, and talk to you soon.
+Ralph: Okay, take care.
+Sonja Happ (ParTec): Take care, bye-bye.
+Felip Moll (SchedMD-Nvidia): Bye. Bye-bye.
